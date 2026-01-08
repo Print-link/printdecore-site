@@ -12,7 +12,7 @@ export function HowItWorksSteps() {
       icon: 'cloud_upload',
       title: 'Upload Your Design',
       description:
-        'Simply upload your PDF or image file. Our AI system instantly analyzes dimensions and resolution to ensure print-readiness.',
+        'Simply upload your PDF or image file. Our algorithm instantly analyzes dimensions and resolution to ensure print-readiness.',
     },
     {
       number: 2,
@@ -26,7 +26,7 @@ export function HowItWorksSteps() {
       icon: 'local_shipping',
       title: 'Track & Receive',
       description:
-        'Monitor your print job in real-time from production to dispatch. Get notifications via SMS and enjoy doorstep delivery.',
+        'Monitor your print job in real-time from production to dispatch. Get notifications via emails and enjoy doorstep delivery.',
     },
   ]
 
