@@ -7,11 +7,11 @@ import { VendorTestimonial } from '../components/vendor/VendorTestimonial'
 import { VendorCTA } from '../components/vendor/VendorCTA'
 import { VendorFooter } from '../components/VendorFooter'
 
-interface VendorsProps {
-  setCurrentPage: (page: 'home' | 'vendors' | 'how-it-works') => void
-}
+// interface VendorsProps {
+//   setCurrentPage: (page: 'home' | 'vendors' | 'how-it-works') => void
+// }
 
-export function Vendors({ setCurrentPage }: VendorsProps) {
+export function Vendors() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (

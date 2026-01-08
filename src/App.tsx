@@ -15,12 +15,12 @@ function App() {
 
   // Show Vendors page if selected
   if (currentPage === 'vendors') {
-    return <Vendors setCurrentPage={setCurrentPage} />
+    return <Vendors />
   }
 
   // Show How It Works page if selected
   if (currentPage === 'how-it-works') {
-    return <HowItWorks setCurrentPage={setCurrentPage} />
+    return <HowItWorks />
   }
 
   return (

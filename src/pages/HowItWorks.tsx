@@ -4,11 +4,7 @@ import { HowItWorksHero } from '../components/how-it-works/HowItWorksHero'
 import { HowItWorksSteps } from '../components/how-it-works/HowItWorksSteps'
 import { HowItWorksFooter } from '../components/HowItWorksFooter'
 
-interface HowItWorksProps {
-  setCurrentPage: (page: 'home' | 'vendors' | 'how-it-works') => void
-}
-
-export function HowItWorks({ setCurrentPage }: HowItWorksProps) {
+export function HowItWorks() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
@@ -17,7 +13,7 @@ export function HowItWorks({ setCurrentPage }: HowItWorksProps) {
       <HowItWorksHeader
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
-        setCurrentPage={setCurrentPage}
+        setCurrentPage={() => {}}
       />
 
       {/* Main Content Area */}
