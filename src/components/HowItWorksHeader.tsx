@@ -13,86 +13,95 @@ export function HowItWorksHeader({
   setCurrentPage,
 }: HowItWorksHeaderProps) {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#f5f3f0] dark:border-neutral-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 relative">
-        {/* Logo */}
-        <button
-          onClick={() => setCurrentPage('home')}
-          className="absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-10"
-        >
-          <img 
-            src={logoArt} 
-            alt="Printdecore Logo" 
-            className="h-16 sm:h-20 lg:h-24 w-auto"
-          />
-        </button>
+		<header className="sticky top-0 z-50 w-full border-b border-[#f5f3f0] dark:border-neutral-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md">
+			<div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 relative">
+				{/* Logo */}
+				<button
+					onClick={() => setCurrentPage("home")}
+					className="absolute left-2 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-10"
+					style={{ maxWidth: "calc(100% - 60px)" }}
+				>
+					<img
+						src={logoArt}
+						alt="Printdecore Logo"
+						className="h-28 w-auto max-w-full"
+					/>
+				</button>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex flex-1 justify-end gap-8 items-center ml-auto">
-          <nav className="flex items-center gap-8">
-            <button
-              onClick={() => setCurrentPage('how-it-works')}
-              className="text-sm font-medium hover:text-primary transition-colors"
-            >
-              How it Works
-            </button>
-            <button
-              onClick={() => setCurrentPage('vendors')}
-              className="text-sm font-medium hover:text-primary transition-colors"
-            >
-              Vendors
-            </button>
-            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">
-              Pricing
-            </a>
-          </nav>
-          <button className="flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-slate-900 hover:bg-yellow-400 hover:shadow-glow transition-all">
-            Get Started
-          </button>
-        </div>
+				{/* Desktop Navigation */}
+				<div className="hidden md:flex flex-1 justify-end gap-8 items-center ml-auto">
+					<nav className="flex items-center gap-8">
+						<button
+							onClick={() => setCurrentPage("how-it-works")}
+							className="text-sm font-medium hover:text-primary transition-colors"
+						>
+							How it Works
+						</button>
+						<button
+							onClick={() => setCurrentPage("vendors")}
+							className="text-sm font-medium hover:text-primary transition-colors"
+						>
+							Vendors
+						</button>
+						<a
+							href="#pricing"
+							className="text-sm font-medium hover:text-primary transition-colors"
+						>
+							Pricing
+						</a>
+					</nav>
+					<button className="flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-slate-900 hover:bg-yellow-400 hover:shadow-glow transition-all">
+						Get Started
+					</button>
+				</div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden p-2 text-slate-600 dark:text-slate-300"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className="material-symbols-outlined">{isMenuOpen ? 'close' : 'menu'}</span>
-        </button>
-      </div>
+				{/* Mobile Menu Button */}
+				<button
+					className="md:hidden p-2 text-slate-600 dark:text-slate-300 absolute right-2 sm:right-4 z-20"
+					onClick={() => setIsMenuOpen(!isMenuOpen)}
+					aria-label="Toggle menu"
+				>
+					<span className="material-symbols-outlined">
+						{isMenuOpen ? "close" : "menu"}
+					</span>
+				</button>
+			</div>
 
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <nav className="md:hidden border-t border-[#f5f3f0] dark:border-neutral-800 bg-white dark:bg-background-dark p-4">
-          <div className="flex flex-col gap-4">
-            <button
-              onClick={() => {
-                setCurrentPage('how-it-works')
-                setIsMenuOpen(false)
-              }}
-              className="text-sm font-medium hover:text-primary transition-colors text-left"
-            >
-              How it Works
-            </button>
-            <button
-              onClick={() => {
-                setCurrentPage('vendors')
-                setIsMenuOpen(false)
-              }}
-              className="text-sm font-medium hover:text-primary transition-colors text-left"
-            >
-              Vendors
-            </button>
-            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">
-              Pricing
-            </a>
-            <button className="flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-slate-900 hover:bg-yellow-400 transition-all w-fit">
-              Get Started
-            </button>
-          </div>
-        </nav>
-      )}
-    </header>
-  )
+			{/* Mobile Menu */}
+			{isMenuOpen && (
+				<nav className="md:hidden border-t border-[#f5f3f0] dark:border-neutral-800 bg-white dark:bg-background-dark p-4">
+					<div className="flex flex-col gap-4">
+						<button
+							onClick={() => {
+								setCurrentPage("how-it-works");
+								setIsMenuOpen(false);
+							}}
+							className="text-sm font-medium hover:text-primary transition-colors text-left"
+						>
+							How it Works
+						</button>
+						<button
+							onClick={() => {
+								setCurrentPage("vendors");
+								setIsMenuOpen(false);
+							}}
+							className="text-sm font-medium hover:text-primary transition-colors text-left"
+						>
+							Vendors
+						</button>
+						<a
+							href="#pricing"
+							className="text-sm font-medium hover:text-primary transition-colors"
+						>
+							Pricing
+						</a>
+						<button className="flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-slate-900 hover:bg-yellow-400 transition-all w-fit">
+							Get Started
+						</button>
+					</div>
+				</nav>
+			)}
+		</header>
+	);
 }
 
