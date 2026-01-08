@@ -1,4 +1,5 @@
 // import { useState } from 'react'
+import logoArt from '../assets/LogoArt.png'
 
 interface HowItWorksHeaderProps {
   isMenuOpen: boolean
@@ -13,20 +14,21 @@ export function HowItWorksHeader({
 }: HowItWorksHeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#f5f3f0] dark:border-neutral-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 relative">
         {/* Logo */}
         <button
           onClick={() => setCurrentPage('home')}
-          className="flex items-center gap-3 text-slate-900 dark:text-white"
+          className="absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-10"
         >
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-black">
-            <span className="material-symbols-outlined text-2xl">print</span>
-          </div>
-          <h2 className="text-lg font-bold leading-tight tracking-tight">Printdecore</h2>
+          <img 
+            src={logoArt} 
+            alt="Printdecore Logo" 
+            className="h-16 sm:h-20 lg:h-24 w-auto"
+          />
         </button>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex flex-1 justify-end gap-8 items-center">
+        <div className="hidden md:flex flex-1 justify-end gap-8 items-center ml-auto">
           <nav className="flex items-center gap-8">
             <button
               onClick={() => setCurrentPage('how-it-works')}

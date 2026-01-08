@@ -1,4 +1,5 @@
 // import { useState } from 'react'
+import logoArt from '../assets/LogoArt.png'
 
 type Page = 'home' | 'vendors' | 'how-it-works'
 
@@ -11,17 +12,18 @@ interface HeaderProps {
 export function Header({ isMenuOpen, setIsMenuOpen, setCurrentPage }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#e5e7eb] dark:border-[#3a3528] bg-white/90 dark:bg-[#181611]/90 backdrop-blur-md">
-      <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto h-16 flex items-center justify-between">
+      <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto h-16 flex items-center justify-between relative">
         {/* Logo */}
-        <button onClick={() => setCurrentPage('home')} className="flex items-center gap-2">
-          <div className="text-primary">
-            <span className="material-symbols-outlined text-3xl">print</span>
-          </div>
-          <h1 className="text-[#181611] dark:text-white text-xl font-bold tracking-tight">Printdecore</h1>
+        <button onClick={() => setCurrentPage('home')} className="absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-10">
+          <img 
+            src={logoArt} 
+            alt="Printdecore Logo" 
+            className="h-16 sm:h-20 lg:h-24 w-auto"
+          />
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+        <nav className="hidden md:flex items-center gap-8 ml-auto" aria-label="Main navigation">
           <button
             onClick={() => setCurrentPage('how-it-works')}
             className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"

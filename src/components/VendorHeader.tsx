@@ -1,4 +1,5 @@
 // import { useState } from 'react'
+import logoArt from '../assets/LogoArt.png'
 
 interface VendorHeaderProps {
   isMenuOpen: boolean
@@ -8,15 +9,18 @@ interface VendorHeaderProps {
 export function VendorHeader({ isMenuOpen, setIsMenuOpen }: VendorHeaderProps) {
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-[#e6e3db] dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
-      <div className="px-6 md:px-10 lg:px-40 flex items-center justify-between h-16">
+      <div className="px-6 md:px-10 lg:px-40 flex items-center justify-between h-16 relative">
         {/* Logo */}
-        <div className="flex items-center gap-2 font-black text-xl tracking-tighter">
-          <span className="text-[#181611] dark:text-white">Printdecore</span>
-          <span className="text-primary text-2xl leading-none">.</span>
+        <div className="absolute left-6 md:left-10 lg:left-40 top-1/2 -translate-y-1/2 z-10">
+          <img 
+            src={logoArt} 
+            alt="Printdecore Logo" 
+            className="h-16 sm:h-20 lg:h-24 w-auto"
+          />
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex gap-6 items-center">
+        <div className="hidden md:flex gap-6 items-center ml-auto">
           <a
             href="/"
             className="text-sm font-bold text-[#181611] dark:text-gray-200 hover:text-primary transition-colors"

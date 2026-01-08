@@ -1,16 +1,23 @@
+import logoArt from '../assets/LogoArt.png'
+
 export function Footer() {
   return (
     <footer className="bg-[#181611] dark:bg-[#0f0d08] text-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="material-symbols-outlined text-2xl text-primary">print</span>
-              <h3 className="text-xl font-bold">Printdecore</h3>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 relative">
+          <div className="relative">
+            <div className="absolute -top-2 -left-2">
+              <img 
+                src={logoArt} 
+                alt="Printdecore Logo" 
+                className="h-20 sm:h-24 lg:h-28 w-auto"
+              />
             </div>
+            <div className="pt-24 sm:pt-28 lg:pt-32">
             <p className="text-gray-400 text-sm">
               The digital marketplace for professional printing services.
             </p>
+            </div>
           </div>
           <div>
             <h4 className="font-bold mb-4">Company</h4>
