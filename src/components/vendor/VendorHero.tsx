@@ -1,103 +1,259 @@
-export function VendorHero() {
-  return (
-    <section className="w-full px-6 md:px-10 lg:px-40 py-12 md:py-20 flex justify-center bg-white dark:bg-background-dark border-b border-[#e6e3db]/30 dark:border-gray-800">
-      <div className="layout-content-container flex flex-col max-w-[1200px] flex-1">
-        <div className="flex flex-col-reverse lg:flex-row gap-12 lg:gap-20 items-center">
-          {/* Text Content */}
-          <div className="flex flex-col gap-8 flex-1 text-left items-start">
-            <div className="flex flex-col gap-4">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 w-fit">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                <span className="text-xs font-bold text-primary-dark dark:text-primary tracking-wide uppercase">
-                  Vendor Program
-                </span>
-              </div>
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { type CountryConfig } from "../../config/countries";
+import logoArt from "../../assets/LogoArt.png";
+// import teamsAdmin from "../../assets/team-admins.jpg";
+import smallBusinessOwner from "../../assets/small-business-owner.jpg";
 
-              {/* Main Heading */}
-              <h1 className="text-[#181611] dark:text-white text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-[-0.033em]">
-                Partner with Printdecore:{' '}
-                <span className="text-primary-dark dark:text-primary">Expand Your Reach</span>
-              </h1>
-
-              {/* Subheading */}
-              <h2 className="text-[#6b6659] dark:text-gray-400 text-lg md:text-xl font-medium leading-relaxed max-w-lg">
-                Connect with thousands of customers looking for quality prints. We handle the marketing, payments, and logistics; you focus on the craft.
-              </h2>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <button className="flex items-center justify-center gap-2 h-14 px-8 rounded-lg bg-primary hover:bg-primary-dark text-[#181611] text-base font-bold transition-all shadow-lg shadow-primary/20 hover:shadow-primary/40 transform hover:-translate-y-0.5">
-                <span>Join as a Vendor</span>
-                <span className="material-symbols-outlined text-sm font-bold">arrow_forward</span>
-              </button>
-              <button className="flex items-center justify-center gap-2 h-14 px-8 rounded-lg border border-[#e6e3db] dark:border-gray-700 hover:border-primary dark:hover:border-primary bg-transparent text-[#181611] dark:text-white text-base font-bold transition-all">
-                <span>How it works</span>
-              </button>
-            </div>
-
-            {/* Trust Indicators */}
-            <div className="flex items-center gap-4 mt-2">
-              <div className="flex -space-x-3">
-                <img
-                  alt="Portrait of a female vendor"
-                  className="w-10 h-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCewkBEQRmdaft9QjgI1-5GP1rm8H_P5SEbThpz_2ynmEbFQTmKma05qfw8ZZybsPK2hwCcq7txYTSw5dp6RUmKeLC_dTn91FkkDLRZCOThUnNavjxSXo2Hdkt6cBM6m8gMIpw0OdZgRWHyYa-NsI3iPzOeF7ulOBq1oOQR-S9kmolnoi1LwdcwdQ4aLqlwgSKTjWDA2hckLzs5zibphsSzUyfDt3q38OD7uvmwmzlIxTAMD7X-O2eDK3eHVYS-na-uI3xLZjsEGA"
-                />
-                <img
-                  alt="Portrait of a male vendor"
-                  className="w-10 h-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzE1TpLGxBlmhMbDoMC5l_WKJ-x4uc7wJywCMHJxOIsbAnMi6a5kGKGeqSAefYjg5Irqlajz7MTZ7qETvQl76WYinxxv12zIP16WpXDAQenXE4SFSqt-CXSm7p5CpbFZ2Es-vcbY-6xxbC7d3NItYwSh1eRJQPEyv_imAflUKCP_S9psU3q7FBYKPr8omJSXYBePlbvMW1JZ-6OV-EWcNjIPwzWf1pcuP0ZvjIYgKNpHzlZLEFwY10tFgCia_sBjdwRARAi65Rmg"
-                />
-                <img
-                  alt="Portrait of a happy vendor"
-                  className="w-10 h-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkTSOatjqG7ASG2TTpCyqp94rDdAh9SNfqM5jT4xGLv5At8JM_rziKexs9P5QxEWnstFG19K0MmhRR3KPIVkt3CT-S0uKqRTuzksLMLJSUPbssZGnr7-WH_GXZw55A5eU93VKLE5CAkLfZ5-Wo6gdMv8L2u5rawpblIXKx3QWQ9HphAhHQfs2knAH4sXCFXeLcs7Dm3k5ren0jZi7UqtLZHrmrO8pVHmf2c22iAmZ5iNGLf6-gt12U1TpLBPTnyR9M4bTqQHhg9w"
-                />
-              </div>
-              <p className="text-sm text-[#6b6659] dark:text-gray-400 font-medium">
-                Trusted by <span className="text-[#181611] dark:text-white font-bold">500+ vendors</span>
-              </p>
-            </div>
-          </div>
-
-          {/* Visual Anchor */}
-          <div className="w-full lg:w-1/2 relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary to-orange-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-            <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-2xl bg-white dark:bg-gray-800">
-              <div
-                className="w-full h-full bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNK0YjC-GtUyaw9EOunMZM7JIGoHWEvHNd-X8fhMxixRkk1qfji7Y0irb0QLxis3e5gt1RU6HayUaY2vL95bQoP0Pzyg_EPMEFehCXEWyHViye5LslReo-seB2nTk7pYLoirez2oYKc6UdmzVTy0zQ4zXty5ghdYIAuQE_apxSRt0ZIhgjlNr0sRRe2XTFCfzLvpufTMRdLFWsiRXNTTQSxKoWYCcodrK15LgzhsmsCQTSMD_vRFlXOUXJBo3yCbrLT_PLC4Xwfg')",
-                }}
-                aria-label="Man working in a modern digital printing shop checking prints"
-              ></div>
-
-              {/* Floating Badge */}
-              <div className="absolute bottom-6 left-6 right-6 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm p-4 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700 flex items-center justify-between">
-                <div className="flex flex-col">
-                  <span className="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">
-                    Revenue Growth
-                  </span>
-                  <span className="text-xl font-black text-[#181611] dark:text-white">
-                    +124% <span className="text-green-500 text-sm font-bold align-middle">↑</span>
-                  </span>
-                </div>
-                <div className="h-10 w-28 flex items-end gap-1">
-                  <div className="w-full bg-primary/20 rounded-sm h-[40%]"></div>
-                  <div className="w-full bg-primary/40 rounded-sm h-[60%]"></div>
-                  <div className="w-full bg-primary/60 rounded-sm h-[50%]"></div>
-                  <div className="w-full bg-primary/80 rounded-sm h-[80%]"></div>
-                  <div className="w-full bg-primary rounded-sm h-[100%]"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+interface VendorHeroProps {
+	country?: CountryConfig;
 }
 
+export function VendorHero({ country }: VendorHeroProps) {
+	const [email, setEmail] = useState("");
+	const [phoneCode, setPhoneCode] = useState(
+		country?.code === "NG"
+			? "+234"
+			: country?.code === "KE"
+			? "+254"
+			: country?.code === "ZA"
+			? "+27"
+			: "+233"
+	);
+	const [phoneNumber, setPhoneNumber] = useState("");
+	const [city, setCity] = useState(country?.cities[0]?.name || "");
+	const [agreedToTerms, setAgreedToTerms] = useState(false);
+	const navigate = useNavigate();
+
+	const handleSubmit = (e: React.FormEvent) => {
+		e.preventDefault();
+		// Handle form submission
+		console.log({ email, phoneCode, phoneNumber, city, agreedToTerms });
+		// Navigate to vendors page or show success message
+		if (country) {
+			navigate(`/${country.locale}/vendors?registered=true`);
+		}
+	};
+
+	return (
+		<section className="relative w-full min-h-[90vh] flex flex-col lg:flex-row">
+			{/* Left Panel - Background Image with Text Overlay */}
+			<div className="relative w-full lg:w-1/2 min-h-[50vh] lg:min-h-[90vh] bg-gray-900 overflow-hidden">
+				{/* Background Image */}
+				<div className="absolute inset-0 w-full h-full">
+					<img
+						src={smallBusinessOwner}
+						alt="Printing workspace"
+						className="w-full h-full object-cover"
+					/>
+				</div>
+
+				{/* Dark Overlay */}
+				<div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/60 to-black/70 z-0"></div>
+
+				{/* Text Overlay */}
+				<div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-12 lg:py-20">
+					<div className="max-w-2xl">
+						{/* Logo */}
+						<div className="mb-8">
+							<img
+								src={logoArt}
+								alt="Printdecore Logo"
+								className="w-auto max-w-full transition-all duration-300"
+								style={{ height: "112px" }}
+							/>
+						</div>
+
+						{/* Main Headline */}
+						<div className="relative z-10 flex flex-col items-center gap-8">
+							<h2 className="text-white text-3xl md:text-5xl font-black leading-tight max-w-3xl">
+								Ready to grow your printing business?
+							</h2>
+							<p className="text-gray-300 text-lg md:text-xl font-normal max-w-2xl">
+								Join the leading marketplace for print vendors in Africa. Setup
+								takes less than 5 minutes.
+							</p>
+						</div>
+
+						{/* Trust Indicators */}
+						<div className="flex flex-col sm:flex-row gap-6 text-white/80 text-sm">
+							<div className="flex items-center gap-2">
+								<span className="material-symbols-outlined text-primary">
+									check_circle
+								</span>
+								<span>500+ Active Agents</span>
+							</div>
+							<div className="flex items-center gap-2">
+								<span className="material-symbols-outlined text-primary">
+									check_circle
+								</span>
+								<span>Weekly Payouts</span>
+							</div>
+							<div className="flex items-center gap-2">
+								<span className="material-symbols-outlined text-primary">
+									check_circle
+								</span>
+								<span>Flexible Schedule</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{/* Right Panel - Registration Form */}
+			<div className="w-full lg:w-1/2 flex items-center justify-center bg-white dark:bg-[#181611] px-6 sm:px-8 lg:px-12 py-12 lg:py-20">
+				<div className="w-full max-w-md">
+					{/* Form Card */}
+					<div className="bg-white dark:bg-[#2a2418] rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-8">
+						{/* Form Title */}
+						<h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+							Become a Print Agent
+						</h2>
+
+						<form onSubmit={handleSubmit} className="space-y-6">
+							{/* Email Field */}
+							<div>
+								<label
+									htmlFor="email"
+									className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+								>
+									Email
+								</label>
+								<input
+									type="email"
+									id="email"
+									value={email}
+									onChange={(e) => setEmail(e.target.value)}
+									placeholder="Enter email address"
+									required
+									className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#181611] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+								/>
+							</div>
+
+							{/* Phone Number Field */}
+							<div>
+								<label
+									htmlFor="phone"
+									className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+								>
+									Phone number
+								</label>
+								<div className="flex gap-2">
+									{/* Country Code Selector */}
+									<div className="relative flex-shrink-0">
+										<select
+											value={phoneCode}
+											onChange={(e) => setPhoneCode(e.target.value)}
+											className="px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#181611] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none cursor-pointer pr-8"
+										>
+											<option value="+233">🇬🇭 +233</option>
+											<option value="+234">🇳🇬 +234</option>
+											<option value="+254">🇰🇪 +254</option>
+											<option value="+27">🇿🇦 +27</option>
+										</select>
+										<span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none material-symbols-outlined text-gray-400 text-sm">
+											expand_more
+										</span>
+									</div>
+									<input
+										type="tel"
+										id="phone"
+										value={phoneNumber}
+										onChange={(e) => setPhoneNumber(e.target.value)}
+										placeholder="Mobile number"
+										required
+										className="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#181611] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+									/>
+								</div>
+							</div>
+
+							{/* City Field */}
+							<div>
+								<label
+									htmlFor="city"
+									className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+								>
+									City
+								</label>
+								<div className="relative">
+									<input
+										type="text"
+										id="city"
+										value={city}
+										onChange={(e) => setCity(e.target.value)}
+										placeholder="Select your city"
+										required
+										list="cities"
+										className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#181611] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all pr-10"
+									/>
+									{city && (
+										<button
+											type="button"
+											onClick={() => setCity("")}
+											className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+										>
+											<span className="material-symbols-outlined text-sm">
+												close
+											</span>
+										</button>
+									)}
+									<span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none material-symbols-outlined text-gray-400 text-sm">
+										expand_more
+									</span>
+									<datalist id="cities">
+										{country?.cities.map((cityOption) => (
+											<option key={cityOption.code} value={cityOption.name} />
+										))}
+									</datalist>
+								</div>
+							</div>
+
+							{/* Terms Checkbox */}
+							<div className="flex items-start gap-3">
+								<input
+									type="checkbox"
+									id="terms"
+									checked={agreedToTerms}
+									onChange={(e) => setAgreedToTerms(e.target.checked)}
+									required
+									className="mt-1 w-4 h-4 text-primary border-gray-300 dark:border-gray-600 rounded focus:ring-primary focus:ring-2"
+								/>
+								<label
+									htmlFor="terms"
+									className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+								>
+									By registering, you agree to our{" "}
+									<a href="#terms" className="text-primary hover:underline">
+										Terms of Service
+									</a>{" "}
+									and{" "}
+									<a href="#privacy" className="text-primary hover:underline">
+										Privacy policy
+									</a>
+									, commit to comply with obligations under local legislation
+									and provide only legal services and content on the Printdecore
+									Platform.
+								</label>
+							</div>
+
+							{/* Communication Preferences */}
+							<p className="text-xs text-gray-500 dark:text-gray-500 leading-relaxed">
+								Once you've become a print agent, we will occasionally send you
+								offers and promotions related to our services. You can always
+								unsubscribe by changing your communication preferences.
+							</p>
+
+							{/* Submit Button */}
+							<button
+								type="submit"
+								className="w-full py-4 px-6 rounded-lg bg-primary hover:bg-primary-dark text-[#181611] font-bold text-base transition-all shadow-lg shadow-primary/20 hover:shadow-primary/40 transform hover:-translate-y-0.5 active:translate-y-0"
+							>
+								Apply to become a Print Agent
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+}

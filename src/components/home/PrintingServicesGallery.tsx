@@ -47,7 +47,9 @@ export function PrintingServicesGallery() {
             Our Printing Services
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            From large format banners to custom stickers, we offer a wide range of professional printing services.
+            Our trusted partner print agents provide a wide range of professional printing services. 
+            From large format banners to custom stickers, we connect you with nearby quality printing partners 
+            who handle all the printing and delivery.
           </p>
         </div>
 

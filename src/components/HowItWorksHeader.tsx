@@ -2,17 +2,17 @@
 import logoArt from '../assets/LogoArt.png'
 
 interface HowItWorksHeaderProps {
-  isMenuOpen: boolean
-  setIsMenuOpen: (open: boolean) => void
-  setCurrentPage: (page: 'home' | 'vendors' | 'how-it-works') => void
+	isMenuOpen: boolean;
+	setIsMenuOpen: (open: boolean) => void;
+	setCurrentPage: (page: "home" | "vendors" | "how-it-works" | "about") => void;
 }
 
 export function HowItWorksHeader({
-  isMenuOpen,
-  setIsMenuOpen,
-  setCurrentPage,
+	isMenuOpen,
+	setIsMenuOpen,
+	setCurrentPage,
 }: HowItWorksHeaderProps) {
-  return (
+	return (
 		<header className="sticky top-0 z-50 w-full border-b border-[#f5f3f0] dark:border-neutral-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md">
 			<div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 relative">
 				{/* Logo */}
@@ -43,16 +43,13 @@ export function HowItWorksHeader({
 						>
 							Vendors
 						</button>
-						<a
-							href="#pricing"
+						<button
+							onClick={() => setCurrentPage("about")}
 							className="text-sm font-medium hover:text-primary transition-colors"
 						>
-							Pricing
-						</a>
+							About Us
+						</button>
 					</nav>
-					<button className="flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-slate-900 hover:bg-yellow-400 hover:shadow-glow transition-all">
-						Get Started
-					</button>
 				</div>
 
 				{/* Mobile Menu Button */}
@@ -89,12 +86,15 @@ export function HowItWorksHeader({
 						>
 							Vendors
 						</button>
-						<a
-							href="#pricing"
-							className="text-sm font-medium hover:text-primary transition-colors"
+						<button
+							onClick={() => {
+								setCurrentPage("about");
+								setIsMenuOpen(false);
+							}}
+							className="text-sm font-medium hover:text-primary transition-colors text-left"
 						>
-							Pricing
-						</a>
+							About Us
+						</button>
 						<button className="flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-slate-900 hover:bg-yellow-400 transition-all w-fit">
 							Get Started
 						</button>

@@ -6,21 +6,22 @@
  * Structured for optimal search engine indexing.
  */
 
-import { HeroSection } from './home/HeroSection'
-import { PrintingServicesGallery } from './home/PrintingServicesGallery'
-import { FeaturesSection } from './home/FeaturesSection'
+import { HeroSection } from "./home/HeroSection";
+import { FeaturesSection } from "./home/FeaturesSection";
+import { type CountryConfig } from "../config/countries";
 
-export function SEOContentBlock() {
-  return (
-    <>
-      {/* Hero Section with SEO-optimized content */}
-      <HeroSection />
+interface SEOContentBlockProps {
+	country: CountryConfig;
+}
 
-      {/* Printing Services Gallery - SEO Visual Content */}
-      <PrintingServicesGallery />
+export function SEOContentBlock({ country }: SEOContentBlockProps) {
+	return (
+		<>
+			{/* Hero Section with SEO-optimized content */}
+			<HeroSection country={country} />
 
-      {/* Why Printdecore Section - SEO Feature Block */}
-      <FeaturesSection />
-    </>
-  )
+			{/* Why Printdecore Section - SEO Feature Block */}
+			<FeaturesSection country={country} />
+		</>
+	);
 }
