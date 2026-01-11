@@ -12,6 +12,7 @@ export interface CountryConfig {
   currency: string; // ISO 4217 currency code
   currencyName: string;
   currencySymbol: string;
+  phoneCode?: string; // International dialing code
   cities: {
     code: string;
     name: string;
@@ -39,7 +40,7 @@ export interface CountryConfig {
 }
 
 export const COUNTRIES: Record<string, CountryConfig> = {
-  GH: {
+GH: {
     code: 'GH',
     name: 'Ghana',
     flag: '🇬🇭',
@@ -47,6 +48,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     currency: 'GHS',
     currencyName: 'Ghanaian Cedi',
     currencySymbol: 'GH₵',
+    phoneCode: '233',
     cities: [
       {
         code: 'accra',
@@ -103,7 +105,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
       }
     }
   },
-  NG: {
+NG: {
     code: 'NG',
     name: 'Nigeria',
     flag: '🇳🇬',
@@ -111,6 +113,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     currency: 'NGN',
     currencyName: 'Nigerian Naira',
     currencySymbol: '₦',
+    phoneCode: '234',
     cities: [
       {
         code: 'lagos',
@@ -167,7 +170,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
       }
     }
   },
-  ZA: {
+ZA: {
     code: 'ZA',
     name: 'South Africa',
     flag: '🇿🇦',
@@ -175,6 +178,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     currency: 'ZAR',
     currencyName: 'South African Rand',
     currencySymbol: 'R',
+    phoneCode: '27',
     cities: [
       {
         code: 'johannesburg',
@@ -231,7 +235,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
       }
     }
   },
-  KE: {
+KE: {
     code: 'KE',
     name: 'Kenya',
     flag: '🇰🇪',
@@ -239,6 +243,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
     currency: 'KES',
     currencyName: 'Kenyan Shilling',
     currencySymbol: 'KSh',
+    phoneCode: '254',
     cities: [
       {
         code: 'nairobi',

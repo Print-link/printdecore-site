@@ -1,30 +1,122 @@
 <!doctype html>
 <html lang="en" class="light">
   <head>
+    <!-- Primary Meta Tags -->
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    
+    <!-- DNS Prefetch for Performance -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+    
+    <!-- Favicon and App Icons -->
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The digital marketplace connecting you to top-rated local printing vendors. Skip the queues, upload your designs, and get professional prints delivered to your doorstep." />
-    <meta name="keywords" content="printing services, local printers, print marketplace, professional printing, print delivery, Lagos printers, Nairobi printers" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2563eb" />
+    <meta name="msapplication-TileColor" content="#2563eb" />
+    <meta name="theme-color" content="#2563eb" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Printdecore: Africa's leading digital printing marketplace. Connect with top-rated local print vendors in Ghana, Nigeria, South Africa, and Kenya. Professional printing services delivered in 24 hours." />
+    <meta name="keywords" content="printing services Africa, local printers Ghana, print vendors Nigeria, professional printing South Africa, document printing Kenya, large format printing, sticker printing, banner printing, print marketplace, print delivery" />
     <meta name="author" content="Printdecore" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="geo.region" content="GH" />
+    <meta name="geo.placename" content="Accra" />
+    <meta name="ICBM" content="5.6037, -0.1870" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Printdecore - Print Smarter. Faster. Anywhere." />
-    <meta property="og:description" content="The digital marketplace connecting you to top-rated local printing vendors. Skip the queues, upload your designs, and get professional prints delivered to your doorstep." />
+    <meta property="og:title" content="Printdecore - Professional Printing Services Across Africa" />
+    <meta property="og:description" content="Connect with top-rated local printing vendors in Ghana, Nigeria, South Africa, and Kenya. Get quality prints delivered in 24 hours." />
+    <meta property="og:url" content="https://printdecore.com" />
+    <meta property="og:site_name" content="Printdecore" />
+    <meta property="og:image" content="https://printdecore.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Printdecore - Professional printing services across Africa" />
+    <meta property="og:locale" content="en_US" />
     
-    <!-- Twitter -->
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Printdecore - Print Smarter. Faster. Anywhere." />
-    <meta name="twitter:description" content="The digital marketplace connecting you to top-rated local printing vendors." />
+    <meta name="twitter:site" content="@printdecore" />
+    <meta name="twitter:creator" content="@printdecore" />
+    <meta name="twitter:title" content="Printdecore - Professional Printing Services Across Africa" />
+    <meta name="twitter:description" content="Connect with top-rated local printing vendors in Ghana, Nigeria, South Africa, and Kenya. Get quality prints delivered in 24 hours." />
+    <meta name="twitter:image" content="https://printdecore.com/twitter-image.jpg" />
+    <meta name="twitter:image:alt" content="Printdecore - Professional printing services across Africa" />
     
-    <title>Printdecore - Print Smarter. Faster. Anywhere.</title>
+    <!-- Additional SEO Meta -->
+    <meta name="rating" content="general" />
+    <meta name="distribution" content="global" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="generator" content="Printdecore" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://printdecore.com" />
+    
+    <!-- Alternate Languages -->
+    <link rel="alternate" hreflang="en-gh" href="https://printdecore.com/en-gh" />
+    <link rel="alternate" hreflang="en-ng" href="https://printdecore.com/en-ng" />
+    <link rel="alternate" hreflang="en-za" href="https://printdecore.com/en-za" />
+    <link rel="alternate" hreflang="en-ke" href="https://printdecore.com/en-ke" />
+    <link rel="alternate" hreflang="x-default" href="https://printdecore.com" />
+    
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Printdecore",
+      "url": "https://printdecore.com",
+      "logo": "https://printdecore.com/logo.png",
+      "description": "Africa's leading digital printing marketplace connecting customers with top-rated local print vendors.",
+      "foundingDate": "2024",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Airport Road",
+        "addressLocality": "Accra",
+        "addressRegion": "Greater Accra",
+        "postalCode": "00233",
+        "addressCountry": "GH"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+233-30-123-4567",
+        "contactType": "customer service",
+        "availableLanguage": ["English"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/printdecore",
+        "https://www.twitter.com/printdecore",
+        "https://www.instagram.com/printdecore",
+        "https://www.linkedin.com/company/printdecore"
+      ],
+      "areaServed": [
+        {"@type": "Country", "name": "Ghana"},
+        {"@type": "Country", "name": "Nigeria"},
+        {"@type": "Country", "name": "South Africa"},
+        {"@type": "Country", "name": "Kenya"}
+      ]
+    }
+    </script>
+    
+    <title>Printdecore - Professional Printing Services Across Africa</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/src/main.tsx" as="script" />
   </head>
   <body>
     <div id="root"></div>

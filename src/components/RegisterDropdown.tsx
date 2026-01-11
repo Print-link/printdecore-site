@@ -32,33 +32,41 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
   }, [isOpen]);
 
   const handleOptionClick = (path: string) => {
-    setIsOpen(false);
-    navigate(`/${countryLocale}${path}`);
-  };
+		if (path === "/customers") {
+			localStorage.setItem("pd_user_role", "customer");
+			window.location.reload();
+			return;
+		}
+		setIsOpen(false);
+		navigate(`/${countryLocale}${path}`);
+	};
 
-  const registerOptions = [
-    {
-      id: 'print-agent',
-      icon: 'person',
-      title: 'Become a Print Agent',
-      description: 'Join our network and earn money by connecting customers with print services',
-      path: '/vendors',
-    },
-    {
-      id: 'courier',
-      icon: 'local_shipping',
-      title: 'Become a Courier',
-      description: 'Deliver prints and packages. Flexible hours, competitive pay',
-      path: '/vendors?register=courier',
-    },
-    {
-      id: 'browse-shops',
-      icon: 'storefront',
-      title: 'Browse Local Print Shops',
-      description: 'Discover and connect with top-rated printing vendors in your area',
-      path: '/vendors',
-    },
-  ];
+	const registerOptions = [
+		{
+			id: "print-agent",
+			icon: "person",
+			title: "Become a Print Agent",
+			description:
+				"Join our network and earn money by connecting customers with print services",
+			path: "/vendors",
+		},
+		{
+			id: "courier",
+			icon: "local_shipping",
+			title: "Become a Courier",
+			description:
+				"Deliver prints and packages. Flexible hours, competitive pay",
+			path: "/vendors?register=courier",
+		},
+		{
+			id: "browse-shops",
+			icon: "storefront",
+			title: "Browse Local Print Shops",
+			description:
+				"Discover and connect with top-rated printing vendors in your area",
+			path: "/customers",
+		},
+	];
 
   return (
     <div className="relative" ref={dropdownRef}>
