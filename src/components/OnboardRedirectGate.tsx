@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { type CountryConfig } from "../config/countries";
 import { logTelemetry } from "../utils/telemetry";
-
+//comment
 const COOKIE_NAME = 'pd_user_type';
 const ALWAYS_COOKIE = 'pd_always_redirect_entry';
 const APP_CUSTOMER = 'https://app.printdecore.com';
