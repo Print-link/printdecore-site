@@ -344,7 +344,7 @@ export function VendorHero({ country }: VendorHeroProps) {
 										></path>
 									</svg>
 								)}
-								{isLoading ? "Registering..." : "Apply to become a Print Agent"}
+								{isLoading ? "Registering..." : "Register as a Print Agent"}
 							</button>
 						</form>
 					</div>

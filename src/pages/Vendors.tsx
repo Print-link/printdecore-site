@@ -3,7 +3,7 @@ import { VendorHeader } from '../components/VendorHeader'
 import { VendorHero } from '../components/vendor/VendorHero'
 import { VendorStats } from '../components/vendor/VendorStats'
 import { VendorFeatures } from '../components/vendor/VendorFeatures'
-import { VendorTestimonial } from '../components/vendor/VendorTestimonial'
+// import { VendorTestimonial } from '../components/vendor/VendorTestimonial'
 // import { VendorCTA } from '../components/vendor/VendorCTA'
 import { VendorFooter } from '../components/VendorFooter'
 import { type CountryConfig } from "../config/countries";
@@ -23,7 +23,11 @@ export function Vendors({ country: _country }: VendorsProps) {
 	return (
 		<div className="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark text-[#181611] dark:text-gray-100 font-display transition-colors duration-200 overflow-x-hidden">
 			{/* Header Navigation */}
-			<VendorHeader isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} country={_country} />
+			<VendorHeader
+				isMenuOpen={isMenuOpen}
+				setIsMenuOpen={setIsMenuOpen}
+				country={_country}
+			/>
 
 			{/* Main Content */}
 			<div className="layout-container flex h-full grow flex-col">
@@ -37,7 +41,7 @@ export function Vendors({ country: _country }: VendorsProps) {
 				<VendorFeatures />
 
 				{/* Testimonial Section */}
-				<VendorTestimonial />
+				{/* <VendorTestimonial /> */}
 
 				{/* CTA Section */}
 				{/* <VendorCTA /> */}
@@ -49,7 +53,7 @@ export function Vendors({ country: _country }: VendorsProps) {
 			{import.meta.env.DEV && (
 				<button
 					onClick={simulateVendorSignup}
-					style={{ position: 'fixed', bottom: 12, right: 12, zIndex: 9999 }}
+					style={{ position: "fixed", bottom: 12, right: 12, zIndex: 9999 }}
 					aria-label="Dev: simulate vendor signup"
 					className="px-3 py-2 bg-gray-800 text-white rounded shadow-sm"
 				>
