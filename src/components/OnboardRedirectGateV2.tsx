@@ -117,28 +117,97 @@ export function OnboardRedirectGateV2(_props: GateProps) {
   if (!show) return null;
 
   return (
-    <div className="banner-slide-in fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#181611]/95 border-t border-gray-200 dark:border-gray-700 px-4 py-3 md:py-4 md:px-6 z-40 shadow-md" role="region" aria-label="Site onboarding options">
-      <div aria-live="polite" className="sr-live" style={{position:'absolute', left:'-9999px', width:1, height:1, overflow:'hidden'}}>
-        {liveStatus}
-      </div>
-      <button aria-label="Dismiss banner" onClick={handleDismiss} className="absolute top-1 right-2 text-sm text-gray-600 dark:text-gray-300">✕</button>
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-6">
-        <div className="flex-1 text-sm md:text-base text-gray-700 dark:text-gray-100 flex flex-col md:flex-row md:items-center md:gap-4">
-          <span>Printdecore: Browse our market content at your pace.</span>
-          <span className="hidden md:inline-block text-xs text-gray-500 ml-2">Discover local printers near you</span>
-        </div>
-        <div className="flex items-center gap-2 md:gap-6">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-700 dark:text-gray-200">Always redirect on entry</span>
-            <div role="switch" aria-checked={alwaysRedirect} onClick={toggleAlways} className={`w-14 h-7 rounded-full cursor-pointer flex items-center p-1 ${alwaysRedirect ? 'bg-green-500' : 'bg-gray-300'}`}>
-              <div className={`bg-white w-5 h-5 rounded-full shadow-md transform duration-200 ${alwaysRedirect ? 'translate-x-7' : 'translate-x-0'}`} />
-            </div>
-          </div>
-          <button onClick={handleCustomer} className="px-4 py-2 rounded bg-primary text-[#181611] font-semibold shadow hover:shadow-lg">Find print agents near me</button>
-          <button onClick={handleVendor} className="px-4 py-2 rounded border-2 border-primary text-primary font-semibold hover:bg-primary/10">I am a Business owner</button>
-          <button onClick={handleDismiss} className="px-3 py-2 rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Continue browsing</button>
-        </div>
-      </div>
-    </div>
-  );
+		<div
+			className="fixed bottom-0 left-0 right-0 z-40
+        bg-white/95 dark:bg-[#181611]/95
+        border-t border-gray-200 dark:border-gray-700
+        shadow-lg"
+			role="region"
+			aria-label="Site onboarding options"
+		>
+			{/* Screen reader live updates */}
+			<div aria-live="polite" className="sr-only">
+				{liveStatus}
+			</div>
+
+			{/* Dismiss (larger tap target on mobile) */}
+			<button
+				aria-label="Dismiss banner"
+				onClick={handleDismiss}
+				className="absolute top-2 right-3 text-lg text-gray-600 dark:text-gray-300"
+			>
+				✕
+			</button>
+
+			<div className="max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-5">
+				<div className="flex flex-col gap-4">
+					{/* Text */}
+					<div className="text-sm md:text-base text-gray-700 dark:text-gray-100">
+						<p className="font-medium">
+							Printdecore helps you find trusted print agents near you.
+						</p>
+						<p className="text-xs text-gray-500 mt-1 hidden md:block">
+							Discover, compare, and order from local printers
+						</p>
+					</div>
+
+					{/* Actions */}
+					<div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+						{/* Buttons */}
+						<div className="flex flex-col gap-2 md:flex-row md:gap-3 w-full md:w-auto">
+							<button
+								onClick={handleCustomer}
+								className="w-full md:w-auto px-4 py-3 rounded
+                  bg-primary text-[#181611]
+                  font-semibold shadow
+                  active:scale-[0.98]"
+							>
+								Find print agents near me
+							</button>
+
+							<button
+								onClick={handleVendor}
+								className="w-full md:w-auto px-4 py-3 rounded
+                  border-2 border-primary
+                  text-primary font-semibold
+                  hover:bg-primary/10
+                  active:scale-[0.98]"
+							>
+								I am a business owner
+							</button>
+
+							<button
+								onClick={handleDismiss}
+								className="w-full md:w-auto px-4 py-3 rounded
+                  text-gray-600 dark:text-gray-300
+                  hover:bg-gray-100 dark:hover:bg-gray-800"
+							>
+								Continue browsing
+							</button>
+						</div>
+
+						{/* Always redirect toggle */}
+						<div className="flex items-center justify-between md:justify-start gap-3 mt-2 md:mt-0">
+							<span className="text-xs text-gray-700 dark:text-gray-200">
+								Always redirect on entry
+							</span>
+							<div
+								role="switch"
+								aria-checked={alwaysRedirect}
+								onClick={toggleAlways}
+								className={`w-14 h-7 rounded-full cursor-pointer flex items-center p-1
+                  ${alwaysRedirect ? "bg-green-500" : "bg-gray-300"}`}
+							>
+								<div
+									className={`bg-white w-5 h-5 rounded-full shadow
+                    transform transition-transform
+                    ${alwaysRedirect ? "translate-x-7" : "translate-x-0"}`}
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	);  
 }

@@ -8,13 +8,13 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ShoppingBag, Store, Map, TrendingUp, CheckCircle, Star } from 'lucide-react';
-import { OptimizedImage } from '../OptimizedImage';
+import { ShoppingBag, Store, Map, TrendingUp, CheckCircle } from 'lucide-react';
+// import { OptimizedImage } from '../OptimizedImage';
 import largeFormat2 from '../../assets/images/largeFormat/large_2.jpg'
 import documentPrinting1 from '../../assets/images/documentPrinting/paper_1.jpg'
 import sticker1 from '../../assets/images/stickerPrinting/sticker_1.jpeg'
-import sticker4 from '../../assets/images/stickerPrinting/sticker_4.png'
-// import heroImage from '../../assets/images/hero/printill.jpg'
+// import sticker4 from '../../assets/images/stickerPrinting/sticker_4.png'
+import heroImage from '../../assets/images/hero/printill.jpg'
 import { type CountryConfig } from "../../config/countries";
 
 interface HeroSectionProps {
@@ -136,7 +136,7 @@ export function HeroSection({ country }: HeroSectionProps) {
 						</motion.div>
 
 						{/* Trust Indicators - Social Proof for SEO */}
-						<motion.div 
+						{/* <motion.div 
 							className="mt-8 flex items-center gap-6 pt-6 border-t border-gray-100 dark:border-gray-800"
 							variants={itemVariants}
 						>
@@ -173,7 +173,7 @@ export function HeroSection({ country }: HeroSectionProps) {
 									Trusted by leading businesses
 								</span>
 							</div>
-						</motion.div>
+						</motion.div> */}
 					</motion.div>
 
 					{/* Right Visual - Enhanced with large images and animations */}
@@ -215,14 +215,15 @@ export function HeroSection({ country }: HeroSectionProps) {
 
 							{/* Main Image - Large Visual */}
 							<div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#2a2418] relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-square bg-gray-100 transform transition-transform duration-500 hover:scale-105">
-								<OptimizedImage
-									src={sticker4}
+								{/* <OptimizedImage
+									src={heroImage}
 									alt="Professional large format printing services - banners, posters, and signage"
 									className="absolute inset-0 w-full h-full transition-transform duration-700 hover:scale-110"
 									objectFit="cover"
 									priority={true}
 									fadeIn={false}
-								/>
+								/> */}
+								<img src={heroImage} className="absolute inset-0 w-full h-full transition-transform duration-700 hover:scale-110" />
 								<div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
 
 								{/* Stats Card */}
@@ -266,13 +267,14 @@ export function HeroSection({ country }: HeroSectionProps) {
 										whileHover={{ scale: 1.1, boxShadow: "0 10px 25px rgba(0,0,0,0.2)" }}
 										transition={{ duration: 0.2 }}
 									>
-										<OptimizedImage
+										{/* <OptimizedImage
 											src={image.src}
 											alt={image.alt}
 											className="w-full h-full object-cover"
 											objectFit="cover"
 											fadeIn={false}
-										/>
+										/> */}
+										<img src={image.src} className="w-full h-full object-cover" />
 									</motion.div>
 								))}
 							</motion.div>
