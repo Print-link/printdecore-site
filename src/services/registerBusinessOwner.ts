@@ -1,34 +1,34 @@
-const url = "http://localhost:4000/api";
+const url = "https://api.printdecore.com/api";
 
 export interface CreateManagerData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  phoneNumber?: string;
+	firstName: string;
+	lastName: string;
+	email: string;
+	password: string;
+	phoneNumber?: string;
 }
 
 export const registerManager = async (payload: CreateManagerData) => {
-  try {
-    const response = await fetch(`${url}/managers`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+	try {
+		const response = await fetch(`${url}/managers`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify(payload),
+		});
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to register manager");
-    }
+		if (!response.ok) {
+			const errorData = await response.json();
+			throw new Error(errorData.message || "Failed to register manager");
+		}
 
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    if (error instanceof Error) {
-      throw new Error(error.message);
-    }
-    throw new Error("An unexpected error occurred");
-  }
+		const data = await response.json();
+		return data;
+	} catch (error) {
+		if (error instanceof Error) {
+			throw new Error(error.message);
+		}
+		throw new Error("An unexpected error occurred");
+	}
 };
