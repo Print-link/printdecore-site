@@ -34,10 +34,9 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
   const handleOptionClick = (path: string) => {
 		if (path === "/customers") {
 			localStorage.setItem("pd_user_role", "customer");
-			window.location.reload();
+			window.location.replace("https://app.printdecore.com");
 			return;
-		}
-		setIsOpen(false);
+		} else if (path === "/") setIsOpen(false);
 		navigate(`/${countryLocale}${path}`);
 	};
 

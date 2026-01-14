@@ -16,6 +16,7 @@ import sticker1 from '../../assets/images/stickerPrinting/sticker_1.jpeg'
 // import sticker4 from '../../assets/images/stickerPrinting/sticker_4.png'
 import heroImage from '../../assets/images/hero/printill.jpg'
 import { type CountryConfig } from "../../config/countries";
+import { useNavigate } from "react-router-dom";
 
 interface HeroSectionProps {
 	country: CountryConfig;
@@ -23,14 +24,15 @@ interface HeroSectionProps {
 
 export function HeroSection({ country }: HeroSectionProps) {
 	const heroRef = useRef<HTMLElement>(null);
+	const navigate = useNavigate();
 	const [contentRef, contentInView] = useInView({
 		threshold: 0.1,
-		triggerOnce: true
+		triggerOnce: true,
 	});
-	
+
 	const [imageRef, imageInView] = useInView({
 		threshold: 0.1,
-		triggerOnce: true
+		triggerOnce: true,
 	});
 
 	// Animation variants
@@ -40,9 +42,9 @@ export function HeroSection({ country }: HeroSectionProps) {
 			opacity: 1,
 			transition: {
 				duration: 0.6,
-				staggerChildren: 0.2
-			}
-		}
+				staggerChildren: 0.2,
+			},
+		},
 	};
 
 	const itemVariants = {
@@ -52,26 +54,29 @@ export function HeroSection({ country }: HeroSectionProps) {
 			y: 0,
 			transition: {
 				duration: 0.6,
-				ease: [0.25, 0.1, 0.25, 1] as const
-			}
-		}
+				ease: [0.25, 0.1, 0.25, 1] as const,
+			},
+		},
 	};
 
 	return (
-		<section 
+		<section
 			ref={heroRef}
 			className="relative w-full min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-white via-gray-50 to-primary/5 dark:from-[#181611] dark:via-[#1f1a12] dark:to-[#2a2418]"
 		>
 			{/* Animated Background Elements */}
 			<div className="absolute inset-0 overflow-hidden pointer-events-none">
 				<div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-				<div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+				<div
+					className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse"
+					style={{ animationDelay: "1s" }}
+				></div>
 			</div>
 
 			<div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 w-full">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 					{/* Left Content - SEO Optimized */}
-					<motion.div 
+					<motion.div
 						ref={contentRef}
 						className="flex flex-col gap-6 max-w-2xl"
 						variants={containerVariants}
@@ -79,7 +84,7 @@ export function HeroSection({ country }: HeroSectionProps) {
 						animate={contentInView ? "visible" : "hidden"}
 					>
 						{/* Main H1 Heading - Primary SEO Target - Country-Specific */}
-						<motion.h1 
+						<motion.h1
 							className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#181611] dark:text-white leading-[1.1]"
 							variants={itemVariants}
 						>
@@ -113,7 +118,7 @@ export function HeroSection({ country }: HeroSectionProps) {
 						</motion.h1>
 
 						{/* H2 Subheading - Secondary SEO Content - Country-Specific */}
-						<motion.h2 
+						<motion.h2
 							className="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg"
 							variants={itemVariants}
 						>
@@ -121,15 +126,24 @@ export function HeroSection({ country }: HeroSectionProps) {
 						</motion.h2>
 
 						{/* CTA Buttons */}
-						<motion.div 
+						<motion.div
 							className="flex flex-col sm:flex-row gap-4 pt-2"
 							variants={itemVariants}
 						>
-							<button className="flex items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-base font-bold text-[#181611] shadow-lg shadow-primary/20 transition-all hover:-translate-y-1 hover:shadow-xl active:translate-y-0">
+							<button
+								onClick={() => {
+									localStorage.setItem("pd_user_role", "customer");
+									window.location.reload();
+								}}
+								className="flex items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-base font-bold text-[#181611] shadow-lg shadow-primary/20 transition-all hover:-translate-y-1 hover:shadow-xl active:translate-y-0"
+							>
 								<ShoppingBag className="w-5 h-5" />
 								{country.content.hero.cta}
 							</button>
-							<button className="flex items-center justify-center gap-2 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-transparent px-8 py-4 text-base font-bold text-[#181611] dark:text-white transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300">
+							<button
+								onClick={() => navigate("/vendors")}
+								className="flex items-center justify-center gap-2 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-transparent px-8 py-4 text-base font-bold text-[#181611] dark:text-white transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300"
+							>
 								<Store className="w-5 h-5" />
 								Become a Vendor
 							</button>
@@ -177,7 +191,7 @@ export function HeroSection({ country }: HeroSectionProps) {
 					</motion.div>
 
 					{/* Right Visual - Enhanced with large images and animations */}
-					<motion.div 
+					<motion.div
 						ref={imageRef}
 						className="relative w-full h-full min-h-[500px] lg:min-h-[600px] flex items-center justify-center lg:justify-end"
 						initial={{ opacity: 0, x: 50 }}
@@ -190,10 +204,14 @@ export function HeroSection({ country }: HeroSectionProps) {
 						{/* Main Image Composition - Larger Scale */}
 						<div className="relative w-full max-w-2xl">
 							{/* Floating Card - Animated */}
-							<motion.div 
+							<motion.div
 								className="absolute -top-12 -left-8 z-20 w-56 rounded-xl bg-white dark:bg-[#2a2418] p-5 shadow-2xl border border-gray-100 dark:border-gray-700 hidden sm:block backdrop-blur-sm"
 								animate={{ y: [0, -10, 0] }}
-								transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+								transition={{
+									duration: 3,
+									repeat: Infinity,
+									ease: "easeInOut",
+								}}
 							>
 								<div className="flex items-center gap-3 mb-3">
 									<div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
@@ -223,7 +241,10 @@ export function HeroSection({ country }: HeroSectionProps) {
 									priority={true}
 									fadeIn={false}
 								/> */}
-								<img src={heroImage} className="absolute inset-0 w-full h-full transition-transform duration-700 hover:scale-110" />
+								<img
+									src={heroImage}
+									className="absolute inset-0 w-full h-full transition-transform duration-700 hover:scale-110"
+								/>
 								<div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
 
 								{/* Stats Card */}
@@ -235,7 +256,8 @@ export function HeroSection({ country }: HeroSectionProps) {
 											</p>
 											<div className="flex items-baseline gap-1">
 												<span className="text-2xl font-black text-[#181611] dark:text-white">
-													{country.content.trustIndicators?.vendorCount || "120+"}
+													{country.content.trustIndicators?.vendorCount ||
+														"120+"}
 												</span>
 												<span className="text-xs text-green-600 font-bold flex items-center">
 													<TrendingUp className="w-[14px] h-[14px]" />
@@ -251,7 +273,7 @@ export function HeroSection({ country }: HeroSectionProps) {
 							</div>
 
 							{/* Image Gallery Preview - Floating Cards with Hover Effects */}
-							<motion.div 
+							<motion.div
 								className="absolute -bottom-8 -right-8 z-10 flex gap-3 p-4 bg-white/95 dark:bg-[#2a2418]/95 backdrop-blur-md rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700"
 								whileHover={{ scale: 1.05 }}
 								transition={{ duration: 0.2 }}
@@ -259,12 +281,15 @@ export function HeroSection({ country }: HeroSectionProps) {
 								{[
 									{ src: documentPrinting1, alt: "Document printing services" },
 									{ src: sticker1, alt: "Custom sticker printing" },
-									{ src: largeFormat2, alt: "Large format printing" }
+									{ src: largeFormat2, alt: "Large format printing" },
 								].map((image, index) => (
 									<motion.div
 										key={index}
 										className="h-16 w-16 rounded-xl overflow-hidden border-2 border-white dark:border-gray-700 shadow-md cursor-pointer"
-										whileHover={{ scale: 1.1, boxShadow: "0 10px 25px rgba(0,0,0,0.2)" }}
+										whileHover={{
+											scale: 1.1,
+											boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
+										}}
 										transition={{ duration: 0.2 }}
 									>
 										{/* <OptimizedImage
@@ -274,7 +299,10 @@ export function HeroSection({ country }: HeroSectionProps) {
 											objectFit="cover"
 											fadeIn={false}
 										/> */}
-										<img src={image.src} className="w-full h-full object-cover" />
+										<img
+											src={image.src}
+											className="w-full h-full object-cover"
+										/>
 									</motion.div>
 								))}
 							</motion.div>
