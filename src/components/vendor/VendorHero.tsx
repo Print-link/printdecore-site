@@ -17,10 +17,10 @@ export function VendorHero({ country }: VendorHeroProps) {
 		country?.code === "NG"
 			? "+234"
 			: country?.code === "KE"
-			? "+254"
-			: country?.code === "ZA"
-			? "+27"
-			: "+233"
+				? "+254"
+				: country?.code === "ZA"
+					? "+27"
+					: "+233"
 	);
 	const [phoneNumber, setPhoneNumber] = useState("");
 	// const [city, setCity] = useState(country?.cities[0]?.name || "");
@@ -238,7 +238,7 @@ export function VendorHero({ country }: VendorHeroProps) {
 									htmlFor="password"
 									className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
 								>
-									Poassword
+									Password
 								</label>
 								<div className="relative flex flex-row items-center">
 									<input

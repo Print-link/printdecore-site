@@ -1,4 +1,5 @@
-const url = "https://api.printdecore.com/api";
+// const url = "https://api.printdecore.com/api";
+const url = "http://localhost:4000/api"
 
 export interface CreateManagerData {
 	firstName: string;
@@ -10,7 +11,7 @@ export interface CreateManagerData {
 
 export const registerManager = async (payload: CreateManagerData) => {
 	try {
-		const response = await fetch(`${url}/managers`, {
+		const response = await fetch(`${url}/auth/register`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
