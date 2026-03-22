@@ -109,16 +109,6 @@ export function Header({
 					)}
 
 					{country && <RegisterDropdown countryLocale={country.locale} />}
-
-					<button
-						onClick={() => {
-							localStorage.setItem("pd_user_role", "customer");
-							window.location.reload();
-						}}
-						className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-[#181611] transition-all duration-200 hover:shadow-md hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0"
-					>
-						Get Started
-					</button>
 				</div>
 
 				{/* Mobile Menu Button */}
@@ -173,15 +163,6 @@ export function Header({
 							</div>
 						)}
 
-						<button
-							onClick={() => {
-								localStorage.setItem("pd_user_role", "customer");
-								window.location.reload();
-							}}
-							className="mt-4 w-full rounded-xl bg-primary px-5 py-3 text-base font-bold text-[#181611] transition-all hover:shadow-md"
-						>
-							Get Started
-						</button>
 					</div>
 				</nav>
 			)}
