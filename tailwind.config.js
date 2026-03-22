@@ -80,6 +80,7 @@ export default {
         'pulse-slow': 'pulse 4s ease-in-out infinite',
         'bounce-slow': 'bounce 3s ease-in-out infinite',
         'spin-slow': 'spin 3s linear infinite',
+        'scroll-x': 'scrollX 30s linear infinite',
       },
       keyframes: {
         fadeInUp: {
@@ -101,6 +102,10 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-20px)' },
+        },
+        scrollX: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
       boxShadow: {
@@ -147,6 +152,13 @@ export default {
         },
         '.transform-gpu': {
           transform: 'translate3d(0, 0, 0)',
+        },
+        '.scrollbar-hide': {
+          '-ms-overflow-style': 'none',
+          'scrollbar-width': 'none',
+          '&::-webkit-scrollbar': {
+            display: 'none',
+          },
         },
       }
       addUtilities(newUtilities)

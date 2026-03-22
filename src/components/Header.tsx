@@ -1,3 +1,9 @@
+/**
+ * Header - Enterprise Redesign
+ *
+ * Clean, minimal header with sticky behavior and clear CTA.
+ */
+
 import { useMemo } from "react";
 import logoArt from "../assets/LogoArt.png";
 import { CountrySelector } from "./CountrySelector";
@@ -24,75 +30,77 @@ export function Header({
 }: HeaderProps) {
 	const { isScrolled, scrollY, scrollDirection } = useScroll(30);
 
-	// Compute visibility directly from scroll state
 	const isVisible = useMemo(() => {
 		return scrollY <= 100 || scrollDirection === "up";
 	}, [scrollY, scrollDirection]);
 
-	const headerClasses = `
-		sticky z-50 w-full border-b transition-all duration-300 ease-in-out
-		${
-			isScrolled
-				? "bg-white/95 dark:bg-[#181611]/95 backdrop-blur-lg shadow-md border-[#e5e7eb] dark:border-[#3a3528]"
-				: "bg-white/90 dark:bg-[#181611]/90 backdrop-blur-md border-[#e5e7eb] dark:border-[#3a3528]"
-		}
-		${isVisible ? "translate-y-0" : "-translate-y-full"}
-	`;
-
-	const containerClasses = `
-		px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex items-center justify-between relative transition-all duration-300 ease-in-out
-		${isScrolled ? "h-14" : "h-16"}
-	`;
-
-	const logoClasses = `
-		absolute left-2 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-10 transition-all duration-300 ease-in-out
-		${isScrolled ? "h-20" : "h-28"}
-	`;
-
 	return (
-		<header className={headerClasses}>
-			<div className={containerClasses}>
+		<header
+			className={`sticky top-0 z-50 w-full transition-all duration-300 ease-in-out ${
+				isScrolled
+					? "bg-white/95 dark:bg-[#181611]/95 backdrop-blur-xl shadow-sm border-b border-gray-100 dark:border-gray-800/50"
+					: "bg-white/80 dark:bg-[#181611]/80 backdrop-blur-md border-b border-transparent"
+			} ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
+		>
+			<div
+				className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-all duration-300 ${
+					isScrolled ? "h-16" : "h-20"
+				}`}
+			>
 				{/* Logo */}
 				<button
 					onClick={() => setCurrentPage("home")}
-					className={logoClasses}
-					style={{ maxWidth: "calc(100% - 60px)" }}
+					className="flex-shrink-0 relative z-10"
 				>
 					<img
 						src={logoArt}
 						alt="Printdecore Logo"
-						className="w-auto max-w-full transition-all duration-300"
-						style={{ height: isScrolled ? "80px" : "112px" }}
+						className={`w-auto transition-all duration-300 ${
+							isScrolled ? "h-14" : "h-16"
+						}`}
 					/>
 				</button>
 
 				{/* Desktop Navigation */}
 				<nav
-					className={`hidden md:flex items-center gap-8 ml-auto transition-opacity duration-300 ${
-						isScrolled ? "opacity-90" : "opacity-100"
-					}`}
+					className="hidden md:flex items-center gap-8"
 					aria-label="Main navigation"
 				>
 					<button
-						onClick={() => setCurrentPage("how-it-works")}
-						className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"
+						onClick={() => setCurrentPage("home")}
+						className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
 					>
-						How it Works
+						Home
+					</button>
+					<button
+						onClick={() => {
+							const el = document.getElementById("how-it-works");
+							if (el) {
+								el.scrollIntoView({ behavior: "smooth" });
+							} else {
+								setCurrentPage("how-it-works");
+							}
+						}}
+						className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
+					>
+						How It Works
 					</button>
 					<button
 						onClick={() => setCurrentPage("about")}
-						className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"
+						className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
 					>
-						About Us
+						About
+					</button>
+					<button
+						onClick={() => setCurrentPage("vendors")}
+						className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
+					>
+						For Vendors
 					</button>
 				</nav>
 
-				{/* Country Selector & Auth - Hidden on mobile */}
-				<div
-					className={`hidden md:flex items-center gap-4 transition-opacity duration-300 ${
-						isScrolled ? "opacity-90" : "opacity-100"
-					}`}
-				>
+				{/* Right side - CTA + Country + Auth */}
+				<div className="hidden md:flex items-center gap-3">
 					{country && onCountryChange && (
 						<CountrySelector
 							currentCountry={country}
@@ -101,18 +109,25 @@ export function Header({
 					)}
 
 					{country && <RegisterDropdown countryLocale={country.locale} />}
-					{/* <button className="flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-[#181611] transition-transform hover:scale-105 active:scale-95 shadow-sm hover:shadow-md">
+
+					<button
+						onClick={() => {
+							localStorage.setItem("pd_user_role", "customer");
+							window.location.reload();
+						}}
+						className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-[#181611] transition-all duration-200 hover:shadow-md hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0"
+					>
 						Get Started
-					</button> */}
+					</button>
 				</div>
 
 				{/* Mobile Menu Button */}
 				<button
-					className="md:hidden p-2 absolute right-2 sm:right-4 z-20"
+					className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
 					onClick={() => setIsMenuOpen(!isMenuOpen)}
 					aria-label="Toggle menu"
 				>
-					<span className="material-symbols-outlined">
+					<span className="material-symbols-outlined text-[#181611] dark:text-white">
 						{isMenuOpen ? "close" : "menu"}
 					</span>
 				</button>
@@ -121,45 +136,52 @@ export function Header({
 			{/* Mobile Menu */}
 			{isMenuOpen && (
 				<nav
-					className="md:hidden border-t border-[#e5e7eb] dark:border-[#3a3528] bg-white dark:bg-[#181611] p-4"
+					className="md:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-[#181611]"
 					aria-label="Mobile navigation"
 				>
-					<div className="flex flex-col gap-4">
+					<div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-1">
 						{country && onCountryChange && (
-							<div className="pb-2 border-b border-gray-200 dark:border-gray-700">
+							<div className="pb-4 mb-4 border-b border-gray-100 dark:border-gray-800">
 								<CountrySelector
 									currentCountry={country}
 									onCountryChange={onCountryChange}
 								/>
 							</div>
 						)}
-						<button
-							onClick={() => {
-								setCurrentPage("how-it-works");
-								setIsMenuOpen(false);
-							}}
-							className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors text-left"
-						>
-							How it Works
-						</button>
-						<button
-							onClick={() => {
-								setCurrentPage("about");
-								setIsMenuOpen(false);
-							}}
-							className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors text-left"
-						>
-							About Us
-						</button>
+
+						{[
+							{ label: "Home", page: "home" as Page },
+							{ label: "How It Works", page: "how-it-works" as Page },
+							{ label: "About", page: "about" as Page },
+							{ label: "For Vendors", page: "vendors" as Page },
+						].map((item) => (
+							<button
+								key={item.page}
+								onClick={() => {
+									setCurrentPage(item.page);
+									setIsMenuOpen(false);
+								}}
+								className="text-left text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white py-3 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
+							>
+								{item.label}
+							</button>
+						))}
 
 						{country && (
-							<div className="pb-2 border-b border-gray-200 dark:border-gray-700">
+							<div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800">
 								<RegisterDropdown countryLocale={country.locale} />
 							</div>
 						)}
-						{/* <button className="flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-[#181611] transition-transform hover:scale-105 active:scale-95 shadow-sm hover:shadow-md w-fit">
+
+						<button
+							onClick={() => {
+								localStorage.setItem("pd_user_role", "customer");
+								window.location.reload();
+							}}
+							className="mt-4 w-full rounded-xl bg-primary px-5 py-3 text-base font-bold text-[#181611] transition-all hover:shadow-md"
+						>
 							Get Started
-						</button> */}
+						</button>
 					</div>
 				</nav>
 			)}

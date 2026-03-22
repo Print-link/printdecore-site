@@ -99,8 +99,8 @@ GH: {
         cta: 'Order a Print'
       },
       trustIndicators: {
-        vendorCount: '120+',
-        deliveryTime: '24 hours',
+        vendorCount: 'Growing',
+        deliveryTime: 'Fast',
         coverage: 'Accra, Kumasi, Tema'
       }
     }
@@ -164,8 +164,8 @@ NG: {
         cta: 'Order a Print'
       },
       trustIndicators: {
-        vendorCount: '200+',
-        deliveryTime: '24 hours',
+        vendorCount: 'Growing',
+        deliveryTime: 'Fast',
         coverage: 'Lagos, Abuja, Port Harcourt'
       }
     }
@@ -229,8 +229,8 @@ ZA: {
         cta: 'Order a Print'
       },
       trustIndicators: {
-        vendorCount: '150+',
-        deliveryTime: '24 hours',
+        vendorCount: 'Growing',
+        deliveryTime: 'Fast',
         coverage: 'Johannesburg, Cape Town, Durban'
       }
     }
@@ -288,8 +288,8 @@ KE: {
         cta: 'Order a Print'
       },
       trustIndicators: {
-        vendorCount: '100+',
-        deliveryTime: '24 hours',
+        vendorCount: 'Growing',
+        deliveryTime: 'Fast',
         coverage: 'Nairobi, Mombasa'
       }
     }

@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface RegisterDropdownProps {
   countryLocale: string;
@@ -17,55 +17,58 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
   // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     }
 
     if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen]);
 
   const handleOptionClick = (path: string) => {
-		if (path === "/customers") {
-			localStorage.setItem("pd_user_role", "customer");
-			window.location.replace("https://app.printdecore.com");
-			return;
-		} else if (path === "/") setIsOpen(false);
-		navigate(`/${countryLocale}${path}`);
-	};
+    if (path === "/customers") {
+      localStorage.setItem("pd_user_role", "customer");
+      window.location.replace("https://app.printdecore.com");
+      return;
+    } else if (path === "/") setIsOpen(false);
+    navigate(`/${countryLocale}${path}`);
+  };
 
-	const registerOptions = [
-		{
-			id: "print-agent",
-			icon: "person",
-			title: "Become a Print Agent",
-			description:
-				"Join our network and earn money by connecting customers with print services",
-			path: "/vendors",
-		},
-		{
-			id: "courier",
-			icon: "local_shipping",
-			title: "Become a Courier",
-			description:
-				"Deliver prints and packages. Flexible hours, competitive pay",
-			path: "/vendors?register=courier",
-		},
-		{
-			id: "browse-shops",
-			icon: "storefront",
-			title: "Browse Local Print Shops",
-			description:
-				"Discover and connect with top-rated printing vendors in your area",
-			path: "/customers",
-		},
-	];
+  const registerOptions = [
+    {
+      id: "print-agent",
+      icon: "person",
+      title: "Become a Print Agent",
+      description:
+        "Join our network and earn money by connecting customers with print services",
+      path: "/vendors",
+    },
+    // {
+    // 	id: "courier",
+    // 	icon: "local_shipping",
+    // 	title: "Become a Courier",
+    // 	description:
+    // 		"Deliver prints and packages. Flexible hours, competitive pay",
+    // 	path: "/vendors?register=courier",
+    // },
+    {
+      id: "browse-shops",
+      icon: "storefront",
+      title: "Browse Local Print Shops",
+      description:
+        "Discover and connect with top-rated printing vendors in your area",
+      path: "/customers",
+    },
+  ];
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -77,9 +80,9 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
         aria-haspopup="true"
       >
         Register
-        <span 
-          className="material-symbols-outlined text-[16px] ml-2 transition-transform" 
-          style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+        <span
+          className="material-symbols-outlined text-[16px] ml-2 transition-transform"
+          style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
         >
           expand_more
         </span>
@@ -122,4 +125,3 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
     </div>
   );
 }
-

@@ -156,8 +156,8 @@ export function StructuredData({ country, city, page = 'home' }: StructuredDataP
       "name": "Printdecore",
       "url": "https://printdecore.com"
     },
-    "ratingValue": "4.8",
-    "reviewCount": "523",
+    "ratingValue": "5",
+    "reviewCount": "1",
     "bestRating": "5",
     "worstRating": "1"
   };

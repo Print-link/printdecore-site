@@ -1,136 +1,197 @@
 /**
- * Features Section Component
- * 
- * Displays key features/benefits of Printdecore.
- * SEO-optimized with structured data.
+ * Features Section - Image-Driven
+ *
+ * Split layout with a large image on one side and feature list on the other.
+ * Images tell the story instead of just icons.
  */
 
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 import { type CountryConfig } from "../../config/countries";
+import securePayment from "../../assets/images/whyjoin/securePaymentImage.jpg";
+import customerAccess from "../../assets/images/whyjoin/instantCustomerAccessImage.jpg";
 
 interface FeaturesSectionProps {
 	country: CountryConfig;
 }
 
 export function FeaturesSection({ country: _country }: FeaturesSectionProps) {
-	const features = [
-		{
-			icon: "rocket_launch",
-			title: "Fast Turnaround",
-			description:
-				"From design to delivery in record time. Most orders are processed and shipped within 24 hours.",
-			iconBg: "bg-blue-100 dark:bg-blue-900/30",
-			iconColor: "text-blue-600 dark:text-blue-400",
-		},
-		{
-			icon: "store",
-			title: "Local Vendors",
-			description:
-				"Support your community. We connect you with vetted, high-quality printing shops in your city.",
-			iconBg: "bg-orange-100 dark:bg-orange-900/30",
-			iconColor: "text-orange-600 dark:text-orange-400",
-		},
-		{
-			icon: "sell",
-			title: "Transparent Pricing",
-			description:
-				"No hidden fees. See exactly what you pay for before you order, with competitive market rates.",
-			iconBg: "bg-green-100 dark:bg-green-900/30",
-			iconColor: "text-green-600 dark:text-green-400",
-		},
-		{
-			icon: "lock_open",
-			title: "Secure Payments",
-			description:
-				"Your transactions are protected. We use industry-standard encryption to keep your data safe.",
-			iconBg: "bg-purple-100 dark:bg-purple-900/30",
-			iconColor: "text-purple-600 dark:text-purple-400",
-		},
-	];
+	const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
+	const [ref2, inView2] = useInView({ threshold: 0.1, triggerOnce: true });
 
 	return (
 		<section
-			className="py-20 bg-white dark:bg-[#1f1a12] relative overflow-hidden"
+			className="bg-white dark:bg-[#181611]"
 			itemScope
 			itemType="https://schema.org/Service"
 		>
-			{/* Dotted Background Pattern */}
-			<div
-				className="absolute inset-0 opacity-5 pointer-events-none"
-				style={{
-					backgroundImage: "radial-gradient(#181611 1px, transparent 1px)",
-					backgroundSize: "24px 24px",
-				}}
-			></div>
-
-			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-				{/* Section Header - SEO Optimized */}
-				<div className="text-center max-w-3xl mx-auto mb-16">
-					<h2 className="text-base font-bold text-primary uppercase tracking-wide mb-2">
-						Why Printdecore
-					</h2>
-					<h3
-						className="text-3xl md:text-4xl font-extrabold text-[#181611] dark:text-white mb-6"
-						itemProp="name"
+			{/* Block 1: Image left, content right */}
+			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+				<div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+					{/* Image */}
+					<motion.div
+						ref={ref}
+						className="w-full lg:w-1/2"
+						initial={{ opacity: 0, x: -30 }}
+						animate={inView ? { opacity: 1, x: 0 } : {}}
+						transition={{ duration: 0.6 }}
 					>
-						The Smartest Way to Manage Your Printing Needs
-					</h3>
-					<p
-						className="text-lg text-gray-600 dark:text-gray-300"
-						itemProp="description"
-					>
-						We are transforming the fragmented printing industry into a
-						streamlined digital experience. Here is why thousands of businesses
-						trust us.
-					</p>
-				</div>
+						<div className="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+							<img
+								src={customerAccess}
+								alt="Customer browsing print vendors on Printdecore"
+								className="w-full h-full object-cover"
+							/>
+						</div>
+					</motion.div>
 
-				{/* Features Grid - Structured Data Ready */}
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-					{features.map((feature) => (
-						<article
-							key={feature.title}
-							className="group p-8 rounded-2xl bg-background-light dark:bg-[#2a2418] hover:bg-white dark:hover:bg-[#322c1e] transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-gray-700"
-							itemScope
-							itemType="https://schema.org/Service"
+					{/* Content */}
+					<motion.div
+						className="w-full lg:w-1/2"
+						initial={{ opacity: 0, x: 30 }}
+						animate={inView ? { opacity: 1, x: 0 } : {}}
+						transition={{ duration: 0.6, delay: 0.15 }}
+					>
+						<p className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
+							Why Printdecore
+						</p>
+						<h2
+							className="text-3xl sm:text-4xl font-extrabold text-[#181611] dark:text-white mb-6"
+							itemProp="name"
 						>
-							<div
-								className={`h-14 w-14 rounded-xl ${feature.iconBg} flex items-center justify-center ${feature.iconColor} mb-6 group-hover:scale-110 transition-transform duration-300`}
-							>
-								<span className="material-symbols-outlined text-3xl">
-									{feature.icon}
-								</span>
-							</div>
-							<h4
-								className="text-xl font-bold text-[#181611] dark:text-white mb-3"
-								itemProp="name"
-							>
-								{feature.title}
-							</h4>
-							<p
-								className="text-gray-600 dark:text-gray-400 leading-relaxed"
-								itemProp="description"
-							>
-								{feature.description}
-							</p>
-						</article>
-					))}
-				</div>
+							Skip the queues. Print from anywhere.
+						</h2>
+						<p
+							className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed"
+							itemProp="description"
+						>
+							We're connecting businesses with the best local print vendors —
+							turning a fragmented industry into a seamless digital experience.
+						</p>
 
-				{/* Explore Link */}
-				<div className="mt-16 text-center">
-					<a
-						href="#features"
-						className="inline-flex items-center justify-center gap-2 text-primary font-bold hover:underline underline-offset-4 transition-all"
-						aria-label="Explore all Printdecore features"
-					>
-						Explore all features
-						<span className="material-symbols-outlined text-sm">
-							arrow_forward
-						</span>
-					</a>
+						<div className="space-y-5">
+							{[
+								{
+									icon: "rocket_launch",
+									title: "Fast Turnaround",
+									description:
+										"Most orders are processed and delivered the same day or next day.",
+								},
+								{
+									icon: "storefront",
+									title: "Verified Local Vendors",
+									description:
+										"Every vendor is vetted for quality. Support print shops in your community.",
+								},
+								{
+									icon: "sell",
+									title: "Transparent Pricing",
+									description:
+										"Compare prices upfront. No hidden fees, no surprises at checkout.",
+								},
+							].map((feature) => (
+								<div key={feature.title} className="flex gap-4">
+									<div className="flex-shrink-0 h-11 w-11 rounded-xl bg-primary/10 flex items-center justify-center">
+										<span className="material-symbols-outlined text-xl text-primary">
+											{feature.icon}
+										</span>
+									</div>
+									<div>
+										<h3 className="text-base font-bold text-[#181611] dark:text-white mb-0.5">
+											{feature.title}
+										</h3>
+										<p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+											{feature.description}
+										</p>
+									</div>
+								</div>
+							))}
+						</div>
+					</motion.div>
+				</div>
+			</div>
+
+			{/* Block 2: Content left, image right */}
+			<div className="bg-background-light dark:bg-background-dark">
+				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+					<div className="flex flex-col lg:flex-row-reverse gap-12 lg:gap-20 items-center">
+						{/* Image */}
+						<motion.div
+							ref={ref2}
+							className="w-full lg:w-1/2"
+							initial={{ opacity: 0, x: 30 }}
+							animate={inView2 ? { opacity: 1, x: 0 } : {}}
+							transition={{ duration: 0.6 }}
+						>
+							<div className="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+								<img
+									src={securePayment}
+									alt="Secure payment processing on Printdecore"
+									className="w-full h-full object-cover"
+								/>
+							</div>
+						</motion.div>
+
+						{/* Content */}
+						<motion.div
+							className="w-full lg:w-1/2"
+							initial={{ opacity: 0, x: -30 }}
+							animate={inView2 ? { opacity: 1, x: 0 } : {}}
+							transition={{ duration: 0.6, delay: 0.15 }}
+						>
+							<p className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
+								Secure by Default
+							</p>
+							<h2 className="text-3xl sm:text-4xl font-extrabold text-[#181611] dark:text-white mb-6">
+								Your money is protected on every order
+							</h2>
+							<p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+								We built the payment system around trust. Every transaction
+								is escrow-protected, so you only pay when you're satisfied.
+							</p>
+
+							<div className="space-y-5">
+								{[
+									{
+										icon: "lock",
+										title: "Escrow Payments",
+										description:
+											"Your payment is held securely until you confirm delivery and satisfaction.",
+									},
+									{
+										icon: "credit_card",
+										title: "Paystack Powered",
+										description:
+											"Industry-standard payment processing. Cards, mobile money, and bank transfers.",
+									},
+									{
+										icon: "support_agent",
+										title: "Dispute Resolution",
+										description:
+											"If something goes wrong, our support team steps in to make it right.",
+									},
+								].map((feature) => (
+									<div key={feature.title} className="flex gap-4">
+										<div className="flex-shrink-0 h-11 w-11 rounded-xl bg-primary/10 flex items-center justify-center">
+											<span className="material-symbols-outlined text-xl text-primary">
+												{feature.icon}
+											</span>
+										</div>
+										<div>
+											<h3 className="text-base font-bold text-[#181611] dark:text-white mb-0.5">
+												{feature.title}
+											</h3>
+											<p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+												{feature.description}
+											</p>
+										</div>
+									</div>
+								))}
+							</div>
+						</motion.div>
+					</div>
 				</div>
 			</div>
 		</section>
 	);
 }
-

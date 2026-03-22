@@ -69,7 +69,7 @@ export function HowItWorksSteps() {
         {/* Trust Indicator */}
         <div className="mt-10 flex items-center justify-center gap-2 text-sm text-slate-500 dark:text-slate-400">
           <span className="material-symbols-outlined text-lg text-green-500">verified_user</span>
-          <span>Trusted by 500+ businesses across the region</span>
+          <span>Trusted by businesses across the region</span>
         </div>
       </div>
     </section>

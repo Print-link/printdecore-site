@@ -256,12 +256,11 @@ export function HeroSection({ country }: HeroSectionProps) {
 											</p>
 											<div className="flex items-baseline gap-1">
 												<span className="text-2xl font-black text-[#181611] dark:text-white">
-													{country.content.trustIndicators?.vendorCount ||
-														"120+"}
+													Near You
 												</span>
 												<span className="text-xs text-green-600 font-bold flex items-center">
 													<TrendingUp className="w-[14px] h-[14px]" />
-													Active
+													Live
 												</span>
 											</div>
 										</div>
