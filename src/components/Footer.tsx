@@ -27,7 +27,7 @@ const footerLinks = {
     { label: "Growth Plans", href: "{{locale}}/growth-plans" },
   ],
   company: [
-    { label: "About Us", href: "#about" },
+    { label: "About Us", href: "{{locale}}/team" },
     // { label: "Careers", href: "#" },
     { label: "Blog", href: "{{locale}}/blog" },
     // { label: "Press", href: "#" },

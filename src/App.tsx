@@ -14,6 +14,7 @@ import { CommissionPayouts } from "./pages/CommissionPayouts";
 import { GrowthPlans } from "./pages/GrowthPlans";
 import { Contact } from "./pages/Contact";
 import { Blog } from "./pages/Blog";
+import { Team } from "./pages/Team";
 import { SEOContentBlock } from "./components/SEOContentBlock";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -31,6 +32,7 @@ type Page =
   | "vendors"
   | "how-it-works"
   | "about"
+  | "team"
   | "commission-payouts"
   | "growth-plans"
   | "contact"
@@ -52,6 +54,7 @@ function AppContent() {
     if (path.includes("/growth-plans")) return "growth-plans";
     if (path.includes("/vendors")) return "vendors";
     if (path.includes("/how-it-works")) return "how-it-works";
+    if (path.includes("/team")) return "team";
     if (path.includes("/about")) return "about";
     if (path.includes("/404")) return "about"; // Treat 404 as about for SEO purposes
     return "home";
@@ -67,6 +70,7 @@ function AppContent() {
       vendors: `/${locale}/vendors`,
       "how-it-works": `/${locale}/how-it-works`,
       about: `/${locale}/about`,
+      team: `/${locale}/team`,
       "commission-payouts": `/${locale}/commission-payouts`,
       "growth-plans": `/${locale}/growth-plans`,
       contact: `/${locale}/contact`,
@@ -113,6 +117,8 @@ function AppContent() {
         return (
           <About setCurrentPage={handlePageChange} /*country={country}*/ />
         );
+      case "team":
+        return <Team country={country} />;
       case "commission-payouts":
         return <CommissionPayouts country={country} />;
       case "growth-plans":
@@ -131,7 +137,11 @@ function AppContent() {
       <UserGateway>
         {currentPage === "home" && <OnboardRedirectGateV2 country={country} />}
         {/* Dynamic SEO Meta Tags */}
-        <SEOHead country={country} city={cityObject} page={currentPage} />
+        <SEOHead
+          country={country}
+          city={cityObject}
+          page={currentPage as any}
+        />
 
         {/* Header Navigation - always visible */}
         <Header
@@ -167,6 +177,7 @@ function App() {
         <Route path="/:locale/vendors" element={<AppContent />} />
         <Route path="/:locale/how-it-works" element={<AppContent />} />
         <Route path="/:locale/about" element={<AppContent />} />
+        <Route path="/:locale/team" element={<AppContent />} />
         <Route path="/:locale/commission-payouts" element={<AppContent />} />
         <Route path="/:locale/growth-plans" element={<AppContent />} />
         <Route path="/:locale/contact" element={<AppContent />} />
