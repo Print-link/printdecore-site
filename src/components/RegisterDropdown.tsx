@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { WaitlistModal } from "./WaitlistModal";
 
 interface RegisterDropdownProps {
   countryLocale: string;
@@ -11,6 +12,7 @@ interface RegisterDropdownProps {
  */
 export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [showWaitlist, setShowWaitlist] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -35,11 +37,13 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
   }, [isOpen]);
 
   const handleOptionClick = (path: string) => {
-    if (path === "/customers") {
-      localStorage.setItem("pd_user_role", "customer");
-      window.location.replace("https://app.printdecore.com");
+    if (path === "/waitlist") {
+      setIsOpen(false);
+      setShowWaitlist(true);
       return;
-    } else if (path === "/") setIsOpen(false);
+    } else if (path === "/") {
+      setIsOpen(false);
+    }
     navigate(`/${countryLocale}${path}`);
   };
 
@@ -61,12 +65,12 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
     // 	path: "/vendors?register=courier",
     // },
     {
-      id: "browse-shops",
-      icon: "storefront",
-      title: "Browse Local Print Shops",
+      id: "join-waitlist",
+      icon: "notification_add",
+      title: "Join Waitlist",
       description:
-        "Discover and connect with top-rated printing vendors in your area",
-      path: "/customers",
+        "Be the first to know when we launch. Sign up for early access",
+      path: "/waitlist",
     },
   ];
 
@@ -122,6 +126,11 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
           </div>
         </div>
       )}
+      <WaitlistModal
+        isOpen={showWaitlist}
+        onClose={() => setShowWaitlist(false)}
+        country={countryLocale.toUpperCase()}
+      />
     </div>
   );
 }

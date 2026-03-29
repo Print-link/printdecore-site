@@ -1,3 +1,5 @@
+import { WaitlistForm } from "../home/WaitlistForm";
+
 export function VendorCTA() {
   return (
     <section className="w-full px-6 md:px-10 lg:px-40 py-24 bg-white dark:bg-background-dark">
@@ -17,20 +19,15 @@ export function VendorCTA() {
               Ready to grow your printing business?
             </h2>
             <p className="text-gray-300 text-lg md:text-xl font-normal max-w-2xl">
-              Join the leading marketplace for print vendors in Africa. Setup takes less than 5 minutes.
+              We're launching soon. Join the vendor waitlist to get early access and start receiving orders from day one.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mt-4">
-              <button className="flex min-w-[200px] cursor-pointer items-center justify-center rounded-lg h-14 px-8 bg-primary hover:bg-primary-dark text-[#181611] text-lg font-bold transition-all shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1">
-                Become a Vendor
-              </button>
-              <button className="flex min-w-[200px] cursor-pointer items-center justify-center rounded-lg h-14 px-8 bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm text-white text-lg font-bold transition-all">
-                Contact Sales
-              </button>
-            </div>
+            <WaitlistForm
+              userType="vendor"
+              variant="cta"
+            />
           </div>
         </div>
       </div>
     </section>
   )
 }
-

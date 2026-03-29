@@ -92,12 +92,6 @@ export function HowItWorksSection({ country }: HowItWorksSectionProps) {
                     alt={step.imageAlt}
                     className="w-full h-full object-cover"
                   />
-                  {/* Step number overlay */}
-                  <div className="absolute top-5 left-5 h-12 w-12 rounded-xl bg-primary flex items-center justify-center">
-                    <span className="text-lg font-extrabold text-[#181611]">
-                      {step.number}
-                    </span>
-                  </div>
                 </div>
               </div>
 

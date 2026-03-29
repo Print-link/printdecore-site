@@ -27,8 +27,8 @@ export function VendorHero({ country: _country }: VendorHeroProps) {
           </h1>
 
           <p className="text-xl text-gray-300 leading-relaxed mb-8 max-w-lg">
-            Join the leading marketplace for print vendors in Africa. Receive
-            orders, manage your business, and get paid — all from one dashboard.
+            Receive orders, manage your business, and get paid — all from one
+            dashboard.
           </p>
 
           {/* Trust indicators */}

@@ -97,6 +97,22 @@ export function Header({
 					>
 						For Vendors
 					</button>
+					<button
+						onClick={() => {
+							const el = document.getElementById("resources");
+							if (el) {
+								el.scrollIntoView({ behavior: "smooth" });
+							} else {
+								setCurrentPage("home");
+								setTimeout(() => {
+									document.getElementById("resources")?.scrollIntoView({ behavior: "smooth" });
+								}, 100);
+							}
+						}}
+						className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
+					>
+						Resources
+					</button>
 				</nav>
 
 				{/* Right side - CTA + Country + Auth */}
@@ -156,6 +172,23 @@ export function Header({
 								{item.label}
 							</button>
 						))}
+						<button
+							onClick={() => {
+								setIsMenuOpen(false);
+								const el = document.getElementById("resources");
+								if (el) {
+									el.scrollIntoView({ behavior: "smooth" });
+								} else {
+									setCurrentPage("home");
+									setTimeout(() => {
+										document.getElementById("resources")?.scrollIntoView({ behavior: "smooth" });
+									}, 100);
+								}
+							}}
+							className="text-left text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white py-3 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
+						>
+							Resources
+						</button>
 
 						{country && (
 							<div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800">

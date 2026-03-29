@@ -1,156 +1,173 @@
 /**
  * Hero Section Component
- * 
+ *
  * Main hero section with SEO-optimized content, CTA buttons, and trust indicators.
  * Enhanced with large visuals and smooth animations similar to Bolt's website.
  */
 
-import { useRef } from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { ShoppingBag, Store, Map, TrendingUp, CheckCircle } from 'lucide-react';
-// import { OptimizedImage } from '../OptimizedImage';
-import largeFormat2 from '../../assets/images/largeFormat/large_2.jpg'
-import documentPrinting1 from '../../assets/images/documentPrinting/paper_1.jpg'
-import sticker1 from '../../assets/images/stickerPrinting/sticker_1.jpeg'
-// import sticker4 from '../../assets/images/stickerPrinting/sticker_4.png'
-import heroImage from '../../assets/images/hero/printill.jpg'
+import { useRef, useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+import { Map, TrendingUp, CheckCircle } from "lucide-react";
+import largeFormat2 from "../../assets/images/largeFormat/large_2.jpg";
+import largeFormat3 from "../../assets/images/largeFormat/large_3.jpg";
+import documentPrinting1 from "../../assets/images/documentPrinting/paper_1.jpg";
+// import documentPrinting2 from "../../assets/images/documentPrinting/paper_2.jpg";
+import sticker1 from "../../assets/images/stickerPrinting/sticker_1.jpeg";
+import heroImage from "../../assets/images/hero/printill.jpg";
 import { type CountryConfig } from "../../config/countries";
-import { useNavigate } from "react-router-dom";
+import hero1 from "../../assets/hero1.jpg";
+import hero2 from "../../assets/hero2.jpg";
+import hero3 from "../../assets/hero3.jpg";
+import hero4 from "../../assets/hero4.jpg";
+// import { useNavigate } from "react-router-dom";
+import { WaitlistForm } from "./WaitlistForm";
+
+const heroImages = [
+  hero1,
+  heroImage,
+  hero2,
+  hero3,
+  hero4,
+  documentPrinting1,
+  largeFormat3,
+  //   documentPrinting2,
+  sticker1,
+];
 
 interface HeroSectionProps {
-	country: CountryConfig;
+  country: CountryConfig;
 }
 
 export function HeroSection({ country }: HeroSectionProps) {
-	const heroRef = useRef<HTMLElement>(null);
-	const navigate = useNavigate();
-	const [contentRef, contentInView] = useInView({
-		threshold: 0.1,
-		triggerOnce: true,
-	});
+  const heroRef = useRef<HTMLElement>(null);
+  //   const navigate = useNavigate();
+  const [currentImage, setCurrentImage] = useState(0);
+  const [contentRef, contentInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
 
-	const [imageRef, imageInView] = useInView({
-		threshold: 0.1,
-		triggerOnce: true,
-	});
+  const [imageRef, imageInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
 
-	// Animation variants
-	const containerVariants = {
-		hidden: { opacity: 0 },
-		visible: {
-			opacity: 1,
-			transition: {
-				duration: 0.6,
-				staggerChildren: 0.2,
-			},
-		},
-	};
+  // Rotate images every 4 seconds
+  const nextImage = useCallback(() => {
+    setCurrentImage((prev) => (prev + 1) % heroImages.length);
+  }, []);
 
-	const itemVariants = {
-		hidden: { opacity: 0, y: 30 },
-		visible: {
-			opacity: 1,
-			y: 0,
-			transition: {
-				duration: 0.6,
-				ease: [0.25, 0.1, 0.25, 1] as const,
-			},
-		},
-	};
+  useEffect(() => {
+    const interval = setInterval(nextImage, 4000);
+    return () => clearInterval(interval);
+  }, [nextImage]);
 
-	return (
-		<section
-			ref={heroRef}
-			className="relative w-full min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-white via-gray-50 to-primary/5 dark:from-[#181611] dark:via-[#1f1a12] dark:to-[#2a2418]"
-		>
-			{/* Animated Background Elements */}
-			<div className="absolute inset-0 overflow-hidden pointer-events-none">
-				<div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-				<div
-					className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse"
-					style={{ animationDelay: "1s" }}
-				></div>
-			</div>
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.2,
+      },
+    },
+  };
 
-			<div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 w-full">
-				<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-					{/* Left Content - SEO Optimized */}
-					<motion.div
-						ref={contentRef}
-						className="flex flex-col gap-6 max-w-2xl"
-						variants={containerVariants}
-						initial="hidden"
-						animate={contentInView ? "visible" : "hidden"}
-					>
-						{/* Main H1 Heading - Primary SEO Target - Country-Specific */}
-						<motion.h1
-							className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#181611] dark:text-white leading-[1.1]"
-							variants={itemVariants}
-						>
-							Print{" "}
-							<span className="text-primary relative inline-block">
-								Smarter
-								<svg
-									className="absolute w-full h-3 -bottom-1 left-0 text-primary/30 -z-10"
-									preserveAspectRatio="none"
-									viewBox="0 0 100 10"
-								>
-									<path
-										d="M0 5 Q 50 10 100 5"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="8"
-									></path>
-								</svg>
-							</span>
-							. <br />
-							Faster.{" "}
-							{country.content.hero.headline.includes("Ghana")
-								? "Anywhere in Ghana."
-								: country.content.hero.headline.includes("Nigeria")
-								? "Anywhere in Nigeria."
-								: country.content.hero.headline.includes("South Africa")
-								? "Anywhere in South Africa."
-								: country.content.hero.headline.includes("Kenya")
-								? "Anywhere in Kenya."
-								: "Anywhere."}
-						</motion.h1>
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: [0.25, 0.1, 0.25, 1] as const,
+      },
+    },
+  };
 
-						{/* H2 Subheading - Secondary SEO Content - Country-Specific */}
-						<motion.h2
-							className="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg"
-							variants={itemVariants}
-						>
-							{country.content.hero.subheadline}
-						</motion.h2>
+  return (
+    <section
+      ref={heroRef}
+      className="relative w-full min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-white via-gray-50 to-primary/5 dark:from-[#181611] dark:via-[#1f1a12] dark:to-[#2a2418]"
+    >
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+        <div
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse"
+          style={{ animationDelay: "1s" }}
+        ></div>
+      </div>
 
-						{/* CTA Buttons */}
-						<motion.div
-							className="flex flex-col sm:flex-row gap-4 pt-2"
-							variants={itemVariants}
-						>
-							<button
-								onClick={() => {
-									localStorage.setItem("pd_user_role", "customer");
-									window.location.reload();
-								}}
-								className="flex items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-base font-bold text-[#181611] shadow-lg shadow-primary/20 transition-all hover:-translate-y-1 hover:shadow-xl active:translate-y-0"
-							>
-								<ShoppingBag className="w-5 h-5" />
-								{country.content.hero.cta}
-							</button>
-							<button
-								onClick={() => navigate("/vendors")}
-								className="flex items-center justify-center gap-2 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-transparent px-8 py-4 text-base font-bold text-[#181611] dark:text-white transition-all hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300"
-							>
-								<Store className="w-5 h-5" />
-								Become a Vendor
-							</button>
-						</motion.div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left Content - SEO Optimized */}
+          <motion.div
+            ref={contentRef}
+            className="flex flex-col gap-6 max-w-2xl"
+            variants={containerVariants}
+            initial="hidden"
+            animate={contentInView ? "visible" : "hidden"}
+          >
+            {/* Main H1 Heading - Primary SEO Target - Country-Specific */}
+            <motion.h1
+              className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#181611] dark:text-white leading-[1.1]"
+              variants={itemVariants}
+            >
+              Print{" "}
+              <span className="text-primary relative inline-block">
+                Smarter
+                <svg
+                  className="absolute w-full h-3 -bottom-1 left-0 text-primary/30 -z-10"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 100 10"
+                >
+                  <path
+                    d="M0 5 Q 50 10 100 5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="8"
+                  ></path>
+                </svg>
+              </span>
+              . <br />
+              Faster.{" "}
+              {country.content.hero.headline.includes("Ghana")
+                ? "Anywhere in Ghana."
+                : country.content.hero.headline.includes("Nigeria")
+                  ? "Anywhere in Nigeria."
+                  : country.content.hero.headline.includes("South Africa")
+                    ? "Anywhere in South Africa."
+                    : country.content.hero.headline.includes("Kenya")
+                      ? "Anywhere in Kenya."
+                      : "Anywhere."}
+            </motion.h1>
 
-						{/* Trust Indicators - Social Proof for SEO */}
-						{/* <motion.div 
+            {/* H2 Subheading - Secondary SEO Content - Country-Specific */}
+            <motion.h2
+              className="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg"
+              variants={itemVariants}
+            >
+              {country.content.hero.subheadline}
+            </motion.h2>
+
+            {/* Waitlist Signup */}
+            <motion.div className="pt-2" variants={itemVariants}>
+              <p className="text-sm font-semibold text-primary mb-3 flex items-center gap-2">
+                <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                Launching Soon — Join the Waitlist
+              </p>
+              <WaitlistForm
+                userType="customer"
+                country={country.code}
+                variant="hero"
+              />
+            </motion.div>
+
+            {/* Trust Indicators - Social Proof for SEO */}
+            {/* <motion.div 
 							className="mt-8 flex items-center gap-6 pt-6 border-t border-gray-100 dark:border-gray-800"
 							variants={itemVariants}
 						>
@@ -188,129 +205,145 @@ export function HeroSection({ country }: HeroSectionProps) {
 								</span>
 							</div>
 						</motion.div> */}
-					</motion.div>
+          </motion.div>
 
-					{/* Right Visual - Enhanced with large images and animations */}
-					<motion.div
-						ref={imageRef}
-						className="relative w-full h-full min-h-[500px] lg:min-h-[600px] flex items-center justify-center lg:justify-end"
-						initial={{ opacity: 0, x: 50 }}
-						animate={imageInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-						transition={{ duration: 0.8, delay: 0.2 }}
-					>
-						{/* Abstract Background */}
-						<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-gradient-to-tr from-primary/20 via-primary/10 to-transparent rounded-full blur-3xl animate-pulse -z-10"></div>
+          {/* Right Visual - Enhanced with large images and animations */}
+          <motion.div
+            ref={imageRef}
+            className="relative w-full h-full min-h-[500px] lg:min-h-[600px] flex items-center justify-center lg:justify-end"
+            initial={{ opacity: 0, x: 50 }}
+            animate={imageInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            {/* Abstract Background */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-gradient-to-tr from-primary/20 via-primary/10 to-transparent rounded-full blur-3xl animate-pulse -z-10"></div>
 
-						{/* Main Image Composition - Larger Scale */}
-						<div className="relative w-full max-w-2xl">
-							{/* Floating Card - Animated */}
-							<motion.div
-								className="absolute -top-12 -left-8 z-20 w-56 rounded-xl bg-white dark:bg-[#2a2418] p-5 shadow-2xl border border-gray-100 dark:border-gray-700 hidden sm:block backdrop-blur-sm"
-								animate={{ y: [0, -10, 0] }}
-								transition={{
-									duration: 3,
-									repeat: Infinity,
-									ease: "easeInOut",
-								}}
-							>
-								<div className="flex items-center gap-3 mb-3">
-									<div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
-										<CheckCircle className="w-5 h-5" />
-									</div>
-									<div>
-										<p className="text-xs text-gray-500 font-medium">
-											Order Status
-										</p>
-										<p className="text-sm font-bold text-[#181611] dark:text-white">
-											Delivered
-										</p>
-									</div>
-								</div>
-								<div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
-									<div className="h-full bg-green-500 w-full rounded-full"></div>
-								</div>
-							</motion.div>
+            {/* Main Image Composition - Larger Scale */}
+            <div className="relative w-full max-w-2xl">
+              {/* Floating Card - Animated */}
+              <motion.div
+                className="absolute -top-12 -left-8 z-20 w-56 rounded-xl bg-white dark:bg-[#2a2418] p-5 shadow-2xl border border-gray-100 dark:border-gray-700 hidden sm:block backdrop-blur-sm"
+                animate={{ y: [0, -10, 0] }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                    <CheckCircle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-gray-500 font-medium">
+                      Order Status
+                    </p>
+                    <p className="text-sm font-bold text-[#181611] dark:text-white">
+                      Delivered
+                    </p>
+                  </div>
+                </div>
+                <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-full bg-green-500 w-full rounded-full"></div>
+                </div>
+              </motion.div>
 
-							{/* Main Image - Large Visual */}
-							<div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#2a2418] relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-square bg-gray-100 transform transition-transform duration-500 hover:scale-105">
-								{/* <OptimizedImage
-									src={heroImage}
-									alt="Professional large format printing services - banners, posters, and signage"
-									className="absolute inset-0 w-full h-full transition-transform duration-700 hover:scale-110"
-									objectFit="cover"
-									priority={true}
-									fadeIn={false}
-								/> */}
-								<img
-									src={heroImage}
-									className="absolute inset-0 w-full h-full transition-transform duration-700 hover:scale-110"
-								/>
-								<div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+              {/* Main Image - Rotating Visual */}
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#2a2418] relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-square bg-gray-100">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={currentImage}
+                    src={heroImages[currentImage]}
+                    alt="Professional printing services"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    initial={{ opacity: 0, scale: 1.1 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 1, ease: "easeInOut" }}
+                  />
+                </AnimatePresence>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent pointer-events-none"></div>
 
-								{/* Stats Card */}
-								<div className="absolute bottom-6 left-6 right-6 p-4 bg-white/95 dark:bg-[#181611]/95 backdrop-blur rounded-xl border border-white/20 shadow-lg">
-									<div className="flex justify-between items-center">
-										<div>
-											<p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">
-												Local Vendors
-											</p>
-											<div className="flex items-baseline gap-1">
-												<span className="text-2xl font-black text-[#181611] dark:text-white">
-													Near You
-												</span>
-												<span className="text-xs text-green-600 font-bold flex items-center">
-													<TrendingUp className="w-[14px] h-[14px]" />
-													Live
-												</span>
-											</div>
-										</div>
-										<div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-[#181611]">
-											<Map className="w-5 h-5" />
-										</div>
-									</div>
-								</div>
-							</div>
+                {/* Progress dots */}
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+                  {heroImages.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setCurrentImage(i)}
+                      className={`h-1.5 rounded-full transition-all duration-500 ${
+                        i === currentImage
+                          ? "w-6 bg-white"
+                          : "w-1.5 bg-white/40 hover:bg-white/60"
+                      }`}
+                      aria-label={`Show image ${i + 1}`}
+                    />
+                  ))}
+                </div>
 
-							{/* Image Gallery Preview - Floating Cards with Hover Effects */}
-							<motion.div
-								className="absolute -bottom-8 -right-8 z-10 flex gap-3 p-4 bg-white/95 dark:bg-[#2a2418]/95 backdrop-blur-md rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700"
-								whileHover={{ scale: 1.05 }}
-								transition={{ duration: 0.2 }}
-							>
-								{[
-									{ src: documentPrinting1, alt: "Document printing services" },
-									{ src: sticker1, alt: "Custom sticker printing" },
-									{ src: largeFormat2, alt: "Large format printing" },
-								].map((image, index) => (
-									<motion.div
-										key={index}
-										className="h-16 w-16 rounded-xl overflow-hidden border-2 border-white dark:border-gray-700 shadow-md cursor-pointer"
-										whileHover={{
-											scale: 1.1,
-											boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
-										}}
-										transition={{ duration: 0.2 }}
-									>
-										{/* <OptimizedImage
+                {/* Stats Card */}
+                <div className="absolute bottom-6 left-6 right-6 p-4 bg-white/95 dark:bg-[#181611]/95 backdrop-blur rounded-xl border border-white/20 shadow-lg">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">
+                        Local Vendors
+                      </p>
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-2xl font-black text-[#181611] dark:text-white">
+                          Near You
+                        </span>
+                        <span className="text-xs text-green-600 font-bold flex items-center">
+                          <TrendingUp className="w-[14px] h-[14px]" />
+                          Live
+                        </span>
+                      </div>
+                    </div>
+                    <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-[#181611]">
+                      <Map className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Image Gallery Preview - Floating Cards with Hover Effects */}
+              <motion.div
+                className="absolute -bottom-8 -right-8 z-10 flex gap-3 p-4 bg-white/95 dark:bg-[#2a2418]/95 backdrop-blur-md rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+              >
+                {[
+                  { src: documentPrinting1, alt: "Document printing services" },
+                  { src: sticker1, alt: "Custom sticker printing" },
+                  { src: largeFormat2, alt: "Large format printing" },
+                ].map((image, index) => (
+                  <motion.div
+                    key={index}
+                    className="h-16 w-16 rounded-xl overflow-hidden border-2 border-white dark:border-gray-700 shadow-md cursor-pointer"
+                    whileHover={{
+                      scale: 1.1,
+                      boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
+                    }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {/* <OptimizedImage
 											src={image.src}
 											alt={image.alt}
 											className="w-full h-full object-cover"
 											objectFit="cover"
 											fadeIn={false}
 										/> */}
-										<img
-											src={image.src}
-											className="w-full h-full object-cover"
-										/>
-									</motion.div>
-								))}
-							</motion.div>
-						</div>
-					</motion.div>
-				</div>
+                    <img
+                      src={image.src}
+                      className="w-full h-full object-cover"
+                    />
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
 
-				{/* Trusted By Section - SEO Trust Signals */}
-				{/* <motion.div 
+        {/* Trusted By Section - SEO Trust Signals */}
+        {/* <motion.div 
 					className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-gray-200 dark:border-gray-800"
 					initial={{ opacity: 0, y: 20 }}
 					animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -339,7 +372,7 @@ export function HeroSection({ country }: HeroSectionProps) {
 						))}
 					</div>
 				</motion.div> */}
-			</div>
-		</section>
-	);
+      </div>
+    </section>
+  );
 }

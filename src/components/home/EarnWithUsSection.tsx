@@ -5,11 +5,13 @@
  * targeting both customers and vendors/business partners.
  */
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { type CountryConfig } from "../../config/countries";
+import { WaitlistModal } from "../WaitlistModal";
 import colorDiagram from "../../assets/working-with-color-diagram.jpg";
 
 interface EarnWithUsSectionProps {
@@ -30,7 +32,7 @@ const audiences = [
 			"Secure escrow payments",
 			"Fast local delivery",
 		],
-		ctaLabel: "Start Printing",
+		ctaLabel: "Join Waitlist",
 		ctaAction: "customer",
 		icon: "print",
 	},
@@ -73,11 +75,12 @@ const audiences = [
 export function EarnWithUsSection({ country }: EarnWithUsSectionProps) {
 	const navigate = useNavigate();
 	const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
+	const [showWaitlist, setShowWaitlist] = useState(false);
 
 	const handleCTA = (action: string) => {
 		if (action === "customer") {
-			localStorage.setItem("pd_user_role", "customer");
-			window.location.reload();
+			setShowWaitlist(true);
+			return;
 		} else if (action === "vendor") {
 			navigate(`/${country.locale}/vendors`);
 		} else {
@@ -186,6 +189,12 @@ export function EarnWithUsSection({ country }: EarnWithUsSectionProps) {
 					))}
 				</div>
 			</div>
+
+			<WaitlistModal
+				isOpen={showWaitlist}
+				onClose={() => setShowWaitlist(false)}
+				country={country.locale.toUpperCase()}
+			/>
 		</section>
 	);
 }
