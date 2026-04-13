@@ -23,7 +23,7 @@ const videos = [
   { id: "4qVZySy-Ing", title: "" },
 ];
 
-export function StatsSection({ country }: StatsSectionProps) {
+export function ResourcesSection({ country }: StatsSectionProps) {
   const [ref, inView] = useInView({ threshold: 0.1 });
   const [animRef, animInView] = useInView({
     threshold: 0.1,

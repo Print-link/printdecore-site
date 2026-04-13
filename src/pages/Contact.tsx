@@ -85,9 +85,9 @@ export function Contact({ country }: ContactProps) {
     {
       icon: "mail",
       title: "Email Us",
-      detail: "hello@printdecoreofficial.com",
+      detail: "printdecoreofficial@gmail.com",
       subDetail: "We'll respond within 24 hours",
-      href: "mailto:hello@printdecoreofficial.com",
+      href: "mailto:printdecoreofficial@gmail.com",
     },
     {
       icon: "location_on",

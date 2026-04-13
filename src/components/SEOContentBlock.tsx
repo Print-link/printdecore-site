@@ -8,13 +8,13 @@
 import { HeroSection } from "./home/HeroSection";
 import { TrustedBySection } from "./home/TrustedBySection";
 import { HowItWorksSection } from "./home/HowItWorksSection";
-import { StatsSection } from "./home/StatsSection";
 import { FeaturesSection } from "./home/FeaturesSection";
 import { EarnWithUsSection } from "./home/EarnWithUsSection";
 import { TestimonialsSection } from "./home/TestimonialsSection";
 import { FAQSection } from "./home/FAQSection";
 import { CTASection } from "./home/CTASection";
 import { type CountryConfig } from "../config/countries";
+import { ResourcesSection } from "./home/ResourcesSection";
 
 interface SEOContentBlockProps {
   country: CountryConfig;
@@ -25,6 +25,8 @@ export function SEOContentBlock({ country }: SEOContentBlockProps) {
     <>
       {/* Hero */}
       <HeroSection country={country} />
+
+      <ResourcesSection country={country} />
 
       {/* Features / Why Printdecore */}
       <FeaturesSection country={country} />
@@ -40,9 +42,6 @@ export function SEOContentBlock({ country }: SEOContentBlockProps) {
 
       {/* City-specific coverage - Bolt inspired */}
       {/* <CityHighlightSection country={country} /> */}
-
-      {/* Stats */}
-      <StatsSection country={country} />
 
       {/* Multi-audience section - Bolt inspired */}
       <EarnWithUsSection country={country} />
