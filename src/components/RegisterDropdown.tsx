@@ -1,23 +1,31 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { BellRing, ChevronDown, Store } from "lucide-react";
 import { WaitlistModal } from "./WaitlistModal";
 
 interface RegisterDropdownProps {
   countryLocale: string;
+  /** Open the menu above the button (used at the bottom of the mobile sheet) */
+  placement?: "down" | "up";
+  /** Stretch the button to the container width */
+  block?: boolean;
 }
 
 /**
- * Register Dropdown Component
- * Similar to Bolt's Register dropdown with options for different user types
+ * Register menu: one entry per audience, like Bolt's "Sign up" menu.
  */
-export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
+export function RegisterDropdown({
+  countryLocale,
+  placement = "down",
+  block = false,
+}: RegisterDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [showWaitlist, setShowWaitlist] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  // Close dropdown when clicking outside
   useEffect(() => {
+    if (!isOpen) return;
     function handleClickOutside(event: MouseEvent) {
       if (
         dropdownRef.current &&
@@ -26,104 +34,79 @@ export function RegisterDropdown({ countryLocale }: RegisterDropdownProps) {
         setIsOpen(false);
       }
     }
-
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsOpen(false);
     }
-
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKey);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKey);
     };
   }, [isOpen]);
 
-  const handleOptionClick = (path: string) => {
-    if (path === "/waitlist") {
-      setIsOpen(false);
-      setShowWaitlist(true);
-      return;
-    } else if (path === "/") {
-      setIsOpen(false);
-    }
-    navigate(`/${countryLocale}${path}`);
-  };
-
-  const registerOptions = [
-    {
-      id: "print-agent",
-      icon: "person",
-      title: "Become a Print Agent",
-      description:
-        "Join our network and earn money by connecting customers with print services",
-      path: "/vendors",
-    },
-    // {
-    // 	id: "courier",
-    // 	icon: "local_shipping",
-    // 	title: "Become a Courier",
-    // 	description:
-    // 		"Deliver prints and packages. Flexible hours, competitive pay",
-    // 	path: "/vendors?register=courier",
-    // },
+  const options = [
     {
       id: "join-waitlist",
-      icon: "notification_add",
-      title: "Join Waitlist",
-      description:
-        "Be the first to know when we launch. Sign up for early access",
-      path: "/waitlist",
+      Icon: BellRing,
+      title: "Order prints",
+      description: "Join the waitlist and get early access when we open in your city.",
+      onSelect: () => {
+        setIsOpen(false);
+        setShowWaitlist(true);
+      },
+    },
+    {
+      id: "print-agent",
+      Icon: Store,
+      title: "Sell as a print shop",
+      description: "List your shop, set your own prices and receive orders nearby.",
+      onSelect: () => {
+        setIsOpen(false);
+        navigate(`/${countryLocale}/vendors`);
+      },
     },
   ];
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className={`relative ${block ? "w-full" : ""}`} ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-center bg-gray-900 dark:bg-gray-800 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-gray-800 dark:hover:bg-gray-700 active:scale-95"
-        aria-label="Register"
+        className={`btn btn-ink !py-2.5 !px-5 ${block ? "w-full !py-4" : ""}`}
         aria-expanded={isOpen}
-        aria-haspopup="true"
+        aria-haspopup="menu"
       >
         Register
-        <span
-          className="material-symbols-outlined text-[16px] ml-2 transition-transform"
-          style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-        >
-          expand_more
-        </span>
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+        />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#181611] border border-gray-200 dark:border-gray-700 z-50 overflow-hidden">
-          <div className="p-2">
-            {registerOptions.map((option) => (
-              <button
-                key={option.id}
-                onClick={() => handleOptionClick(option.path)}
-                className="w-full flex items-start gap-4 px-4 py-4 rounded-lg text-left transition-all hover:bg-gray-50 dark:hover:bg-[#2a2418] group"
-              >
-                <div className="flex-shrink-0 mt-1">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center group-hover:bg-primary/20 dark:group-hover:bg-primary/30 transition-colors">
-                    <span className="material-symbols-outlined text-primary text-2xl">
-                      {option.icon}
-                    </span>
-                  </div>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-gray-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
-                    {option.title}
-                  </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                    {option.description}
-                  </div>
-                </div>
-                <div className="flex-shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="material-symbols-outlined text-gray-400 text-[20px]">
-                    arrow_forward
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
+        <div
+          role="menu"
+          className={`absolute right-0 z-50 w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl bg-white p-2 shadow-[0_24px_60px_-20px_rgba(20,26,38,0.35)] ring-1 ring-stock-deep ${
+            placement === "up" ? "bottom-full mb-3" : "top-full mt-3"
+          }`}
+        >
+          {options.map(({ id, Icon, title, description, onSelect }) => (
+            <button
+              key={id}
+              role="menuitem"
+              onClick={onSelect}
+              className="flex w-full items-start gap-4 rounded-xl p-4 text-left transition-colors hover:bg-stock"
+            >
+              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary text-ink">
+                <Icon className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block font-semibold text-ink">{title}</span>
+                <span className="mt-0.5 block text-sm leading-snug text-ink-muted">
+                  {description}
+                </span>
+              </span>
+            </button>
+          ))}
         </div>
       )}
       <WaitlistModal

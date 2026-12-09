@@ -2,18 +2,215 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Printdecore design tokens
+ * Ink #141A26 · Stock #EEF0F2 · Process yellow #FBBD23
+ * Process cyan / magenta are reserved for print-production marks only.
+ * One family (Archivo, variable width): expanded for display, normal for reading.
+ */
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    font-family: 'Manrope', sans-serif;
+    font-family: "Archivo Variable", Archivo, system-ui, sans-serif;
+    font-stretch: 100%;
+    color: #141a26;
+    background: #ffffff;
+    font-feature-settings: "ss01", "tnum" 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: #fbbd23;
+    color: #141a26;
+  }
+
+  :focus-visible {
+    outline: 3px solid #fbbd23;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Display type: the press-sheet voice */
+  .type-display {
+    font-stretch: 125%;
+    font-weight: 820;
+    letter-spacing: -0.035em;
+    line-height: 0.9;
+  }
+
+  .type-headline {
+    font-stretch: 118%;
+    font-weight: 780;
+    letter-spacing: -0.028em;
+    line-height: 0.98;
+  }
+
+  .type-title {
+    font-stretch: 110%;
+    font-weight: 720;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .type-lede {
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: #4a5160;
+  }
+
+  /* Wide container shared by every section */
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 0.975rem;
+    padding: 0.95rem 1.6rem;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-ink {
+    background: #141a26;
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: #2a3142;
+  }
+  .btn-yellow {
+    background: #fbbd23;
+    color: #141a26;
+  }
+  .btn-yellow:hover {
+    background: #ffcd4a;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .btn-ghost:hover {
+    background: rgba(20, 26, 38, 0.06);
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    min-width: 0;
+    border-radius: 14px;
+    background: #eef0f2;
+    padding: 0.95rem 1.1rem;
+    font-size: 1rem;
+    color: #141a26;
+    border: 1.5px solid transparent;
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+  .field::placeholder {
+    color: #7a8190;
+  }
+  .field:focus {
+    outline: none;
+    background: #fff;
+    border-color: #141a26;
   }
 }
 
 @layer utilities {
-  /* Smooth scroll animations */
+  /* Crop marks: the four corner ticks printers use to trim a sheet */
+  .crop-marks {
+    position: relative;
+  }
+  .crop-marks::before,
+  .crop-marks::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    pointer-events: none;
+    background:
+      linear-gradient(currentColor, currentColor) top left / 18px 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) top left / 1.5px 18px no-repeat,
+      linear-gradient(currentColor, currentColor) top right / 18px 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) top right / 1.5px 18px no-repeat;
+  }
+  .crop-marks::after {
+    background:
+      linear-gradient(currentColor, currentColor) bottom left / 18px 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom left / 1.5px 18px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom right / 18px 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom right / 1.5px 18px no-repeat;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  /* Kept for other pages that still use them */
   .animate-fade-in-up {
     animation: fadeInUp 0.8s ease-out forwards;
   }
-
   @keyframes fadeInUp {
     from {
       opacity: 0;
@@ -24,23 +221,16 @@
       transform: translateY(0);
     }
   }
-
-  /* Floating animation */
   @keyframes float {
-    0%, 100% {
+    0%,
+    100% {
       transform: translateY(0px);
     }
     50% {
       transform: translateY(-20px);
     }
   }
-
   .animate-float {
     animation: float 3s ease-in-out infinite;
-  }
-
-  /* Smooth scroll behavior */
-  html {
-    scroll-behavior: smooth;
   }
 }

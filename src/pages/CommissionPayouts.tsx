@@ -1,424 +1,267 @@
 /**
- * Commission & Payouts Page
+ * Commission & Payouts
  *
- * Explains Printdecore's transparent commission model and
- * payout system to prospective vendors.
+ * Explains the commission model to print shops. The calculator lets a shop
+ * type in a typical order value and see what it keeps on each plan.
  */
 
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { type CountryConfig } from "../config/countries";
+import { PageHero, SectionIntro } from "../components/brand/PageHero";
 
 interface CommissionPayoutsProps {
   country: CountryConfig;
 }
 
-const commissionTiers = [
+const PLANS = [
+  { plan: "Starter", rate: 0.08, price: "Free, no monthly fee" },
+  { plan: "Growth", rate: 0.05, price: "GHS 150 a month", highlighted: true },
+  { plan: "Enterprise", rate: 0, price: "GHS 450 a month" },
+];
+
+const PAYOUT_STEPS = [
   {
-    plan: "Starter",
-    rate: "8%",
-    description: "Free plan, no monthly fees",
-    example: { order: 200, commission: 16, payout: 184 },
-    color: "bg-gray-100 dark:bg-gray-800",
-    accent: "text-gray-600 dark:text-gray-400",
-    badge: "Free",
+    title: "A customer places an order",
+    description:
+      "They find your shop on Printdecore, upload their design and pay through Paystack.",
   },
   {
-    plan: "Growth",
-    rate: "5%",
-    description: "GHS 150/month",
-    example: { order: 200, commission: 10, payout: 190 },
-    color: "bg-primary/10 dark:bg-primary/20",
-    accent: "text-primary",
-    badge: "Popular",
-    highlighted: true,
+    title: "The payment is held",
+    description:
+      "Paystack processes the payment and your commission is worked out automatically from your plan.",
   },
   {
-    plan: "Enterprise",
-    rate: "0%",
-    description: "GHS 450/month",
-    example: { order: 200, commission: 0, payout: 200 },
-    color: "bg-accent/10 dark:bg-accent/20",
-    accent: "text-accent",
-    badge: "Best Value",
+    title: "You print the job",
+    description:
+      "The order arrives on your dashboard. Print it to spec and mark it as completed.",
+  },
+  {
+    title: "You get paid",
+    description:
+      "Your earnings settle to your bank or mobile money account through your Paystack subaccount. No invoicing.",
   },
 ];
 
-const payoutSteps = [
+const FEATURES = [
   {
-    step: "1",
-    icon: "shopping_cart",
-    title: "Customer places an order",
+    title: "Direct settlement",
     description:
-      "A customer finds your print shop on Printdecore, uploads their design, and pays securely via Paystack.",
+      "Payments go straight to your bank or mobile money account. You don't wait for us to transfer funds.",
   },
   {
-    step: "2",
-    icon: "account_balance",
-    title: "Payment is held securely",
+    title: "Fixed commission",
     description:
-      "The payment is processed through Paystack. Your commission is automatically calculated based on your plan.",
+      "Your rate is set by your plan, and every order shows exactly what you earn.",
   },
   {
-    step: "3",
-    icon: "print",
-    title: "You fulfill the order",
+    title: "Bank and mobile money",
     description:
-      "You receive the order on your dashboard, print it to spec, and mark it as completed.",
+      "Connect GTBank, Ecobank, MTN MoMo or any supported bank, and verify your account in seconds.",
   },
   {
-    step: "4",
-    icon: "payments",
-    title: "You get paid directly",
+    title: "Live tracking",
     description:
-      "Your earnings settle directly to your bank account or mobile money via your Paystack subaccount. No invoicing needed.",
+      "Follow every order, commission deduction and payout from your vendor dashboard, with full history.",
+  },
+  {
+    title: "Escrow protection",
+    description:
+      "Customer payments are held in escrow and released when the order is fulfilled, which protects both sides.",
+  },
+  {
+    title: "Commission ledger",
+    description:
+      "Every transaction is recorded in a permanent ledger. Export your financial data whenever you need it.",
   },
 ];
 
-const payoutFeatures = [
-  {
-    icon: "speed",
-    title: "Direct Settlement",
-    description:
-      "Payments go straight to your bank account or mobile money. No waiting for Printdecore to transfer funds.",
-  },
-  {
-    icon: "verified_user",
-    title: "Transparent Deductions",
-    description:
-      "Your commission rate is fixed to your plan. You see exactly what you earn on every order, no surprises.",
-  },
-  {
-    icon: "account_balance_wallet",
-    title: "Bank & Mobile Money",
-    description:
-      "Connect your GTBank, Ecobank, MTN MoMo, or any supported bank. Verify your account in seconds.",
-  },
-  {
-    icon: "bar_chart",
-    title: "Real-Time Tracking",
-    description:
-      "Track every order, commission deduction, and payout from your vendor dashboard with full audit history.",
-  },
-  {
-    icon: "lock",
-    title: "Escrow Protection",
-    description:
-      "Customer payments are secured in escrow. You get paid when the order is fulfilled — protecting both sides.",
-  },
-  {
-    icon: "receipt_long",
-    title: "Commission Ledger",
-    description:
-      "Every transaction is recorded in an immutable ledger. Export your financial data anytime for your records.",
-  },
-];
+const money = (n: number) =>
+  `GHS ${n.toLocaleString("en-GH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export function CommissionPayouts({ country }: CommissionPayoutsProps) {
   const navigate = useNavigate();
-  const [heroRef, heroInView] = useInView({ threshold: 0.1, triggerOnce: true });
-  const [tiersRef, tiersInView] = useInView({ threshold: 0.1, triggerOnce: true });
-  const [stepsRef, stepsInView] = useInView({ threshold: 0.1, triggerOnce: true });
-  const [featuresRef, featuresInView] = useInView({ threshold: 0.1, triggerOnce: true });
+  const [order, setOrder] = useState(200);
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-white via-gray-50 to-primary/5 dark:from-[#181611] dark:via-[#1f1a12] dark:to-[#2a2418] overflow-hidden">
-        <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            ref={heroRef}
-            className="max-w-3xl"
-            initial={{ opacity: 0, y: 30 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 border border-primary/20 px-4 py-1.5 text-sm font-bold text-primary mb-6">
-              <span className="material-symbols-outlined text-base">payments</span>
-              Commission & Payouts
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#181611] dark:text-white mb-6 leading-[1.1]">
-              Keep more of what you earn.{" "}
-              <span className="text-primary">Every order.</span>
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-8 max-w-2xl">
-              No hidden fees, no delayed payments. Our commission is transparent,
-              tied to your plan, and your earnings settle directly to your account.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => navigate(`/${country.locale}/vendors`)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-8 py-4 text-base font-bold text-[#181611] shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl"
-              >
-                Start Earning
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => navigate(`/${country.locale}/growth-plans`)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-gray-200 dark:border-gray-700 px-8 py-4 text-base font-bold text-[#181611] dark:text-white transition-all hover:bg-gray-50 dark:hover:bg-gray-800"
-              >
-                View Plans
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Commission Calculator Section */}
-      <section className="py-24 lg:py-32 bg-white dark:bg-[#181611]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            ref={tiersRef}
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={tiersInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-              Simple, Transparent Pricing
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#181611] dark:text-white mb-5">
-              See exactly what you earn on every order
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400">
-              Your commission rate is fixed to your plan. Upgrade anytime to keep
-              a bigger share. Here's what a GHS 200 order looks like:
-            </p>
-          </motion.div>
-
-          {/* Commission Tier Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            {commissionTiers.map((tier, index) => (
-              <motion.div
-                key={tier.plan}
-                className={`relative rounded-2xl p-8 border ${
-                  tier.highlighted
-                    ? "border-primary shadow-xl shadow-primary/10 ring-2 ring-primary/20"
-                    : "border-gray-100 dark:border-gray-800"
-                } bg-white dark:bg-[#1f1a12] transition-all hover:-translate-y-1 hover:shadow-lg`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={tiersInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                {/* Badge */}
-                <span
-                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold mb-4 ${tier.color} ${tier.accent}`}
-                >
-                  {tier.badge}
-                </span>
-
-                <h3 className="text-xl font-bold text-[#181611] dark:text-white mb-1">
-                  {tier.plan}
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-                  {tier.description}
-                </p>
-
-                {/* Commission Rate */}
-                <div className="mb-8">
-                  <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                    Commission Rate
-                  </p>
-                  <p className="text-5xl font-extrabold text-[#181611] dark:text-white">
-                    {tier.rate}
-                  </p>
-                </div>
-
-                {/* Example Breakdown */}
-                <div className={`rounded-xl p-5 ${tier.color}`}>
-                  <p className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-3">
-                    On a GHS 200 order
-                  </p>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-600 dark:text-gray-400">
-                        Order Total
-                      </span>
-                      <span className="font-bold text-[#181611] dark:text-white">
-                        GHS {tier.example.order.toFixed(2)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-600 dark:text-gray-400">
-                        Platform Fee
-                      </span>
-                      <span className="font-medium text-red-500">
-                        -GHS {tier.example.commission.toFixed(2)}
-                      </span>
-                    </div>
-                    <div className="h-px bg-gray-200 dark:bg-gray-700 my-1" />
-                    <div className="flex justify-between">
-                      <span className="text-sm font-bold text-[#181611] dark:text-white">
-                        You Earn
-                      </span>
-                      <span className="text-lg font-extrabold text-accent">
-                        GHS {tier.example.payout.toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Comparison note */}
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0 }}
-            animate={tiersInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Enterprise vendors keep{" "}
-              <span className="font-bold text-accent">100%</span> of every
-              order. That's GHS 0 in fees on a GHS 200 order.{" "}
-              <button
-                onClick={() => navigate(`/${country.locale}/growth-plans`)}
-                className="text-primary font-bold hover:underline"
-              >
-                Compare all plans
-              </button>
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* How Payouts Work */}
-      <section className="py-24 lg:py-32 bg-background-light dark:bg-background-dark">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            ref={stepsRef}
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={stepsInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-              How Payouts Work
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#181611] dark:text-white mb-5">
-              From order to your account in 4 steps
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400">
-              No invoicing, no chasing payments. Every order settles directly to
-              your connected bank or mobile money account.
-            </p>
-          </motion.div>
-
-          {/* Steps */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {payoutSteps.map((step, index) => (
-              <motion.div
-                key={step.step}
-                className="relative rounded-2xl bg-white dark:bg-[#1f1a12] border border-gray-100 dark:border-gray-800 p-8 transition-all hover:shadow-lg hover:-translate-y-1"
-                initial={{ opacity: 0, y: 20 }}
-                animate={stepsInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                {/* Step number */}
-                <div className="flex items-center gap-3 mb-5">
-                  <span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-[#181611] text-sm font-extrabold">
-                    {step.step}
-                  </span>
-                  {index < payoutSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-12 -right-3 z-10">
-                      <ArrowRight className="w-5 h-5 text-gray-300 dark:text-gray-600" />
-                    </div>
-                  )}
-                </div>
-
-                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                  <span className="material-symbols-outlined text-2xl text-primary">
-                    {step.icon}
-                  </span>
-                </div>
-
-                <h3 className="text-lg font-bold text-[#181611] dark:text-white mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  {step.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Payout Features Grid */}
-      <section className="py-24 lg:py-32 bg-white dark:bg-[#181611]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            ref={featuresRef}
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={featuresInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-              Built for Trust
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#181611] dark:text-white mb-5">
-              Your money, handled properly
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400">
-              We built the payment system around one principle: you should always
-              know exactly what you're earning and when you'll receive it.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {payoutFeatures.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                className="group rounded-2xl bg-background-light dark:bg-[#1f1a12] border border-gray-100 dark:border-gray-800 p-8 transition-all hover:shadow-lg hover:-translate-y-1 hover:border-primary/20"
-                initial={{ opacity: 0, y: 20 }}
-                animate={featuresInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-              >
-                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-[#181611] transition-all">
-                  <span className="material-symbols-outlined text-2xl text-primary group-hover:text-[#181611]">
-                    {feature.icon}
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-[#181611] dark:text-white mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  {feature.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Banner */}
-      <section className="py-20 bg-[#181611] dark:bg-[#0f0d08]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            Ready to start earning?
-          </h2>
-          <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
-            Join vendors
-            already earning on Printdecore. Setup takes less than 5 minutes.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      <PageHero
+        title="Keep more of what you earn"
+        lede="No hidden fees and no waiting for payouts. Your commission is fixed to your plan, and your earnings settle straight to your account."
+        actions={
+          <>
             <button
               onClick={() => navigate(`/${country.locale}/vendors`)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-8 py-4 text-base font-bold text-[#181611] shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              className="btn btn-ink"
             >
-              Become a Vendor
-              <ArrowRight className="w-4 h-4" />
+              Start earning
+              <ArrowRight className="h-4 w-4" />
             </button>
             <button
               onClick={() => navigate(`/${country.locale}/growth-plans`)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-gray-600 px-8 py-4 text-base font-bold text-white transition-all hover:border-primary hover:text-primary"
+              className="btn btn-ghost"
             >
-              View Growth Plans
+              View plans
+            </button>
+          </>
+        }
+      />
+
+      {/* Calculator */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="shell">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <SectionIntro
+              className="lg:col-span-7"
+              title="See what you keep on every order"
+              lede="Move the slider to your typical order value. The figures update for each plan."
+            />
+            <div className="lg:col-span-5 lg:self-end">
+              <label htmlFor="order-value" className="flex items-baseline justify-between gap-4">
+                <span className="text-ink-muted">Order value</span>
+                <span className="type-title text-[2rem] tabular-nums">{money(order)}</span>
+              </label>
+              <input
+                id="order-value"
+                type="range"
+                min={20}
+                max={2000}
+                step={10}
+                value={order}
+                onChange={(e) => setOrder(Number(e.target.value))}
+                className="mt-4 w-full accent-ink"
+              />
+              <div className="mt-1 flex justify-between text-sm text-ink-muted">
+                <span>GHS 20</span>
+                <span>GHS 2,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
+            {PLANS.map((p) => {
+              const fee = order * p.rate;
+              const keep = order - fee;
+              const dark = p.highlighted;
+              return (
+                <article
+                  key={p.plan}
+                  className={`flex flex-col rounded-[22px] p-7 sm:p-8 ${
+                    dark ? "bg-ink text-white" : "bg-stock text-ink"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="type-title text-[1.6rem]">{p.plan}</h3>
+                      <p className={`mt-1 text-[0.95rem] ${dark ? "text-white/60" : "text-ink-muted"}`}>
+                        {p.price}
+                      </p>
+                    </div>
+                    <span
+                      className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                        dark ? "bg-primary text-ink" : "bg-white text-ink"
+                      }`}
+                    >
+                      {Math.round(p.rate * 100)}% commission
+                    </span>
+                  </div>
+
+                  <dl className={`mt-10 space-y-3 border-t pt-5 text-[0.975rem] ${dark ? "border-white/15" : "border-stock-deep"}`}>
+                    <div className="flex justify-between">
+                      <dt className={dark ? "text-white/60" : "text-ink-muted"}>Order total</dt>
+                      <dd className="tabular-nums">{money(order)}</dd>
+                    </div>
+                    <div className="flex justify-between">
+                      <dt className={dark ? "text-white/60" : "text-ink-muted"}>Platform fee</dt>
+                      <dd className="tabular-nums">{fee ? `−${money(fee)}` : money(0)}</dd>
+                    </div>
+                  </dl>
+                  <div className={`mt-5 border-t pt-5 ${dark ? "border-white/15" : "border-stock-deep"}`}>
+                    <p className={dark ? "text-white/60" : "text-ink-muted"}>You keep</p>
+                    <p className="type-display mt-2 text-[clamp(2.25rem,3.6vw,3rem)] tabular-nums">
+                      {money(keep)}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="mt-8 text-ink-muted">
+            Enterprise shops keep the full order value.{" "}
+            <button
+              onClick={() => navigate(`/${country.locale}/growth-plans`)}
+              className="font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4"
+            >
+              Compare all plans
+            </button>
+          </p>
+        </div>
+      </section>
+
+      {/* How payouts work */}
+      <section className="bg-stock py-20 lg:py-28">
+        <div className="shell">
+          <SectionIntro
+            title="From order to your account in four steps"
+            lede="No invoices and no chasing payments. Every order settles to your connected bank or mobile money account."
+          />
+          <ol className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+            {PAYOUT_STEPS.map((s, i) => (
+              <li key={s.title} className="border-t-2 border-ink pt-6">
+                <span className="type-display block text-[3.5rem] text-ink">{i + 1}</span>
+                <h3 className="type-title mt-6 text-[1.35rem]">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-muted">{s.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="shell">
+          <SectionIntro
+            title="Your money, handled properly"
+            lede="We built payments around one rule: you should always know what you're earning and when it arrives."
+          />
+          <div className="mt-14 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="border-t border-stock-deep py-7">
+                <h3 className="type-title text-[1.35rem]">{f.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-muted">{f.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-ink py-20 text-white lg:py-24">
+        <div className="shell flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)]">
+              Ready to start earning?
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-white/70">
+              Set up your shop in a few minutes and start receiving orders
+              from customers nearby.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => navigate(`/${country.locale}/vendors`)}
+              className="btn btn-yellow"
+            >
+              Become a vendor
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => navigate(`/${country.locale}/growth-plans`)}
+              className="btn btn-ghost text-white hover:!bg-white/10"
+            >
+              View growth plans
             </button>
           </div>
         </div>

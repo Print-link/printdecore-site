@@ -6,9 +6,9 @@
  */
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Loader2, Search } from "lucide-react";
+import { Link } from "react-router-dom";
+import { PageHero } from "../components/brand/PageHero";
 import { type CountryConfig } from "../config/countries";
 
 interface BlogProps {
@@ -38,8 +38,7 @@ interface CategoryCount {
 
 const API_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api";
 
-export function Blog({ country: _country }: BlogProps) {
-  const [ref, inView] = useInView({ threshold: 0.05, triggerOnce: true });
+export function Blog({ country }: BlogProps) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -94,230 +93,128 @@ export function Blog({ country: _country }: BlogProps) {
 
   return (
     <>
-      {/* Hero Banner */}
-      <section className="relative bg-[#181611] py-20 lg:py-28 overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div
-            className="w-full h-full"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, #fbbd23 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-              Blog
-            </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5">
-              Insights & Updates
-            </h1>
-            <p className="text-lg text-gray-400">
-              Tips, guides, and stories from the world of printing and the
-              Printdecore platform.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        title="Notes from the print trade"
+        lede="Guides for ordering print, stories from shops on Printdecore and updates on the platform."
+      />
 
-      {/* Main Content */}
-      <section className="py-16 lg:py-24 bg-white dark:bg-[#181611]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Loading */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="shell">
           {isLoading && (
-            <div className="text-center py-20">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
-              <p className="mt-4 text-gray-500 dark:text-gray-400">
-                Loading posts...
-              </p>
+            <div role="status" className="flex items-center gap-3 py-20 text-ink-muted">
+              <Loader2 className="h-5 w-5 animate-spin" />
+              Loading articles
             </div>
           )}
 
-          {/* Empty State - No posts at all */}
           {!isLoading && posts.length === 0 && (
-            <div className="text-center py-24">
-              <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                <span className="material-symbols-outlined text-4xl text-primary">
-                  article
-                </span>
-              </div>
-              <h2 className="text-2xl font-extrabold text-[#181611] dark:text-white mb-3">
-                No blog posts yet
+            <div className="max-w-xl py-16">
+              <h2 className="type-headline text-[clamp(2rem,3.6vw,3rem)]">
+                The first articles are on the way
               </h2>
-              <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-8">
-                We're working on some great content about printing tips,
-                vendor stories, and platform updates. Check back soon!
+              <p className="type-lede mt-5">
+                We're writing about choosing paper, preparing print-ready
+                files and running a print shop. Until then, see how ordering
+                works.
               </p>
-              <a
-                href="/"
-                className="inline-flex items-center gap-2 text-primary font-bold text-sm hover:underline"
-              >
-                Back to Home
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              <Link to={`/${country.locale}/how-it-works`} className="btn btn-ink mt-8">
+                See how it works
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           )}
 
-          {/* Blog Content */}
           {!isLoading && posts.length > 0 && (
-            <div className="flex flex-col lg:flex-row gap-12">
-              {/* Blog Grid - Left */}
-              <div className="flex-1">
-                <motion.div
-                  ref={ref}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-7"
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.5 }}
-                >
-                  {filteredPosts.map((post, index) => (
-                    <motion.article
-                      key={post.id}
-                      className="group rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-[#1f1a12] overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={inView ? { opacity: 1, y: 0 } : {}}
-                      transition={{ duration: 0.4, delay: index * 0.06 }}
-                    >
-                      {/* Image */}
-                      <div className="relative aspect-[16/10] overflow-hidden bg-gray-100 dark:bg-gray-800">
-                        {post.coverImage ? (
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
+                  {filteredPosts.map((post) => (
+                    <article key={post.id} className="group">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-stock">
+                        {post.coverImage && (
                           <img
                             src={post.coverImage}
-                            alt={post.title}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            alt=""
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center">
-                            <span className="material-symbols-outlined text-4xl text-gray-300 dark:text-gray-600">
-                              image
-                            </span>
-                          </div>
                         )}
-                        <span className="absolute top-4 left-4 inline-flex items-center rounded-full bg-[#181611]/70 backdrop-blur-sm px-3 py-1 text-xs font-bold text-white">
+                        <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-sm font-semibold text-ink">
                           {post.category}
                         </span>
                       </div>
-
-                      {/* Content */}
-                      <div className="p-6">
-                        <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mb-3">
-                          <span>
-                            {formatDate(post.publishedAt || post.createdAt)}
-                          </span>
-                          {post.readTime && (
-                            <>
-                              <span className="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-600" />
-                              <span>{post.readTime}</span>
-                            </>
-                          )}
-                        </div>
-
-                        <h2 className="text-lg font-bold text-[#181611] dark:text-white mb-2 leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                          {post.title}
-                        </h2>
-
-                        {post.excerpt && (
-                          <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4 line-clamp-2">
-                            {post.excerpt}
-                          </p>
-                        )}
-
-                        <div className="flex items-center gap-1.5 text-primary font-bold text-sm group-hover:gap-2.5 transition-all">
-                          <span>Read More</span>
-                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                        </div>
-                      </div>
-                    </motion.article>
+                      <p className="mt-5 text-[0.95rem] text-ink-muted">
+                        {formatDate(post.publishedAt || post.createdAt)}
+                        {post.readTime ? `, ${post.readTime}` : ""}
+                      </p>
+                      <h2 className="type-title mt-2 text-[1.5rem] group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4">
+                        {post.title}
+                      </h2>
+                      {post.excerpt && (
+                        <p className="mt-3 line-clamp-3 leading-relaxed text-ink-muted">
+                          {post.excerpt}
+                        </p>
+                      )}
+                    </article>
                   ))}
-                </motion.div>
+                </div>
 
-                {/* Filtered empty state */}
                 {filteredPosts.length === 0 && (
-                  <div className="text-center py-20">
-                    <span className="material-symbols-outlined text-5xl text-gray-300 dark:text-gray-600 mb-4 block">
-                      search_off
-                    </span>
-                    <p className="text-lg font-bold text-[#181611] dark:text-white mb-1">
-                      No posts found
-                    </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Try a different search term or category.
-                    </p>
+                  <div className="py-16">
+                    <p className="type-title text-2xl">No articles match that search</p>
+                    <p className="mt-2 text-ink-muted">Try another word or pick a different category.</p>
                   </div>
                 )}
               </div>
 
-              {/* Sidebar - Right */}
-              <div className="w-full lg:w-72 flex-shrink-0 space-y-6">
-                {/* Search */}
-                <div className="rounded-2xl bg-background-light dark:bg-[#1f1a12] border border-gray-100 dark:border-gray-800 p-5">
-                  <h3 className="text-sm font-bold text-[#181611] dark:text-white uppercase tracking-wide mb-3">
-                    Search
-                  </h3>
-                  <div className="relative">
+              <aside className="space-y-10 lg:col-span-4">
+                <div>
+                  <label htmlFor="blog-search" className="type-title text-xl">
+                    Search articles
+                  </label>
+                  <div className="relative mt-4">
+                    <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                     <input
-                      type="text"
+                      id="blog-search"
+                      type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search articles..."
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#181611] text-[#181611] dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
+                      className="field !pl-11"
                     />
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                   </div>
                 </div>
 
-                {/* Categories */}
                 {categoriesWithAll.length > 1 && (
-                  <div className="rounded-2xl bg-background-light dark:bg-[#1f1a12] border border-gray-100 dark:border-gray-800 p-5">
-                    <h3 className="text-sm font-bold text-[#181611] dark:text-white uppercase tracking-wide mb-3">
-                      Categories
-                    </h3>
-                    <div className="space-y-1">
+                  <div>
+                    <h3 className="type-title text-xl">Categories</h3>
+                    <ul className="mt-4">
                       {categoriesWithAll.map((cat) => (
-                        <button
-                          key={cat.name}
-                          onClick={() => setActiveCategory(cat.name)}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all ${
-                            activeCategory === cat.name
-                              ? "bg-primary/10 text-primary font-bold"
-                              : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-                          }`}
-                        >
-                          <span>{cat.name}</span>
-                          <span
-                            className={`text-xs ${
-                              activeCategory === cat.name
-                                ? "text-primary"
-                                : "text-gray-400 dark:text-gray-500"
+                        <li key={cat.name}>
+                          <button
+                            onClick={() => setActiveCategory(cat.name)}
+                            aria-pressed={activeCategory === cat.name}
+                            className={`flex w-full items-center justify-between border-t border-stock-deep py-3 text-left ${
+                              activeCategory === cat.name ? "font-semibold text-ink" : "text-ink-muted hover:text-ink"
                             }`}
                           >
-                            {cat.count}
-                          </span>
-                        </button>
+                            <span>{cat.name}</span>
+                            <span className="tabular-nums">{cat.count}</span>
+                          </button>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
 
-                {/* Tags */}
                 {allTags.length > 0 && (
-                  <div className="rounded-2xl bg-background-light dark:bg-[#1f1a12] border border-gray-100 dark:border-gray-800 p-5">
-                    <h3 className="text-sm font-bold text-[#181611] dark:text-white uppercase tracking-wide mb-3">
-                      Popular Tags
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
+                  <div>
+                    <h3 className="type-title text-xl">Topics</h3>
+                    <div className="mt-4 flex flex-wrap gap-2">
                       {allTags.map((tag) => (
                         <button
                           key={tag}
                           onClick={() => setSearchQuery(tag)}
-                          className="px-3 py-1 rounded-lg text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-primary/10 hover:text-primary transition-all"
+                          className="rounded-full bg-stock px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-ink hover:text-white"
                         >
                           {tag}
                         </button>
@@ -325,26 +222,7 @@ export function Blog({ country: _country }: BlogProps) {
                     </div>
                   </div>
                 )}
-
-                {/* Newsletter CTA */}
-                <div className="rounded-2xl bg-[#181611] dark:bg-[#0f0d08] p-6">
-                  <h3 className="text-base font-bold text-white mb-2">
-                    Stay updated
-                  </h3>
-                  <p className="text-xs text-gray-400 mb-4">
-                    Get printing tips and Printdecore updates delivered to your
-                    inbox.
-                  </p>
-                  <input
-                    type="email"
-                    placeholder="Your email address"
-                    className="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm mb-3"
-                  />
-                  <button className="w-full py-2.5 rounded-lg bg-primary text-[#181611] text-sm font-bold hover:shadow-md transition-all">
-                    Subscribe
-                  </button>
-                </div>
-              </div>
+              </aside>
             </div>
           )}
         </div>

@@ -1,11 +1,13 @@
 /**
- * Header - Enterprise Redesign
+ * Header
  *
- * Clean, minimal header with sticky behavior and clear CTA.
+ * Quiet, Bolt-style bar: logo, a short nav, market + register on the right.
+ * On mobile the menu opens as a full-height sheet with large type.
  */
 
-import { useMemo } from "react";
-import logoArt from "../assets/LogoArt.png";
+import { useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import logoArt from "../assets/optimized/logo-wordmark.png";
 import { CountrySelector } from "./CountrySelector";
 import { RegisterDropdown } from "./RegisterDropdown";
 import { type CountryConfig } from "../config/countries";
@@ -21,6 +23,18 @@ interface HeaderProps {
   onCountryChange?: (country: CountryConfig) => void;
 }
 
+type NavItem =
+  | { label: string; kind: "anchor"; id: string; fallback: Page }
+  | { label: string; kind: "page"; page: Page };
+
+const NAV: NavItem[] = [
+  { label: "What we print", kind: "anchor", id: "services", fallback: "home" },
+  { label: "How it works", kind: "anchor", id: "how-it-works", fallback: "how-it-works" },
+  { label: "Resources", kind: "anchor", id: "resources", fallback: "home" },
+  { label: "For print shops", kind: "page", page: "vendors" },
+  { label: "About", kind: "page", page: "about" },
+];
+
 export function Header({
   isMenuOpen,
   setIsMenuOpen,
@@ -28,177 +42,120 @@ export function Header({
   country,
   onCountryChange,
 }: HeaderProps) {
-  const { isScrolled, scrollY, scrollDirection } = useScroll(30);
+  const { isScrolled } = useScroll(12);
 
-  const isVisible = useMemo(() => {
-    return scrollY <= 100 || scrollDirection === "up";
-  }, [scrollY, scrollDirection]);
+  // Lock page scroll while the mobile sheet is open
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  const go = (item: NavItem) => {
+    setIsMenuOpen(false);
+    if (item.kind === "page") {
+      setCurrentPage(item.page);
+      return;
+    }
+    const el = document.getElementById(item.id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    setCurrentPage(item.fallback);
+    window.setTimeout(() => {
+      document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
+    }, 120);
+  };
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ease-in-out ${
-        isScrolled
-          ? "bg-white/95 dark:bg-[#181611]/95 backdrop-blur-xl shadow-sm border-b border-gray-100 dark:border-gray-800/50"
-          : "bg-white/80 dark:bg-[#181611]/80 backdrop-blur-md border-b border-transparent"
-      } ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
+      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 ${
+        isScrolled ? "shadow-[0_1px_0_#DFE2E6]" : ""
+      }`}
     >
-      <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-all duration-300 ${
-          isScrolled ? "h-16" : "h-20"
-        }`}
-      >
-        {/* Logo */}
+      <div className="shell flex h-[72px] items-center justify-between gap-6">
         <button
-          onClick={() => setCurrentPage("home")}
-          className="flex-shrink-0 relative z-10"
+          onClick={() => {
+            setIsMenuOpen(false);
+            setCurrentPage("home");
+          }}
+          className="flex-shrink-0"
+          aria-label="Printdecore home"
         >
-          <img
-            src={logoArt}
-            alt="Printdecore Logo"
-            className={`w-auto transition-all duration-300 ${
-              isScrolled ? "h-14" : "h-16"
-            }`}
-          />
+          <img src={logoArt} alt="Printdecore" className="h-[30px] w-auto sm:h-[34px]" />
         </button>
 
-        {/* Desktop Navigation */}
         <nav
-          className="hidden md:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-1"
           aria-label="Main navigation"
         >
-          <button
-            onClick={() => setCurrentPage("home")}
-            className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
-          >
-            Home
-          </button>
-          <button
-            onClick={() => {
-              const el = document.getElementById("resources");
-              if (el) {
-                el.scrollIntoView({ behavior: "smooth" });
-              } else {
-                setCurrentPage("home");
-                setTimeout(() => {
-                  document
-                    .getElementById("resources")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }, 100);
-              }
-            }}
-            className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
-          >
-            Resources
-          </button>
-          <button
-            onClick={() => {
-              const el = document.getElementById("how-it-works");
-              if (el) {
-                el.scrollIntoView({ behavior: "smooth" });
-              } else {
-                setCurrentPage("how-it-works");
-              }
-            }}
-            className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
-          >
-            How It Works
-          </button>
-          <button
-            onClick={() => setCurrentPage("about")}
-            className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
-          >
-            About
-          </button>
-          <button
-            onClick={() => setCurrentPage("vendors")}
-            className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white transition-colors"
-          >
-            For Vendors
-          </button>
+          {NAV.map((item) => (
+            <button
+              key={item.label}
+              onClick={() => go(item)}
+              className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-stock hover:text-ink"
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
-        {/* Right side - CTA + Country + Auth */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2">
           {country && onCountryChange && (
             <CountrySelector
               currentCountry={country}
               onCountryChange={onCountryChange}
             />
           )}
-
           {country && <RegisterDropdown countryLocale={country.locale} />}
         </div>
 
-        {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          className="lg:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-stock"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
         >
-          <span className="material-symbols-outlined text-[#181611] dark:text-white">
-            {isMenuOpen ? "close" : "menu"}
-          </span>
+          {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMenuOpen && (
         <nav
-          className="md:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-[#181611]"
+          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-white"
           aria-label="Mobile navigation"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-1">
-            {country && onCountryChange && (
-              <div className="pb-4 mb-4 border-b border-gray-100 dark:border-gray-800">
+          <div className="shell flex min-h-full flex-col pb-10 pt-4">
+            <ul className="flex flex-col">
+              {NAV.map((item) => (
+                <li key={item.label} className="border-b border-stock-deep">
+                  <button
+                    onClick={() => go(item)}
+                    className="type-title w-full py-5 text-left text-[1.75rem]"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-col gap-4 pt-10">
+              {country && onCountryChange && (
                 <CountrySelector
                   currentCountry={country}
                   onCountryChange={onCountryChange}
+                  placement="up"
                 />
-              </div>
-            )}
-
-            {[
-              { label: "Home", page: "home" as Page },
-              { label: "How It Works", page: "how-it-works" as Page },
-              { label: "About", page: "about" as Page },
-              { label: "For Vendors", page: "vendors" as Page },
-            ].map((item) => (
-              <button
-                key={item.page}
-                onClick={() => {
-                  setCurrentPage(item.page);
-                  setIsMenuOpen(false);
-                }}
-                className="text-left text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white py-3 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
-              >
-                {item.label}
-              </button>
-            ))}
-            <button
-              onClick={() => {
-                setIsMenuOpen(false);
-                const el = document.getElementById("resources");
-                if (el) {
-                  el.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  setCurrentPage("home");
-                  setTimeout(() => {
-                    document
-                      .getElementById("resources")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }, 100);
-                }
-              }}
-              className="text-left text-base font-semibold text-gray-700 dark:text-gray-300 hover:text-[#181611] dark:hover:text-white py-3 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
-            >
-              Resources
-            </button>
-
-            {country && (
-              <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800">
-                <RegisterDropdown countryLocale={country.locale} />
-              </div>
-            )}
+              )}
+              {country && (
+                <RegisterDropdown
+                  countryLocale={country.locale}
+                  placement="up"
+                  block
+                />
+              )}
+            </div>
           </div>
         </nav>
       )}

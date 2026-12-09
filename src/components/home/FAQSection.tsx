@@ -6,8 +6,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 
 const faqs = [
 	{
@@ -54,38 +53,49 @@ const faqs = [
 
 function FAQItem({
 	faq,
+	id,
 	isOpen,
 	onToggle,
 }: {
 	faq: (typeof faqs)[0];
+	id: string;
 	isOpen: boolean;
 	onToggle: () => void;
 }) {
 	return (
-		<div className="border-b border-gray-100 dark:border-gray-800 last:border-0">
-			<button
-				onClick={onToggle}
-				className="flex items-center justify-between w-full py-6 text-left group"
-			>
-				<h3 className="text-base font-bold text-[#181611] dark:text-white pr-8 group-hover:text-primary transition-colors">
-					{faq.question}
-				</h3>
-				<ChevronDown
-					className={`w-5 h-5 flex-shrink-0 text-gray-400 transition-transform duration-200 ${
-						isOpen ? "rotate-180 text-primary" : ""
-					}`}
-				/>
-			</button>
-			<AnimatePresence>
+		<div className="border-t border-stock-deep last:border-b">
+			<h3>
+				<button
+					onClick={onToggle}
+					aria-expanded={isOpen}
+					aria-controls={`${id}-answer`}
+					className="flex w-full items-center justify-between gap-8 py-6 text-left"
+				>
+					<span className="type-title text-[1.2rem] sm:text-[1.35rem]">
+						{faq.question}
+					</span>
+					<span
+						className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
+							isOpen ? "bg-ink text-white" : "bg-stock text-ink"
+						}`}
+					>
+						<Plus
+							className={`h-5 w-5 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+						/>
+					</span>
+				</button>
+			</h3>
+			<AnimatePresence initial={false}>
 				{isOpen && (
 					<motion.div
+						id={`${id}-answer`}
 						initial={{ height: 0, opacity: 0 }}
 						animate={{ height: "auto", opacity: 1 }}
 						exit={{ height: 0, opacity: 0 }}
-						transition={{ duration: 0.2 }}
+						transition={{ duration: 0.22 }}
 						className="overflow-hidden"
 					>
-						<p className="pb-6 text-sm text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl">
+						<p className="max-w-2xl pb-7 pr-14 text-[1.05rem] leading-relaxed text-ink-muted">
 							{faq.answer}
 						</p>
 					</motion.div>
@@ -97,40 +107,32 @@ function FAQItem({
 
 export function FAQSection() {
 	const [openIndex, setOpenIndex] = useState<number | null>(0);
-	const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
 
 	return (
-		<section className="py-24 lg:py-32 bg-white dark:bg-[#181611]">
-			<div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-				{/* Section Header */}
-				<motion.div
-					ref={ref}
-					className="text-center mb-16"
-					initial={{ opacity: 0, y: 20 }}
-					animate={inView ? { opacity: 1, y: 0 } : {}}
-					transition={{ duration: 0.5 }}
-				>
-					<p className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-						FAQ
-					</p>
-					<h2 className="text-3xl sm:text-4xl font-extrabold text-[#181611] dark:text-white mb-5">
-						Frequently asked questions
-					</h2>
-					<p className="text-lg text-gray-600 dark:text-gray-400">
-						Everything you need to know about Printdecore.
-					</p>
-				</motion.div>
-
-				{/* FAQ List */}
-				<motion.div
-					className="bg-background-light dark:bg-[#1f1a12] rounded-2xl border border-gray-100 dark:border-gray-800 px-8"
-					initial={{ opacity: 0, y: 20 }}
-					animate={inView ? { opacity: 1, y: 0 } : {}}
-					transition={{ duration: 0.5, delay: 0.1 }}
-				>
+		<section className="bg-stock py-20 lg:py-28">
+			<div className="shell grid grid-cols-1 gap-12 lg:grid-cols-12">
+				<div className="lg:col-span-4">
+					<div className="lg:sticky lg:top-28">
+						<h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)]">
+							Questions, answered
+						</h2>
+						<p className="type-lede mt-6">
+							Can't find what you need?{" "}
+							<a
+								href="mailto:printdecoreofficial@gmail.com"
+								className="font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4"
+							>
+								Email our team
+							</a>
+							.
+						</p>
+					</div>
+				</div>
+				<div className="lg:col-span-8">
 					{faqs.map((faq, index) => (
 						<FAQItem
 							key={index}
+							id={`faq-${index}`}
 							faq={faq}
 							isOpen={openIndex === index}
 							onToggle={() =>
@@ -138,7 +140,7 @@ export function FAQSection() {
 							}
 						/>
 					))}
-				</motion.div>
+				</div>
 			</div>
 		</section>
 	);

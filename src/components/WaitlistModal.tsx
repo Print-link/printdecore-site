@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle, Users, X } from "lucide-react";
+import { ArrowRight, CheckCircle, Loader2, Users, X } from "lucide-react";
 
 interface WaitlistModalProps {
   isOpen: boolean;
@@ -90,147 +90,115 @@ export function WaitlistModal({
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center">
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center">
           <motion.div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
           />
 
-          {/* Modal — slides up as bottom sheet on mobile, centered on desktop */}
           <motion.div
-            className="relative w-full sm:max-w-md sm:mx-4 bg-white dark:bg-[#181611] rounded-t-2xl sm:rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90dvh] overflow-y-auto"
-            initial={{ opacity: 0, y: 100 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="waitlist-title"
+            className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] bg-white text-ink sm:mx-4 sm:max-w-lg sm:rounded-[28px]"
+            initial={{ opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 100 }}
+            exit={{ opacity: 0, y: 80 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
-            {/* Drag handle — mobile only */}
-            <div className="flex justify-center pt-3 pb-1 sm:hidden">
-              <div className="w-10 h-1 rounded-full bg-gray-300 dark:bg-gray-600" />
+            <div className="flex justify-center pb-1 pt-3 sm:hidden">
+              <div className="h-1 w-10 rounded-full bg-stock-deep" />
             </div>
 
-            {/* Close button */}
             <button
               onClick={onClose}
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              aria-label="Close"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-stock text-ink transition-colors hover:bg-ink hover:text-white"
             >
-              <X className="w-5 h-5" />
+              <X className="h-5 w-5" />
             </button>
 
-            <div className="p-5 pt-2 sm:p-8">
+            <div className="p-6 pt-4 sm:p-10">
               {submitted ? (
-                <motion.div
-                  className="flex flex-col items-center gap-4 py-6"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <CheckCircle className="w-12 h-12 text-green-500" />
-                  <h3 className="text-xl font-bold text-[#181611] dark:text-white text-center">
-                    You're on the list!
-                  </h3>
-                  {position && (
-                    <div className="flex items-center gap-2 text-center">
-                      <Users className="w-4 h-4 text-primary flex-shrink-0" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
-                        #{position} in line — We'll email you when we launch
-                      </span>
-                    </div>
-                  )}
-                  <button
-                    onClick={onClose}
-                    className="mt-4 w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-primary text-sm font-bold text-[#181611] transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30"
-                  >
-                    Got it
+                <div role="status" className="py-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white">
+                    <CheckCircle className="h-6 w-6" />
+                  </span>
+                  <h3 className="type-title mt-6 text-[1.75rem]">You're on the waitlist</h3>
+                  <p className="mt-2 flex items-center gap-2 text-ink-muted">
+                    {position && <Users className="h-4 w-4 flex-shrink-0" />}
+                    {position
+                      ? `You're number ${position}. We'll email ${email} when we open near you.`
+                      : `We'll email ${email} when we open near you.`}
+                  </p>
+                  <button onClick={onClose} className="btn btn-ink mt-8 w-full sm:w-auto">
+                    Done
                   </button>
-                </motion.div>
+                </div>
               ) : (
                 <>
-                  {/* Header */}
-                  <div className="mb-5 sm:mb-6">
-                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      <span className="material-symbols-outlined text-2xl text-primary">
-                        notification_add
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-[#181611] dark:text-white mb-2">
-                      Join the Waitlist
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Be the first to know when we launch. Sign up for early
-                      access.
-                    </p>
-                  </div>
+                  <h3 id="waitlist-title" className="type-headline pr-12 text-[2.25rem]">
+                    Get early access
+                  </h3>
+                  <p className="mt-3 text-ink-muted">
+                    Join the waitlist and we'll tell you the day you can place
+                    your first order.
+                  </p>
 
-                  {/* Form */}
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:gap-4">
+                  <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-3">
+                    <label htmlFor="wlm-name" className="sr-only">Full name</label>
                     <input
+                      id="wlm-name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Full name"
+                      autoComplete="name"
                       required
-                      className="w-full px-4 py-3.5 sm:py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1a14] text-base sm:text-sm text-[#181611] dark:text-white placeholder-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      className="field"
                     />
+                    <label htmlFor="wlm-email" className="sr-only">Email address</label>
                     <input
+                      id="wlm-email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email address"
+                      autoComplete="email"
                       required
-                      className="w-full px-4 py-3.5 sm:py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1e1a14] text-base sm:text-sm text-[#181611] dark:text-white placeholder-gray-400 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      className="field"
                     />
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex items-center justify-center gap-2 w-full rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-[#181611] shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                      className="btn btn-ink mt-2 w-full disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         <>
-                          <svg
-                            className="animate-spin h-4 w-4"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                          >
-                            <circle
-                              className="opacity-25"
-                              cx="12"
-                              cy="12"
-                              r="10"
-                              stroke="currentColor"
-                              strokeWidth="4"
-                            />
-                            <path
-                              className="opacity-75"
-                              fill="currentColor"
-                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                            />
-                          </svg>
-                          Joining...
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          Joining the waitlist
                         </>
                       ) : (
                         <>
-                          Join the Waitlist
-                          <ArrowRight className="w-4 h-4" />
+                          Join the waitlist
+                          <ArrowRight className="h-4 w-4" />
                         </>
                       )}
                     </button>
 
-                    <p className="text-xs text-center text-gray-500 dark:text-gray-400">
-                      Free. No spam. Unsubscribe anytime.
+                    <p className="text-center text-sm text-ink-muted">
+                      Free to join. We only email you about launch.
                     </p>
 
                     {error && (
                       <p
-                        className={`text-sm text-center ${
-                          error.includes("already on the waitlist")
-                            ? "text-amber-500"
-                            : "text-red-500"
+                        role="alert"
+                        className={`text-center text-sm font-medium ${
+                          error.includes("already on the waitlist") ? "text-amber-700" : "text-red-600"
                         }`}
                       >
                         {error}

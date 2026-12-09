@@ -1,20 +1,21 @@
 /**
- * SEO Content Block Component
+ * Homepage
  *
- * Orchestrates all main content sections for the homepage.
- * Structured for optimal search engine indexing.
+ * Section order follows the visitor's questions: what is it, what can I
+ * order, how does it work, is my money safe, who is it for, where is it,
+ * and how do I get in.
  */
 
 import { HeroSection } from "./home/HeroSection";
-import { TrustedBySection } from "./home/TrustedBySection";
+import { ServicesPicker } from "./home/ServicesPicker";
 import { HowItWorksSection } from "./home/HowItWorksSection";
-import { FeaturesSection } from "./home/FeaturesSection";
+import { EscrowSection } from "./home/EscrowSection";
 import { EarnWithUsSection } from "./home/EarnWithUsSection";
-import { TestimonialsSection } from "./home/TestimonialsSection";
+import { ResourcesSection } from "./home/ResourcesSection";
+import { CitiesSection } from "./home/CitiesSection";
 import { FAQSection } from "./home/FAQSection";
 import { CTASection } from "./home/CTASection";
 import { type CountryConfig } from "../config/countries";
-import { ResourcesSection } from "./home/ResourcesSection";
 
 interface SEOContentBlockProps {
   country: CountryConfig;
@@ -23,39 +24,14 @@ interface SEOContentBlockProps {
 export function SEOContentBlock({ country }: SEOContentBlockProps) {
   return (
     <>
-      {/* Hero */}
       <HeroSection country={country} />
-
-      <ResourcesSection country={country} />
-
-      {/* Features / Why Printdecore */}
-      <FeaturesSection country={country} />
-
-      {/* Social proof with inline stats */}
-      <TrustedBySection />
-
-      {/* Services showcase - moved to About page */}
-      {/* <ServicesSection /> */}
-
-      {/* How it works */}
+      <ServicesPicker />
       <HowItWorksSection country={country} />
-
-      {/* City-specific coverage - Bolt inspired */}
-      {/* <CityHighlightSection country={country} /> */}
-
-      {/* Multi-audience section - Bolt inspired */}
+      <EscrowSection />
       <EarnWithUsSection country={country} />
-
-      {/* Testimonials */}
-      <TestimonialsSection />
-
-      {/* Vendor recruitment */}
-      {/* <VendorCTASection country={country} /> */}
-
-      {/* FAQ */}
+      <CitiesSection country={country} />
+      <ResourcesSection country={country} />
       <FAQSection />
-
-      {/* Final CTA */}
       <CTASection country={country} />
     </>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { type CountryConfig } from "../config/countries";
 import { logTelemetry } from "../utils/telemetry";
 
@@ -117,97 +118,75 @@ export function OnboardRedirectGateV2(_props: GateProps) {
   if (!show) return null;
 
   return (
-		<div
-			className="fixed bottom-0 left-0 right-0 z-40
-        bg-white/95 dark:bg-[#181611]/95
-        border-t border-gray-200 dark:border-gray-700
-        shadow-lg"
-			role="region"
-			aria-label="Site onboarding options"
-		>
-			{/* Screen reader live updates */}
-			<div aria-live="polite" className="sr-only">
-				{liveStatus}
-			</div>
+    <div
+      className="fixed inset-x-3 bottom-3 z-40 sm:inset-x-5 sm:bottom-5"
+      role="region"
+      aria-label="Choose how you use Printdecore"
+    >
+      <div aria-live="polite" className="sr-only">
+        {liveStatus}
+      </div>
 
-			{/* Dismiss (larger tap target on mobile) */}
-			<button
-				aria-label="Dismiss banner"
-				onClick={handleDismiss}
-				className="absolute top-2 right-3 text-lg text-gray-600 dark:text-gray-300"
-			>
-				✕
-			</button>
+      <div className="relative mx-auto max-w-[86rem] rounded-[22px] bg-ink p-5 pr-14 text-white shadow-[0_24px_60px_-20px_rgba(20,26,38,0.6)] sm:p-6 sm:pr-16">
+        <button
+          aria-label="Dismiss"
+          onClick={handleDismiss}
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <X className="h-5 w-5" />
+        </button>
 
-			<div className="max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-5">
-				<div className="flex flex-col gap-4">
-					{/* Text */}
-					<div className="text-sm md:text-base text-gray-700 dark:text-gray-100">
-						<p className="font-medium">
-							Printdecore helps you find trusted print agents near you.
-						</p>
-						<p className="text-xs text-gray-500 mt-1 hidden md:block">
-							Discover, compare, and order from local printers
-						</p>
-					</div>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <div>
+            <p className="type-title text-[1.2rem]">
+              Find trusted print shops near you
+            </p>
+            <p className="mt-1 hidden text-[0.95rem] text-white/60 md:block">
+              Compare local printers and order online.
+            </p>
+          </div>
 
-					{/* Actions */}
-					<div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-						{/* Buttons */}
-						<div className="flex flex-col gap-2 md:flex-row md:gap-3 w-full md:w-auto">
-							<button
-								onClick={handleCustomer}
-								className="w-full md:w-auto px-4 py-3 rounded
-                  bg-primary text-[#181611]
-                  font-semibold shadow
-                  active:scale-[0.98]"
-							>
-								Find print agents near me
-							</button>
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <button onClick={handleCustomer} className="btn btn-yellow !py-3">
+                Find print shops near me
+              </button>
+              <button
+                onClick={handleVendor}
+                className="btn btn-ghost !py-3 text-white hover:!bg-white/10"
+              >
+                I run a print shop
+              </button>
+              <button
+                onClick={handleDismiss}
+                className="btn !py-3 text-white/70 hover:text-white"
+              >
+                Keep browsing
+              </button>
+            </div>
 
-							<button
-								onClick={handleVendor}
-								className="w-full md:w-auto px-4 py-3 rounded
-                  border-2 border-primary
-                  text-primary font-semibold
-                  hover:bg-primary/10
-                  active:scale-[0.98]"
-							>
-								I am a business owner
-							</button>
-
-							<button
-								onClick={handleDismiss}
-								className="w-full md:w-auto px-4 py-3 rounded
-                  text-gray-600 dark:text-gray-300
-                  hover:bg-gray-100 dark:hover:bg-gray-800"
-							>
-								Continue browsing
-							</button>
-						</div>
-
-						{/* Always redirect toggle */}
-						<div className="flex items-center justify-between md:justify-start gap-3 mt-2 md:mt-0">
-							<span className="text-xs text-gray-700 dark:text-gray-200">
-								Always redirect on entry
-							</span>
-							<div
-								role="switch"
-								aria-checked={alwaysRedirect}
-								onClick={toggleAlways}
-								className={`w-14 h-7 rounded-full cursor-pointer flex items-center p-1
-                  ${alwaysRedirect ? "bg-green-500" : "bg-gray-300"}`}
-							>
-								<div
-									className={`bg-white w-5 h-5 rounded-full shadow
-                    transform transition-transform
-                    ${alwaysRedirect ? "translate-x-7" : "translate-x-0"}`}
-								/>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	);  
+            <button
+              role="switch"
+              aria-checked={alwaysRedirect}
+              onClick={toggleAlways}
+              className="flex items-center gap-3 text-left text-sm text-white/70"
+            >
+              <span
+                className={`flex h-7 w-12 flex-shrink-0 items-center rounded-full p-1 transition-colors ${
+                  alwaysRedirect ? "bg-primary" : "bg-white/20"
+                }`}
+              >
+                <span
+                  className={`h-5 w-5 rounded-full bg-white transition-transform ${
+                    alwaysRedirect ? "translate-x-5" : "translate-x-0"
+                  }`}
+                />
+              </span>
+              Skip this next time
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

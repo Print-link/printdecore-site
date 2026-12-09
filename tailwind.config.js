@@ -30,6 +30,20 @@ export default {
           light: "#ffffff",
           dark: "#2d2616",
         },
+        ink: {
+          DEFAULT: "#141A26",
+          soft: "#2A3142",
+          muted: "#5B6270",
+        },
+        stock: {
+          DEFAULT: "#EEF0F2",
+          deep: "#DFE2E6",
+        },
+        process: {
+          cyan: "#009FE3",
+          magenta: "#E6007E",
+          yellow: "#FBBD23",
+        },
         accent: {
           DEFAULT: "#10b981",
           100: "#d1fae5",
@@ -44,8 +58,9 @@ export default {
         }
       },
       fontFamily: {
-        display: ["Manrope", "system-ui", "sans-serif"],
-        body: ["Noto Sans", "system-ui", "sans-serif"],
+        display: ['"Archivo Variable"', "Archivo", "system-ui", "sans-serif"],
+        body: ['"Archivo Variable"', "Archivo", "system-ui", "sans-serif"],
+        sans: ['"Archivo Variable"', "Archivo", "system-ui", "sans-serif"],
       },
       fontSize: {
         'xs': ['0.75rem', { lineHeight: '1rem' }],
@@ -135,6 +150,10 @@ export default {
     // Custom plugin for better animations and utilities
     function({ addUtilities }) {
       const newUtilities = {
+        '.font-expanded': { fontStretch: '125%' },
+        '.font-semi-expanded': { fontStretch: '112%' },
+        '.font-normal-width': { fontStretch: '100%' },
+        '.font-condensed': { fontStretch: '75%' },
         '.text-shadow': {
           textShadow: '0 2px 4px rgba(0,0,0,0.10)',
         },

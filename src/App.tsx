@@ -115,7 +115,7 @@ function AppContent() {
         );
       case "about":
         return (
-          <About setCurrentPage={handlePageChange} /*country={country}*/ />
+          <About setCurrentPage={handlePageChange} country={country} />
         );
       case "team":
         return <Team country={country} />;
@@ -133,7 +133,7 @@ function AppContent() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark font-display text-[#181611] dark:text-white overflow-x-hidden">
+    <div className="relative flex min-h-screen w-full flex-col bg-white dark:bg-background-dark font-display text-ink dark:text-white overflow-x-clip">
       <UserGateway>
         {currentPage === "home" && <OnboardRedirectGateV2 country={country} />}
         {/* Dynamic SEO Meta Tags */}

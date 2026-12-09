@@ -4,7 +4,7 @@
  * Comprehensive footer with newsletter, links, social, and legal.
  */
 
-import logoArt from "../assets/LogoArt.png";
+import logoArt from "../assets/optimized/logo-wordmark-light.png";
 import { type CountryConfig } from "../config/countries";
 
 interface FooterProps {
@@ -55,31 +55,36 @@ const socialLinks = [
 ];
 
 export function Footer({ country }: FooterProps) {
+  const locale = `/${country?.locale || "en-gh"}`;
+  const resolve = (href: string) => href.replace("{{locale}}", locale);
+
+  const columns = [
+    { title: "Customers", links: footerLinks.customers },
+    { title: "Print shops", links: footerLinks.vendors },
+    { title: "Company", links: [...footerLinks.company, ...footerLinks.resources] },
+    { title: "Legal", links: footerLinks.legal },
+  ];
+
   return (
-    <footer className="bg-[#181611] dark:bg-[#0a0906] text-white">
-      {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-7 gap-8 lg:gap-10">
-          {/* Brand Column */}
-          <div className="col-span-2">
+    <footer className="overflow-hidden bg-ink text-white">
+      <div className="shell pt-20 lg:pt-24">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-4">
             <img
               src={logoArt}
-              alt="Printdecore Logo"
-              className="h-16 w-auto mb-4"
+              alt="Printdecore"
+              className="h-9 w-auto"
             />
-            <p className="text-sm text-gray-400 leading-relaxed mb-6 max-w-xs">
-              The digital marketplace for professional printing services.
-              Connecting businesses with verified local print vendors across
-              Africa.
+            <p className="mt-5 max-w-xs leading-relaxed text-white/60">
+              The marketplace for printing in Africa. We connect customers
+              with verified local print shops and handle payment and delivery.
             </p>
-
-            {/* Social Links */}
-            <div className="flex gap-3">
+            <div className="mt-7 flex gap-2">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
-                  className="h-9 w-9 rounded-lg bg-gray-800 hover:bg-primary hover:text-[#181611] flex items-center justify-center text-xs font-bold text-gray-400 transition-all duration-200"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white/70 ring-1 ring-white/20 transition-colors hover:bg-primary hover:text-ink hover:ring-primary"
                   aria-label={social.name}
                 >
                   {social.icon}
@@ -88,159 +93,67 @@ export function Footer({ country }: FooterProps) {
             </div>
           </div>
 
-          {/* Customer Links */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wide mb-4">
-              For Customers
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.customers.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Vendor Links */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wide mb-4">
-              For Vendors
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.vendors.map((link) => {
-                const href = link.href.includes("{{locale}}")
-                  ? link.href.replace(
-                      "{{locale}}",
-                      `/${country?.locale || "en-gh"}`,
-                    )
-                  : link.href;
-                return (
-                  <li key={link.label}>
-                    <a
-                      href={href}
-                      {...(href.startsWith("http")
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className="text-sm text-gray-400 hover:text-primary transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wide mb-4">
-              Company
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => {
-                const href = link.href.includes("{{locale}}")
-                  ? link.href.replace("{{locale}}", `/${country?.locale || "en-gh"}`)
-                  : link.href;
-                return (
-                  <li key={link.label}>
-                    <a
-                      href={href}
-                      className="text-sm text-gray-400 hover:text-primary transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Resources Links */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wide mb-4">
-              Resources
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal Links */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wide mb-4">
-              Legal
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.legal.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title} className="lg:col-span-2">
+              <h2 className="text-sm text-white/45">{col.title}</h2>
+              <ul className="mt-5 space-y-3">
+                {col.links.map((link) => {
+                  const href = resolve(link.href);
+                  const external = href.startsWith("http");
+                  return (
+                    <li key={link.label}>
+                      <a
+                        href={href}
+                        {...(external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="text-[0.975rem] text-white/80 transition-colors hover:text-primary"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          ))}
         </div>
-      </div>
 
-      {/* City Links Bar - Bolt-style */}
-      {country && country.cities.length > 0 && (
-        <div className="border-t border-gray-800/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">
-              Printdecore in {country.name}
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
+        {country && country.cities.length > 0 && (
+          <div className="mt-16 border-t border-white/10 pt-8">
+            <h2 className="text-sm text-white/45">Printdecore in {country.name}</h2>
+            <div className="mt-4 flex flex-wrap gap-2">
               {country.cities.map((city) => (
                 <a
                   key={city.code}
-                  href={`/${country.locale}/cities/${city.code}/`}
-                  className="text-sm text-gray-400 hover:text-primary transition-colors"
+                  href={`/${country.locale}/cities/${city.code}`}
+                  className="rounded-full px-4 py-2 text-sm text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white hover:text-ink"
                 >
                   {city.name}
                 </a>
               ))}
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} Printdecore. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
-            {country && (
-              <p className="text-sm text-gray-500 flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm">
-                  location_on
-                </span>
-                Serving {country.name} &middot;{" "}
-                {country.content.trustIndicators?.coverage || "Nationwide"}
-              </p>
-            )}
-          </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 py-7 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {new Date().getFullYear()} Printdecore. All rights reserved.</p>
+          {country && (
+            <p>
+              Serving {country.name}
+              {country.content.trustIndicators?.coverage
+                ? `: ${country.content.trustIndicators.coverage}`
+                : ""}
+            </p>
+          )}
         </div>
+      </div>
+
+      {/* Oversized wordmark, cropped by the page edge like a bleed */}
+      <div aria-hidden className="select-none">
+        <p className="type-display -mb-[0.2em] whitespace-nowrap text-center text-[13.4vw] leading-[0.8] text-white/[0.06]">
+          printdecore
+        </p>
       </div>
     </footer>
   );

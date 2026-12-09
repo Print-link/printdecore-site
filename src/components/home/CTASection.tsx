@@ -1,39 +1,39 @@
+/**
+ * Closing call to action: a process-yellow sheet with crop marks.
+ */
+
 import { type CountryConfig } from "../../config/countries";
-import largeFormat from "../../assets/images/largeFormat/large_1.jpg";
 import { WaitlistForm } from "./WaitlistForm";
 
 interface CTASectionProps {
-	country: CountryConfig;
+  country: CountryConfig;
 }
 
 export function CTASection({ country }: CTASectionProps) {
-	return (
-		<section className="relative overflow-hidden">
-			{/* Background Image */}
-			<div className="absolute inset-0">
-				<img
-					src={largeFormat}
-					alt="Professional large format prints"
-					className="w-full h-full object-cover"
-				/>
-				<div className="absolute inset-0 bg-[#181611]/80" />
-			</div>
+  const firstCity = country.cities[0]?.name ?? country.name;
 
-			<div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col items-center text-center">
-				<h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
-					Be the first to know
-				</h2>
-				<p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-					We're launching soon across {country.name}. Join the waitlist
-					and get early access to Printdecore — your neighbourhood print
-					marketplace.
-				</p>
-				<WaitlistForm
-					userType="customer"
-					country={country.code}
-					variant="cta"
-				/>
-			</div>
-		</section>
-	);
+  return (
+    <section className="bg-white py-16 lg:py-24">
+      <div className="shell">
+        <div className="crop-marks text-ink">
+          <div className="grid grid-cols-1 gap-10 rounded-[6px] bg-primary px-6 py-14 sm:px-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-24">
+            <h2 className="type-display text-[clamp(2.5rem,5.6vw,5.25rem)] lg:col-span-7">
+              Be first in line when we open in {firstCity}
+            </h2>
+            <div className="lg:col-span-5 lg:self-end">
+              <p className="mb-6 text-lg leading-relaxed text-ink/80">
+                Leave your email and we'll tell you the day you can place
+                your first order.
+              </p>
+              <WaitlistForm
+                userType="customer"
+                country={country.code}
+                variant="cta"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
