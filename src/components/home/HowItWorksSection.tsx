@@ -53,7 +53,7 @@ function Step({
 
   return (
     <li ref={ref} className="relative pb-16 pl-14 last:pb-0 lg:min-h-[52vh] lg:pb-0 lg:pl-20">
-      <span className="type-title absolute left-0 top-0 flex h-10 w-10 items-center justify-center bg-ink text-lg text-white lg:h-12 lg:w-12 lg:text-xl">
+      <span className="type-title absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full bg-ink text-lg text-white lg:h-12 lg:w-12 lg:text-xl">
         {index + 1}
       </span>
       <h3 className="type-title text-[1.9rem] lg:text-[2.5rem]">{step.title}</h3>
@@ -62,7 +62,7 @@ function Step({
         src={step.image}
         alt={step.alt}
         loading="lazy"
-        className="mt-8 aspect-[4/3] w-full object-cover lg:hidden"
+        className="mt-8 aspect-[4/3] w-full rounded-[22px] object-cover lg:hidden"
       />
     </li>
   );
@@ -96,7 +96,7 @@ export function HowItWorksSection({ country }: HowItWorksSectionProps) {
                 {coverage ? ` Starting in ${coverage}.` : ""}
               </p>
 
-              <div className="relative mt-12 hidden aspect-[5/4] overflow-hidden bg-stock-deep lg:block">
+              <div className="relative mt-12 hidden aspect-[5/4] overflow-hidden rounded-[28px] bg-stock-deep lg:block">
                 <AnimatePresence initial={false}>
                   <motion.img
                     key={active}

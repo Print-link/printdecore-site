@@ -145,8 +145,8 @@ export function Contact({ country }: ContactProps) {
             </p>
 
             {submitted ? (
-              <div role="status" className="mt-10 bg-white p-8 sm:p-10">
-                <span className="flex h-12 w-12 items-center justify-center bg-emerald-500 text-white">
+              <div role="status" className="mt-10 rounded-[22px] bg-white p-8 sm:p-10">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white">
                   <Check className="h-6 w-6" />
                 </span>
                 <h3 className="type-title mt-6 text-2xl">Message sent</h3>
@@ -165,7 +165,7 @@ export function Contact({ country }: ContactProps) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-10 space-y-5 bg-white p-6 sm:p-10">
+              <form onSubmit={handleSubmit} className="mt-10 space-y-5 rounded-[22px] bg-white p-6 sm:p-10">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="c-name" className={labelClass}>Full name</label>
@@ -221,7 +221,7 @@ export function Contact({ country }: ContactProps) {
                 </div>
 
                 {error && (
-                  <p role="alert" className="bg-red-50 p-4 text-[0.95rem] text-red-700">
+                  <p role="alert" className="rounded-xl bg-red-50 p-4 text-[0.95rem] text-red-700">
                     {error}
                   </p>
                 )}
@@ -289,7 +289,7 @@ export function Contact({ country }: ContactProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="flex h-11 w-11 items-center justify-center bg-white text-xs font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-xs font-bold text-ink transition-colors hover:bg-ink hover:text-white"
                   >
                     {social.icon}
                   </a>

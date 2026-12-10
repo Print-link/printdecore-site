@@ -64,14 +64,14 @@ export function WaitlistForm({
     return (
       <motion.div
         role="status"
-        className={`flex items-start gap-4 p-5 ${
+        className={`flex items-start gap-4 rounded-2xl p-5 ${
           onYellow ? "bg-ink text-white" : "bg-stock text-ink"
         }`}
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
       >
-        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center bg-emerald-500 text-white">
+        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
           <Check className="h-5 w-5" />
         </span>
         <span>

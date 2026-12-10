@@ -53,7 +53,7 @@ export function ResourcesSection({ country }: ResourcesSectionProps) {
               <button
                 key={dir}
                 onClick={() => scroll(dir)}
-                className="flex h-12 w-12 items-center justify-center bg-white text-ink transition-colors hover:bg-ink hover:text-white"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-ink hover:text-white"
                 aria-label={dir === "left" ? "Previous videos" : "Next videos"}
               >
                 {dir === "left" ? (
@@ -77,7 +77,7 @@ export function ResourcesSection({ country }: ResourcesSectionProps) {
             key={video.id}
             className="w-[84vw] flex-shrink-0 snap-start sm:w-[56vw] lg:w-[38rem]"
           >
-            <div className="relative aspect-video overflow-hidden bg-ink">
+            <div className="relative aspect-video overflow-hidden rounded-[22px] bg-ink">
               {activeVideo === video.id ? (
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
@@ -98,7 +98,7 @@ export function ResourcesSection({ country }: ResourcesSectionProps) {
                     className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
                     loading="lazy"
                   />
-                  <span className="absolute bottom-5 left-5 flex h-14 w-14 items-center justify-center bg-primary text-ink transition-transform group-hover:scale-110">
+                  <span className="absolute bottom-5 left-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-ink transition-transform group-hover:scale-110">
                     <Play className="ml-0.5 h-6 w-6 fill-current" />
                   </span>
                 </button>

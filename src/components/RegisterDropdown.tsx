@@ -85,7 +85,7 @@ export function RegisterDropdown({
       {isOpen && (
         <div
           role="menu"
-          className={`absolute right-0 z-50 w-[min(22rem,calc(100vw-2.5rem))] bg-white p-2 shadow-[0_24px_60px_-20px_rgba(20,26,38,0.35)] ring-1 ring-stock-deep ${
+          className={`absolute right-0 z-50 w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl bg-white p-2 shadow-[0_24px_60px_-20px_rgba(20,26,38,0.35)] ring-1 ring-stock-deep ${
             placement === "up" ? "bottom-full mb-3" : "top-full mt-3"
           }`}
         >
@@ -94,9 +94,9 @@ export function RegisterDropdown({
               key={id}
               role="menuitem"
               onClick={onSelect}
-              className="flex w-full items-start gap-4 p-4 text-left transition-colors hover:bg-stock"
+              className="flex w-full items-start gap-4 rounded-xl p-4 text-left transition-colors hover:bg-stock"
             >
-              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-primary text-ink">
+              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary text-ink">
                 <Icon className="h-5 w-5" />
               </span>
               <span>

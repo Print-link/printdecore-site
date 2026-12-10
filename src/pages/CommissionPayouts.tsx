@@ -147,7 +147,7 @@ export function CommissionPayouts({ country }: CommissionPayoutsProps) {
               return (
                 <article
                   key={p.plan}
-                  className={`flex flex-col p-7 sm:p-8 ${
+                  className={`flex flex-col rounded-[22px] p-7 sm:p-8 ${
                     dark ? "bg-ink text-white" : "bg-stock text-ink"
                   }`}
                 >
@@ -159,7 +159,7 @@ export function CommissionPayouts({ country }: CommissionPayoutsProps) {
                       </p>
                     </div>
                     <span
-                      className={` px-3 py-1 text-sm font-semibold ${
+                      className={`rounded-full px-3 py-1 text-sm font-semibold ${
                         dark ? "bg-primary text-ink" : "bg-white text-ink"
                       }`}
                     >

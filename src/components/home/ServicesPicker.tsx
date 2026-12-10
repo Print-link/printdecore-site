@@ -46,7 +46,7 @@ export function ServicesPicker() {
                     aria-controls={`panel-${p.id}`}
                     onClick={() => setActive(i)}
                     className={`group flex-shrink-0 text-left transition-colors
-                       px-5 py-3 text-[0.95rem] font-semibold lg:border-t lg:border-stock-deep lg:px-0 lg:py-7 lg:last:border-b
+                      rounded-full px-5 py-3 text-[0.95rem] font-semibold lg:rounded-none lg:border-t lg:border-stock-deep lg:px-0 lg:py-7 lg:last:border-b
                       ${selected ? "bg-ink text-white lg:bg-transparent lg:text-ink" : "bg-stock text-ink-soft lg:bg-transparent lg:text-ink-muted hover:text-ink"}`}
                   >
                     <span className="flex items-center justify-between gap-6">
@@ -85,7 +85,7 @@ export function ServicesPicker() {
             id={`panel-${product.id}`}
             aria-labelledby={`tab-${product.id}`}
           >
-            <div className="relative aspect-[16/11] overflow-hidden bg-stock">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-[28px] bg-stock">
               <AnimatePresence initial={false}>
                 <motion.img
                   key={product.id}

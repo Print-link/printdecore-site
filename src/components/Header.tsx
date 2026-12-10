@@ -95,7 +95,7 @@ export function Header({
             <button
               key={item.label}
               onClick={() => go(item)}
-              className="px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-stock hover:text-ink"
+              className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-stock hover:text-ink"
             >
               {item.label}
             </button>
@@ -113,7 +113,7 @@ export function Header({
         </div>
 
         <button
-          className="xl:hidden -mr-2 flex h-11 w-11 items-center justify-center hover:bg-stock"
+          className="xl:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-stock"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}

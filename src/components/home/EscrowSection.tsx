@@ -50,7 +50,7 @@ export function EscrowSection() {
               <li key={s.title} className="relative pl-12 lg:pl-0 lg:pt-14">
                 <motion.span
                   aria-hidden
-                  className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center border-2 border-white/30 bg-ink"
+                  className="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white/30 bg-ink"
                   animate={
                     run || reduce
                       ? { borderColor: "#FBBD23", backgroundColor: "#FBBD23" }

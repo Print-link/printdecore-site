@@ -130,7 +130,7 @@ export function Blog({ country }: BlogProps) {
                 <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
                   {filteredPosts.map((post) => (
                     <article key={post.id} className="group">
-                      <div className="relative aspect-[16/10] overflow-hidden bg-stock">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-stock">
                         {post.coverImage && (
                           <img
                             src={post.coverImage}
@@ -139,7 +139,7 @@ export function Blog({ country }: BlogProps) {
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         )}
-                        <span className="absolute left-4 top-4 bg-white px-3 py-1 text-sm font-semibold text-ink">
+                        <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-sm font-semibold text-ink">
                           {post.category}
                         </span>
                       </div>
@@ -214,7 +214,7 @@ export function Blog({ country }: BlogProps) {
                         <button
                           key={tag}
                           onClick={() => setSearchQuery(tag)}
-                          className="bg-stock px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-ink hover:text-white"
+                          className="rounded-full bg-stock px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-ink hover:text-white"
                         >
                           {tag}
                         </button>

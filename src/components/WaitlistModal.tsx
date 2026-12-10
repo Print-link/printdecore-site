@@ -103,20 +103,20 @@ export function WaitlistModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="waitlist-title"
-            className="relative max-h-[92dvh] w-full overflow-y-auto bg-white text-ink sm:mx-4 sm:max-w-lg"
+            className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] bg-white text-ink sm:mx-4 sm:max-w-lg sm:rounded-[28px]"
             initial={{ opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 80 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
             <div className="flex justify-center pb-1 pt-3 sm:hidden">
-              <div className="h-1 w-10 bg-stock-deep" />
+              <div className="h-1 w-10 rounded-full bg-stock-deep" />
             </div>
 
             <button
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center bg-stock text-ink transition-colors hover:bg-ink hover:text-white"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-stock text-ink transition-colors hover:bg-ink hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -124,7 +124,7 @@ export function WaitlistModal({
             <div className="p-6 pt-4 sm:p-10">
               {submitted ? (
                 <div role="status" className="py-4">
-                  <span className="flex h-12 w-12 items-center justify-center bg-emerald-500 text-white">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white">
                     <CheckCircle className="h-6 w-6" />
                   </span>
                   <h3 className="type-title mt-6 text-[1.75rem]">You're on the waitlist</h3>
