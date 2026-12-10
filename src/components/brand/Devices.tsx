@@ -15,6 +15,7 @@ const SHOTS = import.meta.glob("../../assets/screens/*.{png,jpg,jpeg,webp}", {
 
 export type ShotName =
   | "home"
+  | "categories"
   | "shop"
   | "configure"
   | "assistant"
