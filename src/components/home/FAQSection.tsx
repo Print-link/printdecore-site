@@ -4,6 +4,7 @@
  * Expandable accordion-style frequently asked questions.
  */
 
+import { Reveal } from "../motion/Reveal";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
@@ -112,7 +113,7 @@ export function FAQSection() {
 		<section className="bg-stock py-20 lg:py-28">
 			<div className="shell grid grid-cols-1 gap-12 lg:grid-cols-12">
 				<div className="lg:col-span-4">
-					<div className="lg:sticky lg:top-28">
+					<Reveal className="lg:sticky lg:top-28">
 						<h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)]">
 							Questions, answered
 						</h2>
@@ -126,7 +127,7 @@ export function FAQSection() {
 							</a>
 							.
 						</p>
-					</div>
+					</Reveal>
 				</div>
 				<div className="lg:col-span-8">
 					{faqs.map((faq, index) => (

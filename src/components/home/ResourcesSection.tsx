@@ -5,6 +5,7 @@
  * Videos load only when someone presses play.
  */
 
+import { Reveal } from "../motion/Reveal";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { type CountryConfig } from "../../config/countries";
@@ -39,7 +40,7 @@ export function ResourcesSection({ country }: ResourcesSectionProps) {
     <section id="resources" className="scroll-mt-20 bg-stock py-20 lg:py-28">
       <div className="shell">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)]">
               Learn the print business
             </h2>
@@ -47,7 +48,7 @@ export function ResourcesSection({ country }: ResourcesSectionProps) {
               Short videos for print shops in {country.name}: pricing jobs,
               working with clients and growing beyond walk-in orders.
             </p>
-          </div>
+          </Reveal>
           <div className="flex gap-2">
             {(["left", "right"] as const).map((dir) => (
               <button

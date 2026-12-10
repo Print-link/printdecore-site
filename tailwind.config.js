@@ -36,8 +36,8 @@ export default {
           muted: "#5B6270",
         },
         stock: {
-          DEFAULT: "#EEF0F2",
-          deep: "#DFE2E6",
+          DEFAULT: "#F3F4F6",
+          deep: "#E3E6EA",
         },
         process: {
           cyan: "#009FE3",

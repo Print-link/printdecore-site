@@ -1,24 +1,27 @@
 /**
  * Hero
  *
- * Bolt-style: a centred headline, one sentence, two actions, then a single
- * wide photograph. As the page scrolls, the photo draws in from the edges
- * and its corners round off.
+ * Centred headline whose words rise into place, one sentence, two actions,
+ * then three phones showing the app. On load the phones rise in turn; as
+ * the page scrolls, the outer two fan out and the centre one lifts.
  */
 
 import { useRef, useState } from "react";
 import {
   motion,
-  useMotionTemplate,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { type CountryConfig } from "../../config/countries";
-import { PressHeadline } from "../brand/PressHeadline";
+import { EASE_OUT, Words } from "../motion/Reveal";
+import { Phone } from "../brand/Devices";
 import { WaitlistModal } from "../WaitlistModal";
-import heroPhoto from "../../assets/optimized/large-format-press.webp";
+import customerPhone from "../../assets/optimized/customer-phone.webp";
+import stickerRolls from "../../assets/optimized/sticker-rolls.webp";
+import courier from "../../assets/optimized/courier.webp";
 
 interface HeroSectionProps {
   country: CountryConfig;
@@ -35,28 +38,77 @@ export function HeroSection({ country }: HeroSectionProps) {
   const reduce = useReducedMotion();
   const [showWaitlist, setShowWaitlist] = useState(false);
 
-  const photoRef = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
-    target: photoRef,
-    offset: ["start 85%", "start 15%"],
+    target: stage,
+    offset: ["start end", "end start"],
   });
-  const inset = useTransform(scrollYProgress, [0, 1], [0, 24]);
-  const radius = useTransform(scrollYProgress, [0, 1], [0, 24]);
-  const clip = useMotionTemplate`inset(0px ${inset}px round ${radius}px)`;
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
+  const sideX = useTransform(p, [0.2, 0.7], [0, 46]);
+  const sideXNeg = useTransform(sideX, (v) => -v);
+  const sideRot = useTransform(p, [0.2, 0.7], [0, 3]);
+  const sideRotNeg = useTransform(sideRot, (v) => -v);
+  const centreY = useTransform(p, [0.2, 0.7], [0, -36]);
+
+  const rise = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 80 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 1.2, ease: EASE_OUT, delay },
+        };
+
+  const fade = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 16 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.9, ease: EASE_OUT, delay },
+        };
 
   return (
-    <section className="bg-white">
-      <div className="shell pb-12 pt-14 text-center sm:pt-20 lg:pb-16 lg:pt-24">
-        <PressHeadline
-          lines={["Order prints from shops near you"]}
-          className="mx-auto max-w-[15ch] text-balance text-[clamp(2.6rem,6.2vw,5.5rem)]"
+    <section className="relative overflow-hidden bg-white">
+      {/* Soft warm light behind the phones */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[46%] h-[46rem] w-[72rem] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(251,189,35,0.22), rgba(251,189,35,0.06) 55%, transparent)",
+        }}
+      />
+
+      <div className="shell relative pt-16 text-center sm:pt-24 lg:pt-28">
+        <motion.p
+          {...fade(0)}
+          className="mx-auto inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.875rem] font-medium text-ink-soft shadow-[inset_0_0_0_1px_#E3E6EA]"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Opening first in {listCities(country)}
+        </motion.p>
+
+        <Words
+          as="h1"
+          immediate
+          delay={0.15}
+          text="Order prints from shops near you"
+          className="type-display mx-auto mt-6 max-w-[14ch] text-balance text-[clamp(2.75rem,6.6vw,5.75rem)] text-ink"
         />
-        <p className="mx-auto mt-6 max-w-[40rem] text-[1.125rem] leading-relaxed text-ink-muted sm:text-[1.25rem]">
+
+        <motion.p
+          {...fade(0.55)}
+          className="mx-auto mt-6 max-w-[38rem] text-[1.125rem] leading-relaxed text-ink-muted sm:text-[1.25rem]"
+        >
           Upload your file, compare prices from verified print shops and get
-          your prints delivered. You only pay the shop once you're happy with
-          the job.
-        </p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          it delivered. You only pay the shop once you're happy with the job.
+        </motion.p>
+
+        <motion.div
+          {...fade(0.7)}
+          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
           <button
             onClick={() => setShowWaitlist(true)}
             className="btn btn-ink w-full sm:w-auto"
@@ -65,27 +117,65 @@ export function HeroSection({ country }: HeroSectionProps) {
           </button>
           <button
             onClick={() => navigate(`/${country.locale}/vendors`)}
-            className="btn w-full bg-stock text-ink hover:bg-stock-deep sm:w-auto"
+            className="btn btn-soft w-full sm:w-auto"
           >
             List your print shop
           </button>
-        </div>
-        <p className="mt-6 text-[0.95rem] text-ink-muted">
-          Opening first in {listCities(country)}.
-        </p>
+        </motion.div>
       </div>
 
-      <div ref={photoRef}>
+      {/* Phones */}
+      <div
+        ref={stage}
+        className="relative mx-auto mt-16 flex h-[30rem] max-w-[64rem] items-start justify-center sm:mt-20 sm:h-[38rem] lg:h-[44rem]"
+      >
         <motion.div
-          className="relative h-[46vh] min-h-[20rem] w-full overflow-hidden bg-stock sm:h-[58vh] lg:h-[68vh] lg:max-h-[44rem]"
-          style={reduce ? { clipPath: "inset(0px 24px round 24px)" } : { clipPath: clip }}
+          className="absolute top-16 w-[44%] max-w-[15rem] sm:top-20 sm:w-[30%] sm:max-w-[17rem]"
+          style={{ x: reduce ? 0 : sideXNeg, rotate: reduce ? -6 : sideRotNeg, left: "8%" }}
         >
-          <img
-            src={heroPhoto}
-            alt="A wide-format printer printing a full-colour banner"
-            className="h-full w-full object-cover object-[50%_78%]"
-          />
+          <motion.div {...rise(0.75)} style={{ rotate: -6 }}>
+            <Phone
+              shot="home"
+              fallback={stickerRolls}
+              alt="Printdecore app home screen"
+              className="w-full"
+            />
+          </motion.div>
         </motion.div>
+
+        <motion.div
+          className="absolute right-[8%] top-16 w-[44%] max-w-[15rem] sm:top-20 sm:w-[30%] sm:max-w-[17rem]"
+          style={{ x: reduce ? 0 : sideX, rotate: reduce ? 6 : sideRot }}
+        >
+          <motion.div {...rise(0.9)} style={{ rotate: 6 }}>
+            <Phone
+              shot="tracking"
+              fallback={courier}
+              alt="Order tracking in the Printdecore app"
+              className="w-full"
+            />
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          className="relative z-10 w-[56%] max-w-[18.5rem] sm:w-[34%] sm:max-w-[20rem]"
+          style={{ y: reduce ? 0 : centreY }}
+        >
+          <motion.div {...rise(0.6)}>
+            <Phone
+              shot="shop"
+              fallback={customerPhone}
+              alt="A print shop's page in the Printdecore app"
+              className="w-full"
+            />
+          </motion.div>
+        </motion.div>
+
+        {/* Fade the phones into the next section */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-gradient-to-b from-transparent to-white"
+        />
       </div>
 
       <WaitlistModal

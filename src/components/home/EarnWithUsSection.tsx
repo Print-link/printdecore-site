@@ -5,6 +5,7 @@
  * audience, two smaller ones beside it.
  */
 
+import { Reveal } from "../motion/Reveal";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -59,16 +60,20 @@ export function EarnWithUsSection({ country }: EarnWithUsSectionProps) {
   ];
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white py-24 lg:py-32">
       <div className="shell">
-        <h2 className="type-headline max-w-3xl text-[clamp(2.25rem,4.6vw,4.25rem)]">
-          One marketplace for everyone who prints
-        </h2>
+        <Reveal>
+          <h2 className="type-headline max-w-3xl text-[clamp(2.25rem,4.6vw,4.25rem)]">
+            One marketplace for everyone who prints
+          </h2>
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-4 lg:mt-16 lg:grid-cols-2 lg:grid-rows-2 lg:gap-5">
-          {tiles.map((t) => (
-            <article
+          {tiles.map((t, i) => (
+            <Reveal
+              as="article"
               key={t.id}
+              delay={i * 0.1}
               className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-[28px] bg-ink p-7 text-white sm:p-9 ${t.className}`}
             >
               <img
@@ -91,7 +96,7 @@ export function EarnWithUsSection({ country }: EarnWithUsSectionProps) {
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>
