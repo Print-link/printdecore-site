@@ -1,488 +1,481 @@
 /**
  * Ask Printy for a quote
  *
- * An animated walkthrough of requesting a quote from Printy, the
- * Printdecore assistant. One story plays across the section:
- *   1. a request types itself into the prompt bar and is sent,
- *   2. card one: the request appears as a chat; Printy asks what's missing,
- *   3. card two: a sheet "prints" while Printy matches and prices the job,
- *   4. card three: the order summary fills in and is sent.
- * Then the next example starts. It only runs while the section is on
- * screen; with reduced motion it shows the finished first example.
+ * A faithful, animated replay of the Print Assistant screen in the
+ * Printdecore iOS app: the welcome with suggestions, the chat with Printy,
+ * the draft order card, the Review Order sheet and the "Request Sent" card.
+ * The steps beside the phone follow along; choosing one jumps to it.
+ * Runs only while on screen; reduced motion shows the draft order.
  */
 
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { ArrowUp, Check, Loader2, Paperclip, Printer } from "lucide-react";
+import { ArrowUp, ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, Plus, Printer } from "lucide-react";
+import { Phone } from "../brand/Devices";
 import { Reveal } from "../motion/Reveal";
 
-interface Scenario {
-  prompt: string;
-  question: string;
-  answer: string;
-  product: string;
-  rows: [string, string][];
-  price: string;
-}
+/* ---------------- Story ---------------- */
 
-const SCENARIOS: Scenario[] = [
+const STARTERS = ["Business cards for my shop", "Print my document", "A banner for an event", "Wedding invitations"];
+const REPLY = "100, matte please";
+
+type Phase =
+  | "welcome" | "tapStarter" | "sent1" | "typing1" | "printy1"
+  | "composing" | "sent2" | "typing2" | "draft"
+  | "tapReview" | "sheet" | "tapSend" | "done";
+
+const TIMELINE: { phase: Phase; ms: number }[] = [
+  { phase: "welcome", ms: 2200 },
+  { phase: "tapStarter", ms: 450 },
+  { phase: "sent1", ms: 700 },
+  { phase: "typing1", ms: 1300 },
+  { phase: "printy1", ms: 1300 },
+  { phase: "composing", ms: 1500 },
+  { phase: "sent2", ms: 650 },
+  { phase: "typing2", ms: 1200 },
+  { phase: "draft", ms: 2400 },
+  { phase: "tapReview", ms: 450 },
+  { phase: "sheet", ms: 2800 },
+  { phase: "tapSend", ms: 600 },
+  { phase: "done", ms: 3000 },
+];
+const at = (p: Phase) => TIMELINE.findIndex((t) => t.phase === p);
+
+const STEPS: { title: string; body: string; from: Phase }[] = [
   {
-    prompt: "100 business cards for my salon",
-    question: "Lovely. Matte or gloss finish?",
-    answer: "Matte, please",
-    product: "Business cards",
-    rows: [
-      ["Size", "85 × 55 mm"],
-      ["Quantity", "100"],
-      ["Finish", "Matte, 350 gsm"],
-      ["Delivery", "East Legon"],
-    ],
-    price: "GH₵ 150.00",
+    title: "Start with a sentence",
+    body: "Tap a suggestion or describe the job in your own words. Attach your file if you have one.",
+    from: "welcome",
   },
   {
-    prompt: "A banner for our church harvest on Sunday",
-    question: "What size do you need it?",
-    answer: "3 by 1 metres",
-    product: "Flex banner",
-    rows: [
-      ["Size", "3 × 1 m"],
-      ["Material", "Flex, eyelets"],
-      ["Ready by", "Saturday"],
-      ["Pickup", "Adum, Kumasi"],
-    ],
-    price: "GH₵ 260.00",
+    title: "Printy asks what's missing",
+    body: "Quantity, size, finish or deadline: Printy only asks for what a shop needs to price the job.",
+    from: "printy1",
   },
   {
-    prompt: "Wedding invitations, 80 guests",
-    question: "Do you have a design, or should a shop design it?",
-    answer: "I'll attach mine",
-    product: "Wedding invitations",
-    rows: [
-      ["Size", "A5, folded"],
-      ["Quantity", "80"],
-      ["Paper", "Pearl card, 300 gsm"],
-      ["File", "invite-final.pdf"],
-    ],
-    price: "GH₵ 640.00",
+    title: "Review the order",
+    body: "Printy puts the order together. Check every detail and choose delivery or pickup before anything is sent.",
+    from: "draft",
+  },
+  {
+    title: "Get your price",
+    body: "Send it as a quote request. We send you a price, and you only pay if you accept it.",
+    from: "tapSend",
   },
 ];
-
-/* Phases after the prompt has been typed, with how long each one holds */
-const PHASES = [
-  { name: "sent", ms: 700 },
-  { name: "thinking", ms: 1100 },
-  { name: "question", ms: 1000 },
-  { name: "answer", ms: 800 },
-  { name: "matching", ms: 1300 },
-  { name: "pricing", ms: 1500 },
-  { name: "summary", ms: 1500 },
-  { name: "priced", ms: 1500 },
-  { name: "done", ms: 2800 },
-] as const;
-type Phase = "typing" | (typeof PHASES)[number]["name"];
-const ORDER: Phase[] = ["typing", ...PHASES.map((p) => p.name)];
-const reached = (phase: Phase, target: Phase) => ORDER.indexOf(phase) >= ORDER.indexOf(target);
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-function useQuoteStory(running: boolean, reduce: boolean) {
-  const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<Phase>(reduce ? "done" : "typing");
-  const [typed, setTyped] = useState(reduce ? SCENARIOS[0].prompt.length : 0);
-  const scenario = SCENARIOS[index];
-
-  // Typewriter
-  useEffect(() => {
-    if (!running || phase !== "typing") return;
-    if (typed >= scenario.prompt.length) {
-      const t = window.setTimeout(() => setPhase("sent"), 450);
-      return () => window.clearTimeout(t);
-    }
-    const t = window.setTimeout(() => setTyped((n) => n + 1), 38 + Math.random() * 40);
-    return () => window.clearTimeout(t);
-  }, [running, phase, typed, scenario.prompt.length]);
-
-  // Phase clock
-  useEffect(() => {
-    if (!running || phase === "typing") return;
-    const i = PHASES.findIndex((p) => p.name === phase);
-    const t = window.setTimeout(() => {
-      if (i === PHASES.length - 1) {
-        setIndex((n) => (n + 1) % SCENARIOS.length);
-        setTyped(0);
-        setPhase("typing");
-      } else {
-        setPhase(PHASES[i + 1].name);
-      }
-    }, PHASES[i].ms);
-    return () => window.clearTimeout(t);
-  }, [running, phase]);
-
-  return { scenario, index, phase, typed };
-}
+const stepOf = (i: number) => {
+  let s = 0;
+  STEPS.forEach((st, k) => { if (i >= at(st.from)) s = k; });
+  return s;
+};
 
 export function AIQuoteSection() {
   const reduce = !!useReducedMotion();
-  const [ref, inView] = useInView({ threshold: 0.25 });
-  const { scenario, index, phase, typed } = useQuoteStory(inView && !reduce, reduce);
+  const [ref, inView] = useInView({ threshold: 0.3 });
+  const [i, setI] = useState(reduce ? at("draft") : 0);
+  const [typed, setTyped] = useState(0);
+  const running = inView && !reduce;
+  const phase = TIMELINE[i].phase;
+  const step = stepOf(i);
+
+  useEffect(() => {
+    if (!running) return;
+    const t = window.setTimeout(() => setI((n) => (n + 1) % TIMELINE.length), TIMELINE[i].ms);
+    return () => window.clearTimeout(t);
+  }, [i, running]);
+
+  // Typewriter for the customer's reply
+  useEffect(() => {
+    if (phase !== "composing") { setTyped(i > at("composing") ? REPLY.length : 0); return; }
+    if (typed >= REPLY.length) return;
+    const t = window.setTimeout(() => setTyped((n) => n + 1), 70);
+    return () => window.clearTimeout(t);
+  }, [phase, typed, i]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-ink py-24 text-white lg:py-32">
+    <section ref={ref} className="bg-white py-24 lg:py-32">
       <div className="shell">
-        <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <h2 className="type-headline text-balance text-[clamp(2.25rem,4.4vw,4rem)] lg:col-span-7">
-            Ask for a quote the way you'd ask a person
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <h2 className="type-headline text-balance text-[clamp(2.25rem,4.4vw,4rem)]">
+            Ask Printy for a quote
           </h2>
-          <div className="space-y-4 text-[1.05rem] leading-relaxed text-white/65 lg:col-span-4 lg:col-start-9">
-            <p>
-              Printy, the Printdecore assistant, understands plain
-              descriptions. Tell it what you need and it finds the product,
-              asks about anything missing, prices the job and prepares the
-              order.
+          <p className="mx-auto mt-5 max-w-xl text-[1.125rem] leading-relaxed text-ink-muted">
+            Printy is the assistant inside the Printdecore app. Describe the
+            job in your own words and it prepares the order for you.
+          </p>
+        </Reveal>
+
+        <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-16">
+          {/* Phone */}
+          <Reveal className="order-2 lg:order-1 lg:col-span-7" delay={0.1}>
+            <div className="relative flex items-center justify-center overflow-hidden rounded-[32px] bg-stock px-4 py-10 sm:px-6 sm:py-16">
+              <div
+                aria-hidden
+                className="absolute inset-0"
+                style={{ background: "radial-gradient(60% 55% at 50% 40%, rgba(251,189,35,0.16), transparent 70%)" }}
+              />
+              <Phone shot="assistant" fallback="" alt="" className="relative w-[88%] max-w-[19.5rem] sm:w-[70%]">
+                <AssistantScreen phase={phase} index={i} typed={typed} />
+              </Phone>
+            </div>
+          </Reveal>
+
+          {/* Steps */}
+          <Reveal className="order-1 lg:order-2 lg:col-span-5" delay={0.05}>
+            <ol>
+              {STEPS.map((s, k) => {
+                const on = k === step;
+                return (
+                  <li key={s.title} className="border-t border-stock-deep last:border-b">
+                    <button
+                      onClick={() => setI(at(s.from))}
+                      aria-current={on ? "step" : undefined}
+                      className="group relative flex w-full gap-5 py-6 text-left"
+                    >
+                      <span
+                        className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors duration-300 ${
+                          on ? "bg-ink text-white" : "bg-stock text-ink-muted group-hover:text-ink"
+                        }`}
+                      >
+                        {k + 1}
+                      </span>
+                      <span>
+                        <span
+                          className={`type-title block text-[1.25rem] transition-colors duration-300 ${
+                            on ? "text-ink" : "text-ink-muted group-hover:text-ink-soft"
+                          }`}
+                        >
+                          {s.title}
+                        </span>
+                        <AnimatePresence initial={false}>
+                          {on && (
+                            <motion.span
+                              className="block overflow-hidden"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                            >
+                              <span className="block max-w-md pt-2 leading-relaxed text-ink-muted">{s.body}</span>
+                            </motion.span>
+                          )}
+                        </AnimatePresence>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mt-6 text-sm text-ink-muted">
+              Example conversation. Printy can make mistakes, so you review
+              everything before it's sent.
             </p>
-            <p>You review everything before anything is sent.</p>
-          </div>
-        </Reveal>
-
-        {/* Prompt bar */}
-        <Reveal className="mx-auto mt-16 flex max-w-[44rem] items-center gap-4 lg:mt-24" delay={0.1}>
-          <span className="hidden h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary text-ink shadow-[0_0_0_6px_rgba(255,255,255,0.06)] sm:flex">
-            <Printer className="h-6 w-6" />
-          </span>
-          <PromptBar
-            text={scenario.prompt.slice(0, typed)}
-            typing={phase === "typing"}
-            sent={reached(phase, "sent")}
-          />
-        </Reveal>
-        <p className="mt-4 text-center text-sm text-white/40">Example conversation</p>
-
-        {/* The three stages */}
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-16">
-          <Stage
-            title="Describe it."
-            body="Type what you need in your own words and attach your file."
-            delay={0}
-          >
-            <ChatStage scenario={scenario} phase={phase} key={`chat-${index}`} />
-          </Stage>
-          <Stage
-            title="Printy works it out."
-            body="It matches the job to a product, asks what's missing and gets a price."
-            delay={0.08}
-          >
-            <PrintStage phase={phase} key={`print-${index}`} />
-          </Stage>
-          <Stage
-            title="Review and send."
-            body="Check the order, choose delivery or pickup, and send it when you're happy."
-            delay={0.16}
-          >
-            <SummaryStage scenario={scenario} phase={phase} key={`sum-${index}`} />
-          </Stage>
+          </Reveal>
         </div>
       </div>
-
-      <style>{`
-        @property --pd-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-        @keyframes pd-spin { to { --pd-angle: 360deg; } }
-        .pd-cmyk-ring {
-          background: conic-gradient(from var(--pd-angle), #009FE3, #E6007E, #FBBD23, #ffffff, #009FE3);
-          animation: pd-spin 6s linear infinite;
-        }
-        @keyframes pd-caret { 50% { opacity: 0; } }
-        @keyframes pd-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
-        @media (prefers-reduced-motion: reduce) { .pd-cmyk-ring { animation: none; } }
-      `}</style>
     </section>
   );
 }
 
-function PromptBar({ text, typing, sent }: { text: string; typing: boolean; sent: boolean }) {
+/* ---------------- The iOS screen ---------------- */
+
+const IOS_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Archivo Variable", system-ui, sans-serif';
+const AMBER = "#B45309"; // the app's accent colour
+const GRAY5 = "#E5E5EA";
+const GRAY6 = "#F2F2F7";
+const SPRING = { type: "spring", stiffness: 380, damping: 34 } as const;
+
+function Avatar({ size = 20 }: { size?: number }) {
   return (
-    <div className="relative min-w-0 flex-1">
-      {/* Glow */}
-      <div aria-hidden className="pd-cmyk-ring absolute -inset-[3px] rounded-full opacity-60 blur-md" />
-      <div className="pd-cmyk-ring relative rounded-full p-[1.5px]">
-        <div className="flex h-14 items-center gap-3 rounded-full bg-[#0d1119] pl-5 pr-2 sm:pl-6">
-          <span className="min-w-0 flex-1 truncate text-[0.95rem] text-white sm:text-[1.02rem]" aria-live="off">
-            {text || <span className="text-white/40">Ask Printy for a quote…</span>}
-            {typing && (
-              <span
-                aria-hidden
-                className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] bg-white"
-                style={{ animation: "pd-caret 1s steps(1) infinite" }}
-              />
-            )}
-          </span>
-          <Paperclip className="h-5 w-5 flex-shrink-0 text-white/40" aria-hidden />
-          <motion.span
-            aria-hidden
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-ink"
-            animate={sent ? { scale: [1, 0.86, 1] } : { scale: 1 }}
-            transition={{ duration: 0.35 }}
-          >
-            <ArrowUp className="h-5 w-5" />
-          </motion.span>
-        </div>
-      </div>
-    </div>
+    <span
+      className="flex flex-shrink-0 items-center justify-center rounded-full bg-primary text-black"
+      style={{ width: size, height: size }}
+    >
+      <Printer style={{ width: size * 0.5, height: size * 0.5 }} strokeWidth={2.4} />
+    </span>
   );
 }
 
-function Stage({
-  title,
-  body,
-  delay,
-  children,
-}: {
-  title: string;
-  body: string;
-  delay: number;
-  children: ReactNode;
-}) {
-  return (
-    <Reveal delay={delay} className="flex flex-col overflow-hidden rounded-[24px] bg-white/[0.04] ring-1 ring-inset ring-white/10">
-      <div className="relative h-[19rem] overflow-hidden">{children}</div>
-      <p className="px-6 pb-7 pt-2 leading-relaxed text-white/55">
-        <span className="font-semibold text-white">{title}</span> {body}
-      </p>
-    </Reveal>
-  );
-}
-
-/* ---------- Stage 1: the conversation ---------- */
-
-function Bubble({ side, children }: { side: "me" | "printy"; children: ReactNode }) {
+function Msg({ me, name, children }: { me?: boolean; name?: boolean; children: ReactNode }) {
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+      layout="position"
+      initial={{ opacity: 0, y: 10, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.45, ease: EASE }}
-      className={`flex ${side === "me" ? "justify-end" : "items-end gap-2"}`}
+      transition={SPRING}
+      className={`flex items-end gap-1.5 ${me ? "justify-end pl-10" : "pr-10"} ${name ? "pt-1.5" : ""}`}
     >
-      {side === "printy" && (
-        <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary text-ink">
-          <Printer className="h-3.5 w-3.5" />
+      {!me && (name ? <Avatar /> : <span className="w-5 flex-shrink-0" />)}
+      <span className="flex flex-col">
+        {!me && name && <span className="mb-0.5 pl-2 text-[9px] text-[#5A5A56]">Printy</span>}
+        <span
+          className="rounded-[14px] px-2.5 py-[6px] text-[11.5px] leading-[1.35]"
+          style={me ? { background: AMBER, color: "#fff" } : { background: GRAY5, color: "#121212" }}
+        >
+          {children}
         </span>
-      )}
-      <span
-        className={`max-w-[80%] rounded-[18px] px-3.5 py-2.5 text-[0.92rem] leading-snug ${
-          side === "me" ? "rounded-br-md bg-primary text-ink" : "rounded-bl-md bg-white/10 text-white"
-        }`}
-      >
-        {children}
       </span>
     </motion.div>
   );
 }
 
-function ChatStage({ scenario, phase }: { scenario: Scenario; phase: Phase }) {
+function Typing() {
   return (
-    <div className="absolute inset-0 flex flex-col justify-end gap-2.5 p-5">
-      <AnimatePresence initial={false}>
-        {reached(phase, "sent") && (
-          <Bubble side="me" key="p">
-            {scenario.prompt}
-          </Bubble>
+    <motion.div
+      layout="position"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, transition: { duration: 0.12 } }}
+      className="flex items-end gap-1.5 pt-1.5"
+    >
+      <Avatar />
+      <span className="flex h-7 items-center gap-[3px] rounded-[14px] px-3" style={{ background: GRAY5 }}>
+        {[0, 1, 2].map((d) => (
+          <motion.span
+            key={d}
+            className="h-[5px] w-[5px] rounded-full bg-[#8E8E93]"
+            animate={{ opacity: [0.35, 1, 0.35] }}
+            transition={{ duration: 1.1, delay: d * 0.18, repeat: Infinity }}
+          />
+        ))}
+      </span>
+    </motion.div>
+  );
+}
+
+function AssistantScreen({ phase, index, typed }: { phase: Phase; index: number; typed: number }) {
+  const past = (p: Phase) => index >= at(p);
+  const welcome = index <= at("tapStarter");
+  const sheetOpen = phase === "sheet" || phase === "tapSend";
+
+  return (
+    <div className="absolute inset-0 flex flex-col bg-white text-[#121212]" style={{ fontFamily: IOS_FONT }}>
+      {/* Status bar */}
+      <div className="flex h-[7%] flex-shrink-0 items-end justify-between px-[9%] pb-1 text-[10px] font-semibold">
+        <span>9:41</span>
+        <span className="flex items-center gap-1">
+          <span className="flex h-[7px] items-end gap-[1.5px]" aria-hidden>
+            {[3, 4.5, 6, 7].map((h) => <span key={h} className="w-[2px] rounded-[1px] bg-black" style={{ height: h }} />)}
+          </span>
+          <span className="relative ml-0.5 h-[8px] w-[15px] rounded-[2.5px] border border-black/40 p-[1px]" aria-hidden>
+            <span className="block h-full w-[78%] rounded-[1px] bg-black" />
+          </span>
+        </span>
+      </div>
+
+      {/* Navigation bar */}
+      <div className="flex h-[6.5%] flex-shrink-0 items-center border-b border-black/[0.06] px-2">
+        <ChevronLeft className="h-4 w-4" style={{ color: AMBER }} strokeWidth={2.6} />
+        <span className="flex-1 text-center text-[12px] font-semibold">Print Assistant</span>
+        <span className="w-4" />
+      </div>
+
+      {/* Conversation */}
+      <div className="relative flex-1 overflow-hidden">
+        <AnimatePresence>
+          {welcome && (
+            <motion.div
+              key="welcome"
+              className="absolute inset-0 flex flex-col items-center px-3 pt-[12%] text-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -12, transition: { duration: 0.25 } }}
+            >
+              <Avatar size={38} />
+              <p className="mt-2.5 text-[14px] font-semibold leading-tight">What can we print for you?</p>
+              <p className="mt-1.5 px-1 text-[10px] leading-[1.4] text-[#5A5A56]">
+                Describe the job in your own words. Printy finds the product, prices it and prepares the
+                order. You review everything before it's sent.
+              </p>
+              <div className="mt-4 w-full space-y-1.5">
+                {STARTERS.map((s, k) => (
+                  <motion.div
+                    key={s}
+                    className="flex h-[30px] items-center justify-between rounded-[8px] px-2.5 text-[10.5px]"
+                    style={{ background: GRAY6 }}
+                    animate={phase === "tapStarter" && k === 0 ? { scale: 0.97, backgroundColor: GRAY5 } : { scale: 1, backgroundColor: GRAY6 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    {s}
+                    <ArrowUpRight className="h-3 w-3 text-[#8C8C87]" />
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {!welcome && (
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 px-2.5 pb-2">
+            <AnimatePresence initial={false}>
+              <Msg me key="m1">Business cards for my shop</Msg>
+              {phase === "typing1" && <Typing key="t1" />}
+              {past("printy1") && (
+                <Msg name key="p1">Happy to help. How many cards do you need, and would you like a matte or gloss finish?</Msg>
+              )}
+              {past("sent2") && <Msg me key="m2">{REPLY}</Msg>}
+              {phase === "typing2" && <Typing key="t2" />}
+              {past("draft") && (
+                <Msg name key="p2">Here's your order. Check it and send it when you're ready.</Msg>
+              )}
+              {past("draft") && (
+                <motion.div
+                  key="draft"
+                  layout="position"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ ...SPRING, delay: 0.25 }}
+                  className="ml-[26px] mt-1 overflow-hidden rounded-[11px]"
+                  style={{ background: GRAY6 }}
+                >
+                  <div className="px-2.5 pb-2 pt-2">
+                    <p className="text-[8.5px] font-semibold tracking-wide text-[#5A5A56]">ORDER SUMMARY</p>
+                    <p className="mt-0.5 text-[12px] font-semibold">100 × Business Cards</p>
+                    <p className="mt-0.5 text-[10px] leading-[1.35] text-[#5A5A56]">
+                      85 × 55 mm · Matte · 350 gsm · Delivery
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-black/[0.08] px-2.5 py-2">
+                    <span className="text-[11px] font-semibold">Quote on Request</span>
+                    <motion.span
+                      className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold text-black"
+                      animate={phase === "tapReview" ? { scale: 0.92 } : { scale: 1 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      Review &amp; Send
+                    </motion.span>
+                  </div>
+                </motion.div>
+              )}
+              {phase === "done" && (
+                <motion.div
+                  key="sent"
+                  layout="position"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ ...SPRING, delay: 0.35 }}
+                  className="mt-2 flex items-center gap-2 rounded-[10px] px-2.5 py-2"
+                  style={{ background: GRAY6 }}
+                >
+                  <CheckCircle2 className="h-5 w-5 flex-shrink-0 fill-[#0E7A45] text-white" />
+                  <span className="flex-1">
+                    <span className="block text-[11px] font-semibold">Request Sent</span>
+                    <span className="block text-[9.5px] text-[#5A5A56]">We'll notify you when there's an update.</span>
+                  </span>
+                  <ChevronRight className="h-3 w-3 text-[#8C8C87]" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         )}
-        {phase === "thinking" && (
-          <motion.div
-            key="dots"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.1 } }}
-            className="flex items-end gap-2"
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-ink">
-              <Printer className="h-3.5 w-3.5" />
+      </div>
+
+      {/* Composer */}
+      <div className="flex-shrink-0 border-t border-black/[0.06] bg-[#F9F9F9] px-2 pb-[9%] pt-1.5">
+        <div className="flex items-end gap-1.5">
+          <span className="flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-full bg-[#E9E9EB]">
+            <Plus className="h-3 w-3 text-[#5A5A56]" strokeWidth={2.6} />
+          </span>
+          <span className="flex min-h-[24px] flex-1 items-center rounded-[12px] border border-[#D1D1D6] bg-white pl-2.5 pr-[3px]">
+            <span className="flex-1 truncate text-[10.5px]">
+              {phase === "composing" && typed > 0 ? (
+                REPLY.slice(0, typed)
+              ) : (
+                <span className="text-[#C4C4C7]">Message</span>
+              )}
             </span>
-            <span className="flex gap-1 rounded-[18px] rounded-bl-md bg-white/10 px-3.5 py-3" aria-label="Printy is typing">
-              {[0, 1, 2].map((d) => (
-                <span
-                  key={d}
-                  className="h-1.5 w-1.5 rounded-full bg-white"
-                  style={{ animation: `pd-dot 1.1s ${d * 0.15}s infinite` }}
-                />
-              ))}
+            <span
+              className="flex h-[18px] w-[18px] items-center justify-center rounded-full"
+              style={{ background: phase === "composing" && typed > 0 ? AMBER : "#C7C7CC" }}
+            >
+              <ArrowUp className="h-2.5 w-2.5 text-white" strokeWidth={3} />
             </span>
-          </motion.div>
-        )}
-        {reached(phase, "question") && (
-          <Bubble side="printy" key="q">
-            {scenario.question}
-          </Bubble>
-        )}
-        {reached(phase, "answer") && (
-          <Bubble side="me" key="a">
-            {scenario.answer}
-          </Bubble>
+          </span>
+        </div>
+        <p className="mt-1 text-center text-[7.5px] text-[#8C8C87]">
+          Printy can make mistakes. You review everything before it's sent.
+        </p>
+      </div>
+
+      {/* Review Order sheet */}
+      <AnimatePresence>
+        {sheetOpen && (
+          <>
+            <motion.div
+              key="scrim"
+              className="absolute inset-0 bg-black/25"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            />
+            <motion.div
+              key="sheet"
+              className="absolute inset-x-0 bottom-0 top-[9%] flex flex-col overflow-hidden rounded-t-[14px]"
+              style={{ background: GRAY6 }}
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 34 }}
+            >
+              <div className="mx-auto mt-1.5 h-[3px] w-8 rounded-full bg-black/20" />
+              <div className="flex items-center px-3 py-2">
+                <span className="w-12 text-[11px]" style={{ color: AMBER }}>Cancel</span>
+                <span className="flex-1 text-center text-[12px] font-semibold">Review Order</span>
+                <span className="w-12" />
+              </div>
+              <div className="flex-1 space-y-2.5 px-3 text-[10.5px]">
+                <FormSection header="ORDER SUMMARY">
+                  <p className="px-2.5 py-1.5 text-[11.5px] font-semibold">100 × Business Cards</p>
+                  <Row k="Size" v="85 × 55 mm" />
+                  <Row k="Finish" v="Matte" />
+                  <Row k="Paper" v="350 gsm" last />
+                </FormSection>
+                <FormSection header="DELIVERY">
+                  <Row k="Deliver to" v="East Legon, Accra" />
+                  <Row k="Phone" v="024 ••• ••12" last />
+                </FormSection>
+                <FormSection
+                  footer="We'll send you a price for this. You only pay if you accept it. Nothing is charged now."
+                >
+                  <div className="flex justify-between px-2.5 py-1.5 font-semibold">
+                    <span>Price</span>
+                    <span>Quote on Request</span>
+                  </div>
+                </FormSection>
+              </div>
+              <div className="bg-[#F9F9F9] px-3 pb-[10%] pt-2">
+                <motion.div
+                  className="flex h-8 items-center justify-center rounded-[10px] bg-primary text-[11.5px] font-semibold text-black"
+                  animate={phase === "tapSend" ? { scale: 0.96, opacity: 0.85 } : { scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  Request a Quote
+                </motion.div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>
   );
 }
 
-/* ---------- Stage 2: the sheet being printed ---------- */
-
-function PrintStage({ phase }: { phase: Phase }) {
-  const working = phase === "matching" || phase === "pricing";
-  const finished = reached(phase, "summary");
-  const label = phase === "matching"
-    ? "Finding the right product"
-    : phase === "pricing"
-      ? "Pricing with shops near you"
-      : finished
-        ? "Ready for you to review"
-        : "Waiting for your request";
-
+function FormSection({ header, footer, children }: { header?: string; footer?: string; children: ReactNode }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center">
-      {/* Halftone field */}
-      <div
-        aria-hidden
-        className="absolute inset-0 transition-opacity duration-700"
-        style={{
-          opacity: working ? 0.9 : 0.35,
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.28) 1px, transparent 1.5px)",
-          backgroundSize: "11px 11px",
-          WebkitMaskImage: "radial-gradient(closest-side, #000 30%, transparent 100%)",
-          maskImage: "radial-gradient(closest-side, #000 30%, transparent 100%)",
-        }}
-      />
-
-      {/* Sheet */}
-      <div className="relative h-[11.5rem] w-[8.75rem] overflow-hidden rounded-[10px] bg-[#232a38] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10">
-        <span className="absolute right-0 top-0 h-6 w-6 rounded-bl-[8px] bg-[#2e3647]" aria-hidden />
-        <div className="space-y-2.5 p-4 pt-6">
-          {[70, 92, 55, 88, 64, 80, 45].map((w, i) => (
-            <motion.span
-              key={i}
-              className="block h-[6px] rounded-full"
-              style={{ width: `${w}%` }}
-              initial={false}
-              animate={{
-                backgroundColor: reached(phase, "pricing") || finished
-                  ? i % 3 === 0 ? "#FBBD23" : "rgba(255,255,255,0.55)"
-                  : "rgba(255,255,255,0.14)",
-              }}
-              transition={{ duration: 0.3, delay: working ? i * 0.12 : 0 }}
-            />
-          ))}
-        </div>
-        {/* Print head pass */}
-        {working && (
-          <motion.span
-            aria-hidden
-            className="absolute inset-x-0 h-10 bg-gradient-to-b from-transparent via-[#009FE3]/40 to-transparent"
-            initial={{ top: "-20%" }}
-            animate={{ top: "110%" }}
-            transition={{ duration: 1.2, ease: "easeInOut", repeat: Infinity }}
-          />
-        )}
-      </div>
-
-      {/* Status pill */}
-      <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#0d1119] px-3.5 py-1.5 text-[0.8rem] text-white/80 ring-1 ring-white/15">
-        {working ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
-        ) : finished ? (
-          <Check className="h-3.5 w-3.5 text-emerald-400" />
-        ) : (
-          <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
-        )}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={label}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-          >
-            {label}
-          </motion.span>
-        </AnimatePresence>
-      </div>
+    <div>
+      {header && <p className="px-2.5 pb-1 text-[8.5px] text-[#6C6C70]">{header}</p>}
+      <div className="overflow-hidden rounded-[9px] bg-white">{children}</div>
+      {footer && <p className="px-2.5 pt-1 text-[8.5px] leading-[1.35] text-[#6C6C70]">{footer}</p>}
     </div>
   );
 }
 
-/* ---------- Stage 3: the order summary ---------- */
-
-function SummaryStage({ scenario, phase }: { scenario: Scenario; phase: Phase }) {
-  const show = reached(phase, "summary");
-  const priced = reached(phase, "priced");
-  const done = phase === "done";
-
+function Row({ k, v, last }: { k: string; v: string; last?: boolean }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center p-5">
-      <motion.div
-        className="w-full max-w-[17rem] rounded-[18px] p-4 text-ink shadow-[0_30px_60px_-24px_rgba(0,0,0,0.8)]"
-        initial={false}
-        animate={show ? { opacity: 1, y: 0, scale: 1, backgroundColor: "#ffffff" } : { opacity: 1, y: 6, scale: 0.98, backgroundColor: "rgba(255,255,255,0.06)" }}
-        transition={{ duration: 0.5, ease: EASE }}
-      >
-        {!show ? (
-          <div aria-hidden className="space-y-3 py-1">
-            <span className="block h-2 w-1/3 rounded-full bg-white/15" />
-            <span className="block h-3 w-2/3 rounded-full bg-white/20" />
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} className="flex justify-between">
-                <span className="h-2 w-1/4 rounded-full bg-white/10" />
-                <span className="h-2 w-1/3 rounded-full bg-white/10" />
-              </span>
-            ))}
-            <span className="mt-2 block h-10 rounded-full bg-white/10" />
-          </div>
-        ) : (
-        <>
-        <p className="text-[0.75rem] font-medium text-ink-muted">Order summary</p>
-        <p className="type-title mt-0.5 text-[1.05rem]">{show ? scenario.product : " "}</p>
-        <dl className="mt-3 space-y-1.5 text-[0.8rem]">
-          {scenario.rows.map(([k, v], i) => (
-            <motion.div
-              key={k}
-              className="flex justify-between gap-3"
-              initial={false}
-              animate={{ opacity: show ? 1 : 0, x: show ? 0 : -6 }}
-              transition={{ duration: 0.35, delay: show ? i * 0.18 : 0 }}
-            >
-              <dt className="text-ink-muted">{k}</dt>
-              <dd className="truncate font-medium">{v}</dd>
-            </motion.div>
-          ))}
-        </dl>
-        <div className="mt-3 flex items-baseline justify-between border-t border-stock-deep pt-3">
-          <span className="text-[0.8rem] text-ink-muted">Total</span>
-          <motion.span
-            className="type-title text-[1.05rem] tabular-nums"
-            initial={false}
-            animate={{ opacity: priced ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {scenario.price}
-          </motion.span>
-        </div>
-        <motion.div
-          className={`mt-3 flex h-10 items-center justify-center gap-2 rounded-full text-[0.85rem] font-semibold transition-colors duration-300 ${
-            done ? "bg-emerald-500 text-white" : "bg-ink text-white"
-          }`}
-          animate={priced && !done ? { scale: [1, 1.03, 1] } : { scale: 1 }}
-          transition={{ duration: 0.9, repeat: priced && !done ? Infinity : 0 }}
-        >
-          {done ? (
-            <>
-              <Check className="h-4 w-4" /> Request sent
-            </>
-          ) : (
-            "Review & send"
-          )}
-        </motion.div>
-        </>
-        )}
-      </motion.div>
+    <div className={`ml-2.5 flex justify-between py-1.5 pr-2.5 ${last ? "" : "border-b border-black/[0.07]"}`}>
+      <span className="text-[#5A5A56]">{k}</span>
+      <span>{v}</span>
     </div>
   );
 }
