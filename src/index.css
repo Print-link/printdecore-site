@@ -53,23 +53,23 @@
 @layer components {
   /* Display type: the press-sheet voice */
   .type-display {
-    font-stretch: 125%;
-    font-weight: 820;
-    letter-spacing: -0.035em;
-    line-height: 0.9;
+    font-stretch: 100%;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
   }
 
   .type-headline {
-    font-stretch: 118%;
-    font-weight: 780;
-    letter-spacing: -0.028em;
-    line-height: 0.98;
+    font-stretch: 100%;
+    font-weight: 730;
+    letter-spacing: -0.026em;
+    line-height: 1.05;
   }
 
   .type-title {
-    font-stretch: 110%;
-    font-weight: 720;
-    letter-spacing: -0.015em;
+    font-stretch: 100%;
+    font-weight: 680;
+    letter-spacing: -0.02em;
     line-height: 1.1;
   }
 
