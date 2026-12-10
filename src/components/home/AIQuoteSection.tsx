@@ -1,18 +1,18 @@
 /**
  * Ask Printy for a quote
  *
- * A faithful, animated replay of the Print Assistant screen in the
- * Printdecore iOS app: the welcome with suggestions, the chat with Printy,
- * the draft order card, the Review Order sheet and the "Request Sent" card.
- * The steps beside the phone follow along; choosing one jumps to it.
+ * An animated product illustration of the Print Assistant: the chat with
+ * Printy as a clean floating window, and the order it prepares as a card
+ * that slides out beside it, expands into the review and confirms as sent.
+ * The flow and wording follow the Printdecore app. The steps beside it
+ * follow along; choosing one jumps to it.
  * Runs only while on screen; reduced motion shows the draft order.
  */
 
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { ArrowUp, ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, Plus, Printer } from "lucide-react";
-import { Phone } from "../brand/Devices";
+import { ArrowUp, ArrowUpRight, Check, Paperclip, Printer } from "lucide-react";
 import { Reveal } from "../motion/Reveal";
 
 /* ---------------- Story ---------------- */
@@ -106,23 +106,14 @@ export function AIQuoteSection() {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-14">
           {/* Phone */}
-          <Reveal className="order-2 lg:order-1 lg:col-span-7" delay={0.1}>
-            <div className="relative flex items-center justify-center overflow-hidden rounded-[32px] bg-stock px-4 py-10 sm:px-6 sm:py-16">
-              <div
-                aria-hidden
-                className="absolute inset-0"
-                style={{ background: "radial-gradient(60% 55% at 50% 40%, rgba(251,189,35,0.16), transparent 70%)" }}
-              />
-              <Phone shot="assistant" fallback="" alt="" className="relative w-[88%] max-w-[19.5rem] sm:w-[70%]">
-                <AssistantScreen phase={phase} index={i} typed={typed} />
-              </Phone>
-            </div>
+          <Reveal className="order-2 lg:order-1 lg:col-span-8" delay={0.1}>
+            <AssistantIllustration phase={phase} index={i} typed={typed} />
           </Reveal>
 
           {/* Steps */}
-          <Reveal className="order-1 lg:order-2 lg:col-span-5" delay={0.05}>
+          <Reveal className="order-1 lg:order-2 lg:col-span-4" delay={0.05}>
             <ol>
               {STEPS.map((s, k) => {
                 const on = k === step;
@@ -178,43 +169,38 @@ export function AIQuoteSection() {
   );
 }
 
-/* ---------------- The iOS screen ---------------- */
+/* ---------------- The illustration ---------------- */
 
-const IOS_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Archivo Variable", system-ui, sans-serif';
-const AMBER = "#B45309"; // the app's accent colour
-const GRAY5 = "#E5E5EA";
-const GRAY6 = "#F2F2F7";
-const SPRING = { type: "spring", stiffness: 380, damping: 34 } as const;
+const EASE = [0.22, 1, 0.36, 1] as const;
+const SPRING = { type: "spring", stiffness: 260, damping: 30 } as const;
 
-function Avatar({ size = 20 }: { size?: number }) {
+function Avatar({ size = 28 }: { size?: number }) {
   return (
     <span
-      className="flex flex-shrink-0 items-center justify-center rounded-full bg-primary text-black"
+      className="flex flex-shrink-0 items-center justify-center rounded-full bg-primary text-ink"
       style={{ width: size, height: size }}
     >
-      <Printer style={{ width: size * 0.5, height: size * 0.5 }} strokeWidth={2.4} />
+      <Printer style={{ width: size * 0.5, height: size * 0.5 }} strokeWidth={2.2} />
     </span>
   );
 }
 
-function Msg({ me, name, children }: { me?: boolean; name?: boolean; children: ReactNode }) {
+function Msg({ me, children }: { me?: boolean; children: ReactNode }) {
   return (
     <motion.div
       layout="position"
-      initial={{ opacity: 0, y: 10, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={SPRING}
-      className={`flex items-end gap-1.5 ${me ? "justify-end pl-10" : "pr-10"} ${name ? "pt-1.5" : ""}`}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: EASE }}
+      className={`flex items-end gap-2.5 ${me ? "justify-end pl-12" : "pr-10"}`}
     >
-      {!me && (name ? <Avatar /> : <span className="w-5 flex-shrink-0" />)}
-      <span className="flex flex-col">
-        {!me && name && <span className="mb-0.5 pl-2 text-[9px] text-[#5A5A56]">Printy</span>}
-        <span
-          className="rounded-[14px] px-2.5 py-[6px] text-[11.5px] leading-[1.35]"
-          style={me ? { background: AMBER, color: "#fff" } : { background: GRAY5, color: "#121212" }}
-        >
-          {children}
-        </span>
+      {!me && <Avatar size={26} />}
+      <span
+        className={`rounded-2xl px-3.5 py-2.5 text-[0.9rem] leading-snug ${
+          me ? "rounded-br-md bg-ink text-white" : "rounded-bl-md bg-stock text-ink"
+        }`}
+      >
+        {children}
       </span>
     </motion.div>
   );
@@ -227,16 +213,16 @@ function Typing() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, transition: { duration: 0.12 } }}
-      className="flex items-end gap-1.5 pt-1.5"
+      className="flex items-end gap-2.5"
     >
-      <Avatar />
-      <span className="flex h-7 items-center gap-[3px] rounded-[14px] px-3" style={{ background: GRAY5 }}>
+      <Avatar size={26} />
+      <span className="flex h-9 items-center gap-1 rounded-2xl rounded-bl-md bg-stock px-3.5" aria-label="Printy is typing">
         {[0, 1, 2].map((d) => (
           <motion.span
             key={d}
-            className="h-[5px] w-[5px] rounded-full bg-[#8E8E93]"
-            animate={{ opacity: [0.35, 1, 0.35] }}
-            transition={{ duration: 1.1, delay: d * 0.18, repeat: Infinity }}
+            className="h-1.5 w-1.5 rounded-full bg-ink-muted"
+            animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
+            transition={{ duration: 1, delay: d * 0.16, repeat: Infinity }}
           />
         ))}
       </span>
@@ -244,238 +230,257 @@ function Typing() {
   );
 }
 
-function AssistantScreen({ phase, index, typed }: { phase: Phase; index: number; typed: number }) {
+const SPEC_ROWS: [string, string][] = [
+  ["Size", "85 × 55 mm"],
+  ["Finish", "Matte"],
+  ["Paper", "350 gsm"],
+  ["Delivery", "East Legon, Accra"],
+];
+
+function useWide() {
+  const query = "(min-width: 640px)";
+  const [wide, setWide] = useState(() =>
+    typeof window === "undefined" ? true : window.matchMedia(query).matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const on = () => setWide(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
+function AssistantIllustration({ phase, index, typed }: { phase: Phase; index: number; typed: number }) {
+  const wide = useWide();
   const past = (p: Phase) => index >= at(p);
   const welcome = index <= at("tapStarter");
-  const sheetOpen = phase === "sheet" || phase === "tapSend";
+  const cardOut = past("draft");
+  const reviewing = past("sheet");
+  const done = phase === "done";
 
   return (
-    <div className="absolute inset-0 flex flex-col bg-white text-[#121212]" style={{ fontFamily: IOS_FONT }}>
-      {/* Status bar */}
-      <div className="flex h-[7%] flex-shrink-0 items-end justify-between px-[9%] pb-1 text-[10px] font-semibold">
-        <span>9:41</span>
-        <span className="flex items-center gap-1">
-          <span className="flex h-[7px] items-end gap-[1.5px]" aria-hidden>
-            {[3, 4.5, 6, 7].map((h) => <span key={h} className="w-[2px] rounded-[1px] bg-black" style={{ height: h }} />)}
-          </span>
-          <span className="relative ml-0.5 h-[8px] w-[15px] rounded-[2.5px] border border-black/40 p-[1px]" aria-hidden>
-            <span className="block h-full w-[78%] rounded-[1px] bg-black" />
-          </span>
-        </span>
-      </div>
+    <div className="relative h-[38rem] overflow-hidden rounded-[32px] bg-stock sm:h-[36rem]">
+      {/* Soft light and a faint dot grid, like a design canvas */}
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(60% 50% at 30% 35%, rgba(251,189,35,0.14), transparent 70%), radial-gradient(circle, rgba(20,26,38,0.08) 1px, transparent 1.4px)",
+          backgroundSize: "100% 100%, 18px 18px",
+        }}
+      />
 
-      {/* Navigation bar */}
-      <div className="flex h-[6.5%] flex-shrink-0 items-center border-b border-black/[0.06] px-2">
-        <ChevronLeft className="h-4 w-4" style={{ color: AMBER }} strokeWidth={2.6} />
-        <span className="flex-1 text-center text-[12px] font-semibold">Print Assistant</span>
-        <span className="w-4" />
-      </div>
+      {/* Chat window */}
+      <motion.div
+        className="absolute bottom-4 top-4 flex w-[calc(100%-2rem)] flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_40px_80px_-40px_rgba(20,26,38,0.35),0_0_0_1px_rgba(20,26,38,0.06)] sm:bottom-8 sm:top-8 sm:w-[55%]"
+        initial={false}
+        animate={{ left: wide ? (cardOut ? "3.5%" : "22.5%") : "1rem" }}
+        transition={{ duration: 0.8, ease: EASE }}
+      >
+        {/* Header */}
+        <div className="flex items-center gap-3 border-b border-stock px-5 py-3.5">
+          <Avatar size={34} />
+          <div className="leading-tight">
+            <p className="font-semibold text-ink">Printy</p>
+            <p className="text-[0.8rem] text-ink-muted">Print Assistant</p>
+          </div>
+        </div>
 
-      {/* Conversation */}
-      <div className="relative flex-1 overflow-hidden">
-        <AnimatePresence>
-          {welcome && (
-            <motion.div
-              key="welcome"
-              className="absolute inset-0 flex flex-col items-center px-3 pt-[12%] text-center"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, y: -12, transition: { duration: 0.25 } }}
-            >
-              <Avatar size={38} />
-              <p className="mt-2.5 text-[14px] font-semibold leading-tight">What can we print for you?</p>
-              <p className="mt-1.5 px-1 text-[10px] leading-[1.4] text-[#5A5A56]">
-                Describe the job in your own words. Printy finds the product, prices it and prepares the
-                order. You review everything before it's sent.
-              </p>
-              <div className="mt-4 w-full space-y-1.5">
-                {STARTERS.map((s, k) => (
-                  <motion.div
-                    key={s}
-                    className="flex h-[30px] items-center justify-between rounded-[8px] px-2.5 text-[10.5px]"
-                    style={{ background: GRAY6 }}
-                    animate={phase === "tapStarter" && k === 0 ? { scale: 0.97, backgroundColor: GRAY5 } : { scale: 1, backgroundColor: GRAY6 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    {s}
-                    <ArrowUpRight className="h-3 w-3 text-[#8C8C87]" />
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {!welcome && (
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 px-2.5 pb-2">
-            <AnimatePresence initial={false}>
-              <Msg me key="m1">Business cards for my shop</Msg>
-              {phase === "typing1" && <Typing key="t1" />}
-              {past("printy1") && (
-                <Msg name key="p1">Happy to help. How many cards do you need, and would you like a matte or gloss finish?</Msg>
-              )}
-              {past("sent2") && <Msg me key="m2">{REPLY}</Msg>}
-              {phase === "typing2" && <Typing key="t2" />}
-              {past("draft") && (
-                <Msg name key="p2">Here's your order. Check it and send it when you're ready.</Msg>
-              )}
-              {past("draft") && (
-                <motion.div
-                  key="draft"
-                  layout="position"
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ ...SPRING, delay: 0.25 }}
-                  className="ml-[26px] mt-1 overflow-hidden rounded-[11px]"
-                  style={{ background: GRAY6 }}
-                >
-                  <div className="px-2.5 pb-2 pt-2">
-                    <p className="text-[8.5px] font-semibold tracking-wide text-[#5A5A56]">ORDER SUMMARY</p>
-                    <p className="mt-0.5 text-[12px] font-semibold">100 × Business Cards</p>
-                    <p className="mt-0.5 text-[10px] leading-[1.35] text-[#5A5A56]">
-                      85 × 55 mm · Matte · 350 gsm · Delivery
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between border-t border-black/[0.08] px-2.5 py-2">
-                    <span className="text-[11px] font-semibold">Quote on Request</span>
+        {/* Messages */}
+        <div className="relative flex-1 overflow-hidden">
+          <AnimatePresence>
+            {welcome && (
+              <motion.div
+                key="welcome"
+                className="absolute inset-0 flex flex-col justify-end px-5 pb-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: -10, transition: { duration: 0.25 } }}
+              >
+                <p className="text-[1.15rem] font-semibold tracking-tight text-ink">What can we print for you?</p>
+                <p className="mt-1 text-[0.85rem] leading-snug text-ink-muted">
+                  Describe the job in your own words, or start with one of these.
+                </p>
+                <div className="mt-4 grid grid-cols-1 gap-2">
+                  {STARTERS.map((st, k) => (
                     <motion.span
-                      className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold text-black"
-                      animate={phase === "tapReview" ? { scale: 0.92 } : { scale: 1 }}
+                      key={st}
+                      className="flex items-center justify-between rounded-xl border border-stock-deep px-3.5 py-2.5 text-[0.875rem] text-ink"
+                      animate={
+                        phase === "tapStarter" && k === 0
+                          ? { scale: 0.98, backgroundColor: "#F3F4F6" }
+                          : { scale: 1, backgroundColor: "#FFFFFF" }
+                      }
                       transition={{ duration: 0.15 }}
                     >
-                      Review &amp; Send
+                      {st}
+                      <ArrowUpRight className="h-4 w-4 text-ink-muted" />
                     </motion.span>
-                  </div>
-                </motion.div>
-              )}
-              {phase === "done" && (
-                <motion.div
-                  key="sent"
-                  layout="position"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ ...SPRING, delay: 0.35 }}
-                  className="mt-2 flex items-center gap-2 rounded-[10px] px-2.5 py-2"
-                  style={{ background: GRAY6 }}
-                >
-                  <CheckCircle2 className="h-5 w-5 flex-shrink-0 fill-[#0E7A45] text-white" />
-                  <span className="flex-1">
-                    <span className="block text-[11px] font-semibold">Request Sent</span>
-                    <span className="block text-[9.5px] text-[#5A5A56]">We'll notify you when there's an update.</span>
-                  </span>
-                  <ChevronRight className="h-3 w-3 text-[#8C8C87]" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
-      </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-      {/* Composer */}
-      <div className="flex-shrink-0 border-t border-black/[0.06] bg-[#F9F9F9] px-2 pb-[9%] pt-1.5">
-        <div className="flex items-end gap-1.5">
-          <span className="flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-full bg-[#E9E9EB]">
-            <Plus className="h-3 w-3 text-[#5A5A56]" strokeWidth={2.6} />
-          </span>
-          <span className="flex min-h-[24px] flex-1 items-center rounded-[12px] border border-[#D1D1D6] bg-white pl-2.5 pr-[3px]">
-            <span className="flex-1 truncate text-[10.5px]">
+          {!welcome && (
+            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 px-5 pb-4">
+              <AnimatePresence initial={false}>
+                <Msg me key="m1">Business cards for my shop</Msg>
+                {phase === "typing1" && <Typing key="t1" />}
+                {past("printy1") && (
+                  <Msg key="p1">Happy to help. How many do you need, and would you like a matte or gloss finish?</Msg>
+                )}
+                {past("sent2") && <Msg me key="m2">{REPLY}</Msg>}
+                {phase === "typing2" && <Typing key="t2" />}
+                {past("draft") && (
+                  <Msg key="p2">Here's your order. Check it and send it when you're ready.</Msg>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+        </div>
+
+        {/* Composer */}
+        <div className="border-t border-stock px-4 py-3">
+          <div className="flex items-center gap-2 rounded-full border border-stock-deep py-1.5 pl-4 pr-1.5">
+            <Paperclip className="h-4 w-4 flex-shrink-0 text-ink-muted" />
+            <span className="min-w-0 flex-1 truncate text-[0.9rem]">
               {phase === "composing" && typed > 0 ? (
-                REPLY.slice(0, typed)
+                <span className="text-ink">
+                  {REPLY.slice(0, typed)}
+                  <span className="ml-0.5 inline-block h-4 w-px translate-y-[3px] bg-ink" />
+                </span>
               ) : (
-                <span className="text-[#C4C4C7]">Message</span>
+                <span className="text-ink-muted">Message Printy</span>
               )}
             </span>
             <span
-              className="flex h-[18px] w-[18px] items-center justify-center rounded-full"
-              style={{ background: phase === "composing" && typed > 0 ? AMBER : "#C7C7CC" }}
+              className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
+                phase === "composing" && typed > 0 ? "bg-ink text-white" : "bg-stock text-ink-muted"
+              }`}
             >
-              <ArrowUp className="h-2.5 w-2.5 text-white" strokeWidth={3} />
+              <ArrowUp className="h-4 w-4" />
             </span>
-          </span>
+          </div>
         </div>
-        <p className="mt-1 text-center text-[7.5px] text-[#8C8C87]">
-          Printy can make mistakes. You review everything before it's sent.
-        </p>
-      </div>
+      </motion.div>
 
-      {/* Review Order sheet */}
+      {/* Order card: slides out, expands into the review, then confirms */}
+      <div className="pointer-events-none absolute inset-x-6 bottom-8 flex items-end sm:inset-y-0 sm:left-auto sm:right-[3.5%] sm:w-[39%] sm:items-center">
       <AnimatePresence>
-        {sheetOpen && (
-          <>
-            <motion.div
-              key="scrim"
-              className="absolute inset-0 bg-black/25"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            />
-            <motion.div
-              key="sheet"
-              className="absolute inset-x-0 bottom-0 top-[9%] flex flex-col overflow-hidden rounded-t-[14px]"
-              style={{ background: GRAY6 }}
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 34 }}
-            >
-              <div className="mx-auto mt-1.5 h-[3px] w-8 rounded-full bg-black/20" />
-              <div className="flex items-center px-3 py-2">
-                <span className="w-12 text-[11px]" style={{ color: AMBER }}>Cancel</span>
-                <span className="flex-1 text-center text-[12px] font-semibold">Review Order</span>
-                <span className="w-12" />
-              </div>
-              <div className="flex-1 space-y-2.5 px-3 text-[10.5px]">
-                <FormSection header="ORDER SUMMARY">
-                  <p className="px-2.5 py-1.5 text-[11.5px] font-semibold">100 × Business Cards</p>
-                  <Row k="Size" v="85 × 55 mm" />
-                  <Row k="Finish" v="Matte" />
-                  <Row k="Paper" v="350 gsm" last />
-                </FormSection>
-                <FormSection header="DELIVERY">
-                  <Row k="Deliver to" v="East Legon, Accra" />
-                  <Row k="Phone" v="024 ••• ••12" last />
-                </FormSection>
-                <FormSection
-                  footer="We'll send you a price for this. You only pay if you accept it. Nothing is charged now."
-                >
-                  <div className="flex justify-between px-2.5 py-1.5 font-semibold">
-                    <span>Price</span>
-                    <span>Quote on Request</span>
-                  </div>
-                </FormSection>
-              </div>
-              <div className="bg-[#F9F9F9] px-3 pb-[10%] pt-2">
-                <motion.div
-                  className="flex h-8 items-center justify-center rounded-[10px] bg-primary text-[11.5px] font-semibold text-black"
-                  animate={phase === "tapSend" ? { scale: 0.96, opacity: 0.85 } : { scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  Request a Quote
-                </motion.div>
-              </div>
+        {cardOut && (
+          <motion.div
+            key="order"
+            layout
+            className="w-full overflow-hidden rounded-[20px] bg-white shadow-[0_40px_80px_-30px_rgba(20,26,38,0.45),0_0_0_1px_rgba(20,26,38,0.06)]"
+            initial={{ opacity: 0, x: 40, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 30, transition: { duration: 0.3 } }}
+            transition={{ ...SPRING, delay: 0.35 }}
+          >
+            <motion.div layout="position" className="p-5">
+              <p className="text-[0.75rem] font-medium text-ink-muted">
+                {reviewing ? "Review order" : "Order summary"}
+              </p>
+              <p className="mt-1 text-[1.05rem] font-semibold tracking-tight text-ink">100 × Business cards</p>
+
+              <AnimatePresence initial={false} mode="popLayout">
+                {!reviewing ? (
+                  <motion.p
+                    key="chips"
+                    className="mt-1.5 text-[0.85rem] leading-snug text-ink-muted"
+                    exit={{ opacity: 0 }}
+                  >
+                    85 × 55 mm · Matte · 350 gsm · Delivery
+                  </motion.p>
+                ) : (
+                  <motion.dl
+                    key="rows"
+                    className="mt-3 text-[0.85rem]"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3, delay: 0.15 }}
+                  >
+                    {SPEC_ROWS.map(([k, v]) => (
+                      <div key={k} className="flex justify-between gap-4 border-t border-stock py-2">
+                        <dt className="text-ink-muted">{k}</dt>
+                        <dd className="text-right font-medium text-ink">{v}</dd>
+                      </div>
+                    ))}
+                  </motion.dl>
+                )}
+              </AnimatePresence>
             </motion.div>
-          </>
+
+            <motion.div layout="position" className="border-t border-stock bg-[#FAFAFB] p-5">
+              <div className="flex items-center justify-between gap-3">
+                <span>
+                  <span className="block text-[0.75rem] text-ink-muted">Price</span>
+                  <span className="block whitespace-nowrap font-semibold text-ink">Quote on request</span>
+                </span>
+                {!reviewing && (
+                  <motion.span
+                    className="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[0.85rem] font-semibold text-ink"
+                    animate={phase === "tapReview" ? { scale: 0.93 } : { scale: 1 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    Review &amp; send
+                  </motion.span>
+                )}
+              </div>
+              {reviewing && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.2 }}
+                >
+                  <p className="mt-3 text-[0.8rem] leading-snug text-ink-muted">
+                    We'll send you a price. You only pay if you accept it. Nothing is charged now.
+                  </p>
+                  <motion.span
+                    className={`mt-4 flex h-11 items-center justify-center gap-2 rounded-full text-[0.9rem] font-semibold transition-colors duration-300 ${
+                      done ? "bg-emerald-600 text-white" : "bg-ink text-white"
+                    }`}
+                    animate={phase === "tapSend" ? { scale: 0.96 } : { scale: 1 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    {done ? (
+                      <>
+                        <Check className="h-4 w-4" /> Request sent
+                      </>
+                    ) : (
+                      "Request a quote"
+                    )}
+                  </motion.span>
+                </motion.div>
+              )}
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
-    </div>
-  );
-}
+      </div>
 
-function FormSection({ header, footer, children }: { header?: string; footer?: string; children: ReactNode }) {
-  return (
-    <div>
-      {header && <p className="px-2.5 pb-1 text-[8.5px] text-[#6C6C70]">{header}</p>}
-      <div className="overflow-hidden rounded-[9px] bg-white">{children}</div>
-      {footer && <p className="px-2.5 pt-1 text-[8.5px] leading-[1.35] text-[#6C6C70]">{footer}</p>}
-    </div>
-  );
-}
-
-function Row({ k, v, last }: { k: string; v: string; last?: boolean }) {
-  return (
-    <div className={`ml-2.5 flex justify-between py-1.5 pr-2.5 ${last ? "" : "border-b border-black/[0.07]"}`}>
-      <span className="text-[#5A5A56]">{k}</span>
-      <span>{v}</span>
+      {/* Notification */}
+      <AnimatePresence>
+        {done && (
+          <motion.div
+            key="toast"
+            className="absolute left-6 right-6 top-6 flex items-center gap-3 rounded-2xl bg-white/90 p-3.5 shadow-[0_20px_40px_-20px_rgba(20,26,38,0.4),0_0_0_1px_rgba(20,26,38,0.06)] backdrop-blur sm:left-[6%] sm:right-auto sm:w-[46%]"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ ...SPRING, delay: 0.5 }}
+          >
+            <Avatar size={30} />
+            <span className="min-w-0 text-[0.85rem] leading-snug">
+              <span className="block font-semibold text-ink">Request sent</span>
+              <span className="block text-ink-muted">We're preparing your quote.</span>
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
