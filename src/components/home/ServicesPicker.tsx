@@ -5,6 +5,7 @@
  * spec sheet on the right.
  */
 
+import { Reveal } from "../motion/Reveal";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -15,9 +16,9 @@ export function ServicesPicker() {
   const product = PRODUCTS[active];
 
   return (
-    <section id="services" className="scroll-mt-20 bg-white py-20 lg:py-28">
+    <section id="services" className="scroll-mt-20 bg-white py-24 lg:py-32">
       <div className="shell">
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)]">
             If a print shop can make it, you can order it here
           </h2>
@@ -25,7 +26,7 @@ export function ServicesPicker() {
             Pick what you need, upload your file and choose between shops by
             price, distance and reviews.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-14">
           {/* Product list */}

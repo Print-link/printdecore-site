@@ -5,6 +5,7 @@
  * When the section scrolls into view, a marker travels the track once.
  */
 
+import { Reveal } from "../motion/Reveal";
 import { motion, useReducedMotion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
@@ -21,9 +22,9 @@ export function EscrowSection() {
   const run = inView && !reduce;
 
   return (
-    <section className="bg-ink py-20 text-white lg:py-28">
+    <section className="bg-ink py-24 text-white lg:py-32">
       <div className="shell">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)] lg:col-span-7">
             The shop only gets paid when you're happy with the prints
           </h2>
@@ -32,7 +33,7 @@ export function EscrowSection() {
             ordered, raise it in the app and we'll step in before any money
             moves.
           </p>
-        </div>
+        </Reveal>
 
         <div ref={ref} className="relative mt-16 lg:mt-24">
           {/* Track: horizontal on desktop, vertical on mobile */}

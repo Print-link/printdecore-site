@@ -4,6 +4,7 @@
 
 import { type CountryConfig } from "../../config/countries";
 import { WaitlistForm } from "./WaitlistForm";
+import { Reveal } from "../motion/Reveal";
 
 interface CTASectionProps {
   country: CountryConfig;
@@ -15,9 +16,9 @@ export function CTASection({ country }: CTASectionProps) {
   return (
     <section className="bg-white py-16 lg:py-24">
       <div className="shell">
-        <div className="crop-marks text-ink">
-          <div className="grid grid-cols-1 gap-10 rounded-[6px] bg-primary px-6 py-14 sm:px-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-24">
-            <h2 className="type-display text-[clamp(2.5rem,5.6vw,5.25rem)] lg:col-span-7">
+        <Reveal y={40}>
+          <div className="grid grid-cols-1 gap-10 rounded-[32px] bg-primary px-6 py-14 sm:px-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-24">
+            <h2 className="type-display text-[clamp(2.5rem,5vw,4.75rem)] lg:col-span-7">
               Be first in line when we open in {firstCity}
             </h2>
             <div className="lg:col-span-5 lg:self-end">
@@ -32,7 +33,7 @@ export function CTASection({ country }: CTASectionProps) {
               />
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

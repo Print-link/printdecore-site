@@ -1,24 +1,31 @@
 /**
  * Hero
  *
- * Left: the press-registration headline and the waitlist form.
- * Right: a tall photo panel that steps through what you can order,
- * with a job ticket describing the product on screen.
+ * Centred headline whose words rise into place, one sentence, two actions,
+ * then three phones showing the app. On load the phones rise in turn; as
+ * the page scrolls, the outer two fan out and the centre one lifts.
  */
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { type CountryConfig } from "../../config/countries";
-import { PressHeadline } from "../brand/PressHeadline";
-import { ControlStrip } from "../brand/ControlStrip";
-import { WaitlistForm } from "./WaitlistForm";
-import { PRODUCTS } from "./products";
+import { EASE_OUT, Words } from "../motion/Reveal";
+import { Phone } from "../brand/Devices";
+import { WaitlistModal } from "../WaitlistModal";
+import customerPhone from "../../assets/optimized/customer-phone.webp";
+import stickerRolls from "../../assets/optimized/sticker-rolls.webp";
+import courier from "../../assets/optimized/courier.webp";
 
 interface HeroSectionProps {
   country: CountryConfig;
 }
-
-const SLIDE_MS = 5200;
 
 function listCities(country: CountryConfig) {
   const names = country.cities.slice(0, 3).map((c) => c.name);
@@ -27,118 +34,155 @@ function listCities(country: CountryConfig) {
 }
 
 export function HeroSection({ country }: HeroSectionProps) {
+  const navigate = useNavigate();
   const reduce = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const product = PRODUCTS[index];
-  const cities = listCities(country);
+  const [showWaitlist, setShowWaitlist] = useState(false);
 
-  useEffect(() => {
-    if (reduce || paused) return;
-    const t = window.setTimeout(
-      () => setIndex((i) => (i + 1) % PRODUCTS.length),
-      SLIDE_MS,
-    );
-    return () => window.clearTimeout(t);
-  }, [index, paused, reduce]);
+  const stage = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: stage,
+    offset: ["start end", "end start"],
+  });
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
+  const sideX = useTransform(p, [0.2, 0.7], [0, 46]);
+  const sideXNeg = useTransform(sideX, (v) => -v);
+  const sideRot = useTransform(p, [0.2, 0.7], [0, 3]);
+  const sideRotNeg = useTransform(sideRot, (v) => -v);
+  const centreY = useTransform(p, [0.2, 0.7], [0, -36]);
+
+  const rise = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 80 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 1.2, ease: EASE_OUT, delay },
+        };
+
+  const fade = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 16 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.9, ease: EASE_OUT, delay },
+        };
 
   return (
-    <section className="relative bg-white">
-      <div className="shell grid grid-cols-1 gap-12 pb-14 pt-8 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-14">
-        {/* Copy column */}
-        <div className="flex flex-col lg:col-span-7 lg:pr-6">
-          <PressHeadline
-            lines={["Your print", "shop,", "delivered."]}
-            className="text-[clamp(3.1rem,8.2vw,8.25rem)]"
-          />
+    <section className="relative overflow-hidden bg-white">
+      {/* Soft warm light behind the phones */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[46%] h-[46rem] w-[72rem] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(251,189,35,0.22), rgba(251,189,35,0.06) 55%, transparent)",
+        }}
+      />
 
-          <p className="type-lede mt-8 max-w-[34rem] sm:text-[1.3rem]">
-            Upload a file, compare prices from verified print shops near you,
-            and get your prints delivered across {cities}.
-          </p>
+      <div className="shell relative pt-16 text-center sm:pt-24 lg:pt-28">
+        <motion.p
+          {...fade(0)}
+          className="mx-auto inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.875rem] font-medium text-ink-soft shadow-[inset_0_0_0_1px_#E3E6EA]"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Opening first in {listCities(country)}
+        </motion.p>
 
-          <div className="mt-10 max-w-xl">
-            <p className="mb-4 flex items-center gap-2.5 text-[0.95rem] font-medium text-ink">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              </span>
-              Opening soon in {country.name}. Get early access.
-            </p>
-            <WaitlistForm
-              userType="customer"
-              country={country.code}
-              variant="hero"
-            />
-          </div>
-        </div>
+        <Words
+          as="h1"
+          immediate
+          delay={0.15}
+          text="Order prints from shops near you"
+          className="type-display mx-auto mt-6 max-w-[14ch] text-balance text-[clamp(2.75rem,6.6vw,5.75rem)] text-ink"
+        />
 
-        {/* Photo panel */}
-        <div className="lg:col-span-5">
-          <div
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-stock sm:aspect-[5/4] lg:aspect-[4/5] lg:h-full lg:max-h-[46rem]"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
+        <motion.p
+          {...fade(0.55)}
+          className="mx-auto mt-6 max-w-[38rem] text-[1.125rem] leading-relaxed text-ink-muted sm:text-[1.25rem]"
+        >
+          Upload your file, compare prices from verified print shops and get
+          it delivered. You only pay the shop once you're happy with the job.
+        </motion.p>
+
+        <motion.div
+          {...fade(0.7)}
+          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
+          <button
+            onClick={() => setShowWaitlist(true)}
+            className="btn btn-ink w-full sm:w-auto"
           >
-            <AnimatePresence initial={false}>
-              <motion.img
-                key={product.id}
-                src={product.image}
-                alt={product.imageAlt}
-                className="absolute inset-0 h-full w-full object-cover"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeInOut" }}
-              />
-            </AnimatePresence>
-
-            {/* Job ticket */}
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white p-5 shadow-[0_20px_50px_-20px_rgba(20,26,38,0.5)] sm:inset-x-5 sm:bottom-5">
-              <div className="flex items-start justify-between gap-4">
-                <div aria-live="polite">
-                  <p className="text-sm text-ink-muted">You can order</p>
-                  <p className="type-title mt-1 text-[1.35rem]">{product.name}</p>
-                  <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-soft">
-                    {product.specs[0].value}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-4 flex gap-1.5" role="tablist" aria-label="Products">
-                {PRODUCTS.map((p, i) => (
-                  <button
-                    key={p.id}
-                    role="tab"
-                    aria-selected={i === index}
-                    aria-label={p.name}
-                    onClick={() => setIndex(i)}
-                    className="group relative h-6 flex-1"
-                  >
-                    <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-stock-deep">
-                      <span
-                        key={`${p.id}-${i === index}-${paused}`}
-                        className="block h-full origin-left rounded-full bg-ink"
-                        style={{
-                          transform:
-                            i < index ? "scaleX(1)" : i === index && (reduce || paused) ? "scaleX(1)" : "scaleX(0)",
-                          animation:
-                            i === index && !reduce && !paused
-                              ? `pd-progress ${SLIDE_MS}ms linear forwards`
-                              : undefined,
-                        }}
-                      />
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+            Join the waitlist
+          </button>
+          <button
+            onClick={() => navigate(`/${country.locale}/vendors`)}
+            className="btn btn-soft w-full sm:w-auto"
+          >
+            List your print shop
+          </button>
+        </motion.div>
       </div>
 
-      <ControlStrip />
+      {/* Phones */}
+      <div
+        ref={stage}
+        className="relative mx-auto mt-16 flex h-[30rem] max-w-[64rem] items-start justify-center sm:mt-20 sm:h-[38rem] lg:h-[44rem]"
+      >
+        <motion.div
+          className="absolute top-16 w-[44%] max-w-[15rem] sm:top-20 sm:w-[30%] sm:max-w-[17rem]"
+          style={{ x: reduce ? 0 : sideXNeg, rotate: reduce ? -6 : sideRotNeg, left: "8%" }}
+        >
+          <motion.div {...rise(0.75)} style={{ rotate: -6 }}>
+            <Phone
+              shot="home"
+              fallback={stickerRolls}
+              alt="Printdecore app home screen"
+              className="w-full"
+            />
+          </motion.div>
+        </motion.div>
 
-      <style>{`@keyframes pd-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
+        <motion.div
+          className="absolute right-[8%] top-16 w-[44%] max-w-[15rem] sm:top-20 sm:w-[30%] sm:max-w-[17rem]"
+          style={{ x: reduce ? 0 : sideX, rotate: reduce ? 6 : sideRot }}
+        >
+          <motion.div {...rise(0.9)} style={{ rotate: 6 }}>
+            <Phone
+              shot="tracking"
+              fallback={courier}
+              alt="Order tracking in the Printdecore app"
+              className="w-full"
+            />
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          className="relative z-10 w-[56%] max-w-[18.5rem] sm:w-[34%] sm:max-w-[20rem]"
+          style={{ y: reduce ? 0 : centreY }}
+        >
+          <motion.div {...rise(0.6)}>
+            <Phone
+              shot="shop"
+              fallback={customerPhone}
+              alt="A print shop's page in the Printdecore app"
+              className="w-full"
+            />
+          </motion.div>
+        </motion.div>
+
+        {/* Fade the phones into the next section */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-gradient-to-b from-transparent to-white"
+        />
+      </div>
+
+      <WaitlistModal
+        isOpen={showWaitlist}
+        onClose={() => setShowWaitlist(false)}
+        country={country.code}
+      />
     </section>
   );
 }

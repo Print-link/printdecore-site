@@ -1,11 +1,14 @@
 /**
  * Header
  *
- * Quiet, Bolt-style bar: logo, a short nav, market + register on the right.
- * On mobile the menu opens as a full-height sheet with large type.
+ * At the top of the page the bar sits flat across the width. Once you
+ * scroll, it settles into a floating, frosted pill. On mobile the menu opens
+ * as a full-height sheet (rendered in a portal so the blur can't trap it).
  */
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
+import { scrollToId } from "./motion/SmoothScroll";
 import { Menu, X } from "lucide-react";
 import logoArt from "../assets/optimized/logo-wordmark.png";
 import { CountrySelector } from "./CountrySelector";
@@ -58,24 +61,28 @@ export function Header({
       setCurrentPage(item.page);
       return;
     }
-    const el = document.getElementById(item.id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
+    if (scrollToId(item.id)) return;
     setCurrentPage(item.fallback);
     window.setTimeout(() => {
-      document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
+      scrollToId(item.id);
     }, 120);
   };
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 ${
-        isScrolled ? "shadow-[0_1px_0_#DFE2E6]" : ""
-      }`}
-    >
-      <div className="shell flex h-[72px] items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 w-full">
+      <div
+        className={`mx-auto transition-[max-width,margin,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isScrolled && !isMenuOpen ? "max-w-[76rem] px-3 pt-3" : "max-w-full px-0 pt-0"
+        }`}
+      >
+      <div
+        className={`transition-[background-color,box-shadow,border-radius] duration-500 ${
+          isScrolled && !isMenuOpen
+            ? "rounded-full bg-white/80 shadow-[0_10px_30px_-12px_rgba(20,26,38,0.25),0_0_0_1px_rgba(20,26,38,0.06)] backdrop-blur-xl backdrop-saturate-150"
+            : "bg-white"
+        }`}
+      >
+      <div className={`flex items-center justify-between gap-6 transition-[height,padding] duration-500 ${isScrolled && !isMenuOpen ? "h-[60px] pl-5 pr-2 sm:pl-6" : "shell h-[72px]"}`}>
         <button
           onClick={() => {
             setIsMenuOpen(false);
@@ -88,7 +95,7 @@ export function Header({
         </button>
 
         <nav
-          className="hidden lg:flex items-center gap-1"
+          className="hidden xl:flex items-center gap-1"
           aria-label="Main navigation"
         >
           {NAV.map((item) => (
@@ -102,7 +109,7 @@ export function Header({
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2">
+        <div className="hidden xl:flex items-center gap-2">
           {country && onCountryChange && (
             <CountrySelector
               currentCountry={country}
@@ -113,7 +120,7 @@ export function Header({
         </div>
 
         <button
-          className="lg:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-stock"
+          className="xl:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-stock"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
@@ -122,9 +129,12 @@ export function Header({
         </button>
       </div>
 
-      {isMenuOpen && (
+      </div>
+      </div>
+
+      {isMenuOpen && createPortal(
         <nav
-          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-white"
+          className="xl:hidden fixed inset-x-0 top-[72px] bottom-0 z-[60] overflow-y-auto bg-white"
           aria-label="Mobile navigation"
         >
           <div className="shell flex min-h-full flex-col pb-10 pt-4">
@@ -158,7 +168,7 @@ export function Header({
             </div>
           </div>
         </nav>
-      )}
+      , document.body)}
     </header>
   );
 }

@@ -4,6 +4,7 @@
  * Bolt-style city index: every city we open in gets its own page.
  */
 
+import { Reveal } from "../motion/Reveal";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { type CountryConfig } from "../../config/countries";
@@ -16,9 +17,9 @@ export function CitiesSection({ country }: CitiesSectionProps) {
   if (!country.cities.length) return null;
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white py-24 lg:py-32">
       <div className="shell">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <Reveal className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)] lg:col-span-6">
             Printdecore in {country.name}
           </h2>
@@ -26,11 +27,11 @@ export function CitiesSection({ country }: CitiesSectionProps) {
             We're starting with these cities and adding more as print shops
             join. Pick yours to see the areas we cover.
           </p>
-        </div>
+        </Reveal>
 
         <ul className="mt-12 border-b border-stock-deep lg:mt-16">
-          {country.cities.map((city) => (
-            <li key={city.code} className="border-t border-stock-deep">
+          {country.cities.map((city, i) => (
+            <Reveal as="li" key={city.code} delay={i * 0.08} className="border-t border-stock-deep">
               <Link
                 to={`/${country.locale}/cities/${city.code}`}
                 className="group -mx-5 flex items-center justify-between gap-6 rounded-[18px] px-5 py-6 transition-colors hover:bg-primary sm:py-8"
@@ -49,7 +50,7 @@ export function CitiesSection({ country }: CitiesSectionProps) {
                   <ArrowRight className="h-6 w-6" />
                 </span>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

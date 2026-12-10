@@ -11,8 +11,19 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Lenis smooth scrolling */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   body {
@@ -53,24 +64,24 @@
 @layer components {
   /* Display type: the press-sheet voice */
   .type-display {
-    font-stretch: 125%;
-    font-weight: 820;
-    letter-spacing: -0.035em;
-    line-height: 0.9;
+    font-stretch: 100%;
+    font-weight: 660;
+    letter-spacing: -0.038em;
+    line-height: 1;
   }
 
   .type-headline {
-    font-stretch: 118%;
-    font-weight: 780;
-    letter-spacing: -0.028em;
-    line-height: 0.98;
+    font-stretch: 100%;
+    font-weight: 650;
+    letter-spacing: -0.032em;
+    line-height: 1.06;
   }
 
   .type-title {
-    font-stretch: 110%;
-    font-weight: 720;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
+    font-stretch: 100%;
+    font-weight: 620;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
   }
 
   .type-lede {
@@ -137,6 +148,16 @@
   }
   .btn-ghost:hover {
     background: rgba(20, 26, 38, 0.06);
+  }
+  .btn-soft {
+    background: #fff;
+    color: #141a26;
+    box-shadow:
+      inset 0 0 0 1px #e3e6ea,
+      0 1px 2px rgba(20, 26, 38, 0.06);
+  }
+  .btn-soft:hover {
+    background: #f3f4f6;
   }
 
   /* Form fields */

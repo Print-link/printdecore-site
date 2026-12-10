@@ -13,6 +13,8 @@ import offsetPress from "../../assets/optimized/offset-press.webp";
 export interface Product {
   id: string;
   name: string;
+  /** Short label for chips */
+  short: string;
   summary: string;
   image: string;
   imageAlt: string;
@@ -24,6 +26,7 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     id: "large-format",
+    short: "Banners",
     name: "Banners and large format",
     summary:
       "Shopfront banners, roll-up stands, posters and vinyl signage, printed on wide-format machines.",
@@ -40,6 +43,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "documents",
+    short: "Flyers and cards",
     name: "Documents and stationery",
     summary:
       "Flyers, brochures, business cards and reports, from a single page to a full print run.",
@@ -56,6 +60,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "stickers",
+    short: "Stickers",
     name: "Stickers and labels",
     summary:
       "Product labels on rolls, die-cut stickers and branded seals for packaging.",
@@ -72,6 +77,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "custom",
+    short: "Photos and merch",
     name: "Photos and custom jobs",
     summary:
       "Photo prints, T-shirts, branded merchandise and anything that needs a specialist shop.",

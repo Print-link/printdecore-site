@@ -7,8 +7,10 @@
  */
 
 import { HeroSection } from "./home/HeroSection";
+import { ProductTour } from "./home/ProductTour";
+import { AIQuoteSection } from "./home/AIQuoteSection";
 import { ServicesPicker } from "./home/ServicesPicker";
-import { HowItWorksSection } from "./home/HowItWorksSection";
+import { ShopDashboardSection } from "./home/ShopDashboardSection";
 import { EscrowSection } from "./home/EscrowSection";
 import { EarnWithUsSection } from "./home/EarnWithUsSection";
 import { ResourcesSection } from "./home/ResourcesSection";
@@ -25,10 +27,12 @@ export function SEOContentBlock({ country }: SEOContentBlockProps) {
   return (
     <>
       <HeroSection country={country} />
+      <ProductTour />
+      <AIQuoteSection />
       <ServicesPicker />
-      <HowItWorksSection country={country} />
       <EscrowSection />
       <EarnWithUsSection country={country} />
+      <ShopDashboardSection country={country} />
       <CitiesSection country={country} />
       <ResourcesSection country={country} />
       <FAQSection />

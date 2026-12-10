@@ -26,6 +26,7 @@ import { UserGateway } from "./components/UserGateway";
 import { useCountry } from "./hooks/useCountry";
 import { getDefaultCountry } from "./config/countries";
 import { useParams } from "react-router-dom";
+import { SmoothScroll } from "./components/motion/SmoothScroll";
 
 type Page =
   | "home"
@@ -134,6 +135,7 @@ function AppContent() {
 
   return (
     <div className="relative flex min-h-screen w-full flex-col bg-white dark:bg-background-dark font-display text-ink dark:text-white overflow-x-clip">
+      <SmoothScroll />
       <UserGateway>
         {currentPage === "home" && <OnboardRedirectGateV2 country={country} />}
         {/* Dynamic SEO Meta Tags */}
