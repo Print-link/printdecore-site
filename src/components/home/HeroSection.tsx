@@ -135,9 +135,9 @@ export function HeroSection({ country }: HeroSectionProps) {
         >
           <motion.div {...rise(0.75)} style={{ rotate: -6 }}>
             <Phone
-              shot="home"
+              shot="categories"
               fallback={stickerRolls}
-              alt="Printdecore app home screen"
+              alt="Print categories in the Printdecore app"
               className="w-full"
             />
           </motion.div>
@@ -149,9 +149,9 @@ export function HeroSection({ country }: HeroSectionProps) {
         >
           <motion.div {...rise(0.9)} style={{ rotate: 6 }}>
             <Phone
-              shot="tracking"
+              shot="shop"
               fallback={courier}
-              alt="Order tracking in the Printdecore app"
+              alt="Print shops in the Printdecore app"
               className="w-full"
             />
           </motion.div>
@@ -163,9 +163,9 @@ export function HeroSection({ country }: HeroSectionProps) {
         >
           <motion.div {...rise(0.6)}>
             <Phone
-              shot="shop"
+              shot="home"
               fallback={customerPhone}
-              alt="A print shop's page in the Printdecore app"
+              alt="The Printdecore app home screen"
               className="w-full"
             />
           </motion.div>
