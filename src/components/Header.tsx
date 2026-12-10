@@ -88,21 +88,21 @@ export function Header({
         </button>
 
         <nav
-          className="hidden lg:flex items-center gap-1"
+          className="hidden xl:flex items-center gap-1"
           aria-label="Main navigation"
         >
           {NAV.map((item) => (
             <button
               key={item.label}
               onClick={() => go(item)}
-              className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-stock hover:text-ink"
+              className="px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-stock hover:text-ink"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2">
+        <div className="hidden xl:flex items-center gap-2">
           {country && onCountryChange && (
             <CountrySelector
               currentCountry={country}
@@ -113,7 +113,7 @@ export function Header({
         </div>
 
         <button
-          className="lg:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-stock"
+          className="xl:hidden -mr-2 flex h-11 w-11 items-center justify-center hover:bg-stock"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
@@ -124,7 +124,7 @@ export function Header({
 
       {isMenuOpen && (
         <nav
-          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-white"
+          className="xl:hidden fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-white"
           aria-label="Mobile navigation"
         >
           <div className="shell flex min-h-full flex-col pb-10 pt-4">

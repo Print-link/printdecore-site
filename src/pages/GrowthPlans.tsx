@@ -227,7 +227,7 @@ export function GrowthPlans({ country }: GrowthPlansProps) {
           <div
             role="radiogroup"
             aria-label="Billing cycle"
-            className="inline-flex rounded-full bg-stock p-1.5"
+            className="inline-flex bg-stock p-1.5"
           >
             {(["monthly", "yearly"] as const).map((cycle) => (
               <button
@@ -235,13 +235,13 @@ export function GrowthPlans({ country }: GrowthPlansProps) {
                 role="radio"
                 aria-checked={billingCycle === cycle}
                 onClick={() => setBillingCycle(cycle)}
-                className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
+                className={`flex items-center gap-2 px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
                   billingCycle === cycle ? "bg-ink text-white" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {cycle === "monthly" ? "Monthly" : "Yearly"}
                 {cycle === "yearly" && (
-                  <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-ink">
+                  <span className="bg-primary px-2 py-0.5 text-xs font-semibold text-ink">
                     Save 20%
                   </span>
                 )}
@@ -261,12 +261,12 @@ export function GrowthPlans({ country }: GrowthPlansProps) {
             return (
               <article
                 key={plan.id}
-                className={`flex flex-col rounded-[22px] p-7 ${dark ? "bg-ink text-white" : "bg-stock text-ink"}`}
+                className={`flex flex-col p-7 ${dark ? "bg-ink text-white" : "bg-stock text-ink"}`}
               >
                 <div className="flex min-h-[1.75rem] items-start justify-between gap-3">
                   <h2 className="type-title text-[1.6rem]">{plan.name}</h2>
                   {plan.badge && (
-                    <span className={`rounded-full px-3 py-1 text-xs font-semibold ${dark ? "bg-primary text-ink" : "bg-white text-ink"}`}>
+                    <span className={` px-3 py-1 text-xs font-semibold ${dark ? "bg-primary text-ink" : "bg-white text-ink"}`}>
                       {plan.badge}
                     </span>
                   )}
@@ -333,7 +333,7 @@ export function GrowthPlans({ country }: GrowthPlansProps) {
       <section className="bg-stock py-20 lg:py-28">
         <div className="shell">
           <SectionIntro title="Compare plans side by side" />
-          <div className="mt-12 overflow-x-auto rounded-[22px] bg-white">
+          <div className="mt-12 overflow-x-auto bg-white">
             <table className="w-full min-w-[40rem] text-left text-[0.975rem]">
               <thead>
                 <tr>
@@ -393,7 +393,7 @@ export function GrowthPlans({ country }: GrowthPlansProps) {
       <section className="bg-white pb-16 lg:pb-24">
         <div className="shell">
           <div className="crop-marks text-ink">
-            <div className="flex flex-col gap-10 rounded-[6px] bg-primary px-6 py-14 sm:px-12 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-20">
+            <div className="flex flex-col gap-10 bg-primary px-6 py-14 sm:px-12 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-20">
               <div className="max-w-2xl">
                 <h2 className="type-display text-[clamp(2.5rem,5.2vw,4.75rem)]">
                   Start free, grow at your own pace

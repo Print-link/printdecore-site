@@ -69,7 +69,7 @@ export function EarnWithUsSection({ country }: EarnWithUsSectionProps) {
           {tiles.map((t) => (
             <article
               key={t.id}
-              className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-[28px] bg-ink p-7 text-white sm:p-9 ${t.className}`}
+              className={`group relative isolate flex flex-col justify-end overflow-hidden bg-ink p-7 text-white sm:p-9 ${t.className}`}
             >
               <img
                 src={t.image}

@@ -83,7 +83,7 @@ export function Team({ country: _country }: TeamProps) {
               <article key={member.name}>
                 <div
                   aria-hidden
-                  className={`flex aspect-[5/4] items-end rounded-[22px] p-6 ${
+                  className={`flex aspect-[5/4] items-end p-6 ${
                     i % 3 === 0 ? "bg-primary" : i % 3 === 1 ? "bg-ink text-white" : "bg-stock"
                   }`}
                 >

@@ -16,7 +16,7 @@ export function CTASection({ country }: CTASectionProps) {
     <section className="bg-white py-16 lg:py-24">
       <div className="shell">
         <div className="crop-marks text-ink">
-          <div className="grid grid-cols-1 gap-10 rounded-[6px] bg-primary px-6 py-14 sm:px-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-24">
+          <div className="grid grid-cols-1 gap-10 bg-primary px-6 py-14 sm:px-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-24">
             <h2 className="type-display text-[clamp(2.5rem,5.6vw,5.25rem)] lg:col-span-7">
               Be first in line when we open in {firstCity}
             </h2>

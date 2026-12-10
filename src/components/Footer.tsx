@@ -84,7 +84,7 @@ export function Footer({ country }: FooterProps) {
                 <a
                   key={social.name}
                   href={social.href}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white/70 ring-1 ring-white/20 transition-colors hover:bg-primary hover:text-ink hover:ring-primary"
+                  className="flex h-10 w-10 items-center justify-center text-xs font-bold text-white/70 ring-1 ring-white/20 transition-colors hover:bg-primary hover:text-ink hover:ring-primary"
                   aria-label={social.name}
                 >
                   {social.icon}
@@ -127,7 +127,7 @@ export function Footer({ country }: FooterProps) {
                 <a
                   key={city.code}
                   href={`/${country.locale}/cities/${city.code}`}
-                  className="rounded-full px-4 py-2 text-sm text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white hover:text-ink"
+                  className="px-4 py-2 text-sm text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white hover:text-ink"
                 >
                   {city.name}
                 </a>

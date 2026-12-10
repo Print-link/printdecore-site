@@ -48,20 +48,21 @@ export function HeroSection({ country }: HeroSectionProps) {
         {/* Copy column */}
         <div className="flex flex-col lg:col-span-7 lg:pr-6">
           <PressHeadline
-            lines={["Your print", "shop,", "delivered."]}
-            className="text-[clamp(3.1rem,8.2vw,8.25rem)]"
+            lines={["Order prints", "from shops", "near you."]}
+            className="text-[clamp(2.9rem,5.9vw,6.5rem)]"
           />
 
           <p className="type-lede mt-8 max-w-[34rem] sm:text-[1.3rem]">
-            Upload a file, compare prices from verified print shops near you,
-            and get your prints delivered across {cities}.
+            Upload your file, compare prices from verified print shops in{" "}
+            {cities}, and get your prints delivered. The shop only gets paid
+            once you're happy with the job.
           </p>
 
           <div className="mt-10 max-w-xl">
             <p className="mb-4 flex items-center gap-2.5 text-[0.95rem] font-medium text-ink">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping bg-emerald-500 opacity-60 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2.5 w-2.5 bg-emerald-500" />
               </span>
               Opening soon in {country.name}. Get early access.
             </p>
@@ -76,7 +77,7 @@ export function HeroSection({ country }: HeroSectionProps) {
         {/* Photo panel */}
         <div className="lg:col-span-5">
           <div
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-stock sm:aspect-[5/4] lg:aspect-[4/5] lg:h-full lg:max-h-[46rem]"
+            className="relative aspect-[4/5] w-full overflow-hidden bg-stock sm:aspect-[5/4] lg:aspect-[4/5] lg:h-full lg:max-h-[46rem]"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
@@ -94,7 +95,7 @@ export function HeroSection({ country }: HeroSectionProps) {
             </AnimatePresence>
 
             {/* Job ticket */}
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white p-5 shadow-[0_20px_50px_-20px_rgba(20,26,38,0.5)] sm:inset-x-5 sm:bottom-5">
+            <div className="absolute inset-x-4 bottom-4 bg-white p-5 shadow-[0_20px_50px_-20px_rgba(20,26,38,0.5)] sm:inset-x-5 sm:bottom-5">
               <div className="flex items-start justify-between gap-4">
                 <div aria-live="polite">
                   <p className="text-sm text-ink-muted">You can order</p>
@@ -114,10 +115,10 @@ export function HeroSection({ country }: HeroSectionProps) {
                     onClick={() => setIndex(i)}
                     className="group relative h-6 flex-1"
                   >
-                    <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-stock-deep">
+                    <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden bg-stock-deep">
                       <span
                         key={`${p.id}-${i === index}-${paused}`}
-                        className="block h-full origin-left rounded-full bg-ink"
+                        className="block h-full origin-left bg-ink"
                         style={{
                           transform:
                             i < index ? "scaleX(1)" : i === index && (reduce || paused) ? "scaleX(1)" : "scaleX(0)",

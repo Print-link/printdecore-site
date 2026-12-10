@@ -74,7 +74,7 @@ export function About({ setCurrentPage: _setCurrentPage, country }: AboutProps) 
             {products.map((p) => (
               <article
                 key={p.title}
-                className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[28px] bg-ink p-7 text-white sm:p-9"
+                className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden bg-ink p-7 text-white sm:p-9"
               >
                 <img
                   src={p.image}

@@ -127,11 +127,11 @@ export function OnboardRedirectGateV2(_props: GateProps) {
         {liveStatus}
       </div>
 
-      <div className="relative mx-auto max-w-[86rem] rounded-[22px] bg-ink p-5 pr-14 text-white shadow-[0_24px_60px_-20px_rgba(20,26,38,0.6)] sm:p-6 sm:pr-16">
+      <div className="relative mx-auto max-w-[86rem] bg-ink p-5 pr-14 text-white shadow-[0_24px_60px_-20px_rgba(20,26,38,0.6)] sm:p-6 sm:pr-16">
         <button
           aria-label="Dismiss"
           onClick={handleDismiss}
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center text-white/70 transition-colors hover:bg-white/10 hover:text-white"
         >
           <X className="h-5 w-5" />
         </button>
@@ -172,12 +172,12 @@ export function OnboardRedirectGateV2(_props: GateProps) {
               className="flex items-center gap-3 text-left text-sm text-white/70"
             >
               <span
-                className={`flex h-7 w-12 flex-shrink-0 items-center rounded-full p-1 transition-colors ${
+                className={`flex h-7 w-12 flex-shrink-0 items-center p-1 transition-colors ${
                   alwaysRedirect ? "bg-primary" : "bg-white/20"
                 }`}
               >
                 <span
-                  className={`h-5 w-5 rounded-full bg-white transition-transform ${
+                  className={`h-5 w-5 bg-white transition-transform ${
                     alwaysRedirect ? "translate-x-5" : "translate-x-0"
                   }`}
                 />

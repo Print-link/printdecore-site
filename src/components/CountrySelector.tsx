@@ -50,7 +50,7 @@ export function CountrySelector({
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 rounded-full px-3.5 py-2.5 text-sm font-medium transition-colors ${
+        className={`flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium transition-colors ${
           tone === "dark"
             ? "text-white/80 ring-1 ring-white/20 hover:bg-white/10"
             : "text-ink-soft hover:bg-stock"
@@ -62,7 +62,7 @@ export function CountrySelector({
         <CountryFlag
           countryCode={currentCountry.code}
           size={20}
-          className="flex-shrink-0 rounded-[3px]"
+          className="flex-shrink-0"
           title={currentCountry.name}
         />
         <span>{currentCountry.name}</span>
@@ -74,7 +74,7 @@ export function CountrySelector({
       {isOpen && (
         <div
           role="listbox"
-          className={`absolute z-50 w-64 rounded-2xl bg-white p-2 text-ink shadow-[0_24px_60px_-20px_rgba(20,26,38,0.35)] ring-1 ring-stock-deep ${
+          className={`absolute z-50 w-64 bg-white p-2 text-ink shadow-[0_24px_60px_-20px_rgba(20,26,38,0.35)] ring-1 ring-stock-deep ${
             placement === "up" ? "bottom-full mb-3 left-0" : "top-full mt-3 right-0"
           }`}
         >
@@ -89,14 +89,14 @@ export function CountrySelector({
                   onCountryChange(country);
                   setIsOpen(false);
                 }}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[0.95rem] transition-colors ${
+                className={`flex w-full items-center gap-3 px-3 py-3 text-left text-[0.95rem] transition-colors ${
                   active ? "bg-stock font-semibold" : "hover:bg-stock"
                 }`}
               >
                 <CountryFlag
                   countryCode={country.code}
                   size={22}
-                  className="flex-shrink-0 rounded-[3px]"
+                  className="flex-shrink-0"
                   title={country.name}
                 />
                 <span className="flex-1">{country.name}</span>

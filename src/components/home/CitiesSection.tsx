@@ -33,7 +33,7 @@ export function CitiesSection({ country }: CitiesSectionProps) {
             <li key={city.code} className="border-t border-stock-deep">
               <Link
                 to={`/${country.locale}/cities/${city.code}`}
-                className="group -mx-5 flex items-center justify-between gap-6 rounded-[18px] px-5 py-6 transition-colors hover:bg-primary sm:py-8"
+                className="group -mx-5 flex items-center justify-between gap-6 px-5 py-6 transition-colors hover:bg-primary sm:py-8"
               >
                 <span className="min-w-0">
                   <span className="type-display block text-[clamp(2.5rem,7vw,5.5rem)]">
@@ -45,7 +45,7 @@ export function CitiesSection({ country }: CitiesSectionProps) {
                     </span>
                   )}
                 </span>
-                <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-stock transition-colors group-hover:bg-ink group-hover:text-white sm:h-16 sm:w-16">
+                <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center bg-stock transition-colors group-hover:bg-ink group-hover:text-white sm:h-16 sm:w-16">
                   <ArrowRight className="h-6 w-6" />
                 </span>
               </Link>

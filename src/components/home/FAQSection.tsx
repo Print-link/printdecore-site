@@ -75,7 +75,7 @@ function FAQItem({
 						{faq.question}
 					</span>
 					<span
-						className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
+						className={`flex h-10 w-10 flex-shrink-0 items-center justify-center transition-colors ${
 							isOpen ? "bg-ink text-white" : "bg-stock text-ink"
 						}`}
 					>
