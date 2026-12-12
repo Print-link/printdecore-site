@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { BellRing, ChevronDown, Store } from "lucide-react";
-import { WaitlistModal } from "./WaitlistModal";
+import { ChevronDown, Printer, Store } from "lucide-react";
+import { CUSTOMER_APP_URL } from "../config/links";
 
 interface RegisterDropdownProps {
   countryLocale: string;
@@ -20,7 +20,6 @@ export function RegisterDropdown({
   block = false,
 }: RegisterDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [showWaitlist, setShowWaitlist] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -47,13 +46,13 @@ export function RegisterDropdown({
 
   const options = [
     {
-      id: "join-waitlist",
-      Icon: BellRing,
+      id: "order-prints",
+      Icon: Printer,
       title: "Order prints",
-      description: "Join the waitlist and get early access when we open in your city.",
+      description: "Find a shop near you, compare prices and order in minutes.",
       onSelect: () => {
         setIsOpen(false);
-        setShowWaitlist(true);
+        window.location.href = CUSTOMER_APP_URL;
       },
     },
     {
@@ -109,11 +108,6 @@ export function RegisterDropdown({
           ))}
         </div>
       )}
-      <WaitlistModal
-        isOpen={showWaitlist}
-        onClose={() => setShowWaitlist(false)}
-        country={countryLocale.toUpperCase()}
-      />
     </div>
   );
 }

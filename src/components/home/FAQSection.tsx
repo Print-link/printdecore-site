@@ -28,7 +28,7 @@ const faqs = [
 	{
 		question: "Is my payment secure?",
 		answer:
-			"Absolutely. We use an escrow payment system powered by Paystack. Your payment is held securely until you confirm delivery and satisfaction. If there's an issue, our support team will resolve it.",
+			"Yes. You pay through Paystack with mobile money or card, and the money goes to the shop's verified payout account. Your card and wallet details go to Paystack, never to the shop or to us. If a shop turns your order down before printing starts, you're refunded automatically.",
 	},
 	{
 		question: "Which countries do you operate in?",
@@ -38,7 +38,7 @@ const faqs = [
 	{
 		question: "How do I become a print vendor?",
 		answer:
-			"Joining is free and simple. Sign up through our vendor portal, submit your business details for verification, and start receiving orders from customers in your area. You'll get access to our management dashboard, analytics, and weekly payouts.",
+			"Joining is free and simple. Sign up through our vendor portal, submit your business details for verification, and start receiving orders from customers in your area. You'll get access to our management dashboard, analytics, and payouts to your bank or mobile money account through Paystack.",
 	},
 	{
 		question: "What file formats do you accept?",
@@ -48,7 +48,7 @@ const faqs = [
 	{
 		question: "What if I'm not satisfied with my print?",
 		answer:
-			"Customer satisfaction is our priority. If your prints don't meet the agreed specifications, you can raise a dispute through the platform. Our escrow system ensures you're protected, and our support team will help resolve any issues.",
+			"Message the shop from your order first; most problems are fixed fastest that way. If that doesn't sort it out, contact our support team and we'll work it through with the shop.",
 	},
 ];
 

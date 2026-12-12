@@ -28,9 +28,9 @@ const PAYOUT_STEPS = [
       "They find your shop on Printdecore, upload their design and pay through Paystack.",
   },
   {
-    title: "The payment is held",
+    title: "Paystack takes the payment",
     description:
-      "Paystack processes the payment and your commission is worked out automatically from your plan.",
+      "Paystack processes the payment and splits off your commission automatically, based on your plan.",
   },
   {
     title: "You print the job",
@@ -66,9 +66,9 @@ const FEATURES = [
       "Follow every order, commission deduction and payout from your vendor dashboard, with full history.",
   },
   {
-    title: "Escrow protection",
+    title: "Refunds handled for you",
     description:
-      "Customer payments are held in escrow and released when the order is fulfilled, which protects both sides.",
+      "If you turn down a paid order before you start printing, the customer is refunded automatically.",
   },
   {
     title: "Commission ledger",

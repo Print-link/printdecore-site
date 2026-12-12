@@ -9,9 +9,9 @@
 import { HeroSection } from "./home/HeroSection";
 import { ProductTour } from "./home/ProductTour";
 import { AIQuoteSection } from "./home/AIQuoteSection";
+import { AppScreensSection } from "./home/AppScreensSection";
 import { ServicesPicker } from "./home/ServicesPicker";
 import { ShopDashboardSection } from "./home/ShopDashboardSection";
-import { EscrowSection } from "./home/EscrowSection";
 import { EarnWithUsSection } from "./home/EarnWithUsSection";
 import { ResourcesSection } from "./home/ResourcesSection";
 import { CitiesSection } from "./home/CitiesSection";
@@ -28,9 +28,9 @@ export function SEOContentBlock({ country }: SEOContentBlockProps) {
     <>
       <HeroSection country={country} />
       <ProductTour />
+      <AppScreensSection />
       <AIQuoteSection />
       <ServicesPicker />
-      <EscrowSection />
       <EarnWithUsSection country={country} />
       <ShopDashboardSection country={country} />
       <CitiesSection country={country} />

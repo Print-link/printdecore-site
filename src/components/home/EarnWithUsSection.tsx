@@ -6,11 +6,10 @@
  */
 
 import { Reveal } from "../motion/Reveal";
-import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { type CountryConfig } from "../../config/countries";
-import { WaitlistModal } from "../WaitlistModal";
+import { CUSTOMER_APP_URL } from "../../config/links";
 import customerPay from "../../assets/optimized/customer-pay.webp";
 import wideFormatFloor from "../../assets/optimized/wide-format-floor.webp";
 import businessOwner from "../../assets/optimized/business-owner.webp";
@@ -21,24 +20,23 @@ interface EarnWithUsSectionProps {
 
 export function EarnWithUsSection({ country }: EarnWithUsSectionProps) {
   const navigate = useNavigate();
-  const [showWaitlist, setShowWaitlist] = useState(false);
 
   const tiles = [
     {
       id: "customers",
       title: "Order prints",
-      body: "Upload a file, compare shops and pay only when your prints are right.",
-      cta: "Join the waitlist",
+      body: "Upload a file, compare shops and pay securely with mobile money or card.",
+      cta: "Start ordering",
       image: customerPay,
       alt: "A customer paying for an order on his tablet",
-      onClick: () => setShowWaitlist(true),
+      onClick: () => (window.location.href = CUSTOMER_APP_URL),
       className: "lg:row-span-2 min-h-[30rem] lg:min-h-[44rem]",
       titleSize: "text-[clamp(2.4rem,4.4vw,4rem)]",
     },
     {
       id: "vendors",
       title: "Sell as a print shop",
-      body: "Get orders from customers nearby. Free to join, with weekly payouts.",
+      body: "Get orders from customers nearby. Free to join, with payouts straight to your bank or mobile money.",
       cta: "List your shop",
       image: wideFormatFloor,
       alt: "Wide-format printers on a print shop floor",
@@ -101,11 +99,6 @@ export function EarnWithUsSection({ country }: EarnWithUsSectionProps) {
         </div>
       </div>
 
-      <WaitlistModal
-        isOpen={showWaitlist}
-        onClose={() => setShowWaitlist(false)}
-        country={country.code}
-      />
     </section>
   );
 }

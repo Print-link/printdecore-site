@@ -1,11 +1,10 @@
-import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { type CountryConfig } from "../config/countries";
 import { PageHero, SectionIntro } from "../components/brand/PageHero";
 import { CitiesSection } from "../components/home/CitiesSection";
 import { CTASection } from "../components/home/CTASection";
-import { WaitlistModal } from "../components/WaitlistModal";
+import { CUSTOMER_APP_URL } from "../config/links";
 import bannerPrinter from "../assets/optimized/banner-printer.webp";
 import documentTray from "../assets/optimized/document-tray.webp";
 import dashboardScreen from "../assets/optimized/dashboard-screen.webp";
@@ -20,16 +19,15 @@ interface AboutProps {
 
 export function About({ setCurrentPage: _setCurrentPage, country }: AboutProps) {
   const navigate = useNavigate();
-  const [showWaitlist, setShowWaitlist] = useState(false);
 
   const products = [
     {
       title: "Print marketplace",
       body: "Browse verified print shops near you, compare prices and reviews, and place your order in one place.",
-      cta: "Join the waitlist",
+      cta: "Start ordering",
       image: bannerPrinter,
       alt: "A wide-format printer producing a banner",
-      onClick: () => setShowWaitlist(true),
+      onClick: () => (window.location.href = CUSTOMER_APP_URL),
     },
     {
       title: "Printdecore for business",
@@ -106,12 +104,6 @@ export function About({ setCurrentPage: _setCurrentPage, country }: AboutProps) 
         <CitiesSection country={country} />
       </div>
       <CTASection country={country} />
-
-      <WaitlistModal
-        isOpen={showWaitlist}
-        onClose={() => setShowWaitlist(false)}
-        country={country.code}
-      />
     </>
   );
 }

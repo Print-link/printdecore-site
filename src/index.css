@@ -255,3 +255,185 @@
     animation: float 3s ease-in-out infinite;
   }
 }
+
+/* ─── Hero video wall ───────────────────────────────────────────────── */
+
+/* The tilted plane the columns sit on; wider and taller than its frame so
+   the tilt never shows an edge */
+.chip-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  gap: 0.875rem;
+  width: 150%;
+  height: 170%;
+  transform: translate(-50%, -50%) perspective(2200px) rotateX(24deg) rotateZ(-14deg);
+  transform-origin: center;
+}
+@media (min-width: 1280px) {
+  .chip-plane {
+    gap: 1.125rem;
+    width: 130%;
+    height: 180%;
+    transform: translate(-46%, -50%) perspective(3200px) rotateX(20deg) rotateY(-11deg) rotateZ(-10deg);
+  }
+}
+
+/* Each column drifts one full copy of its tiles, then loops */
+@keyframes chip-drift-up {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+@keyframes chip-drift-down {
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.chip-col {
+  will-change: transform;
+  animation: chip-drift-up 120s linear infinite;
+}
+.chip-col-down {
+  animation-name: chip-drift-down;
+}
+
+.chip {
+  position: relative;
+  margin-bottom: 0.875rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #eef0f3;
+  box-shadow: inset 0 0 0 1px rgba(20, 26, 38, 0.06);
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Narrow tiles show just the item name on their label */
+.chip {
+  container-type: inline-size;
+}
+@container (max-width: 15rem) {
+  .chip-label > :last-child {
+    display: none;
+  }
+}
+.chip[data-shape="tall"] {
+  aspect-ratio: 3 / 4;
+}
+@media (min-width: 1024px) {
+  .chip {
+    margin-bottom: 1.125rem;
+    border-radius: 1.25rem;
+  }
+}
+.chip-still,
+.chip-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 700ms ease,
+    filter 700ms ease;
+}
+.chip-still {
+  opacity: 0.78;
+  filter: saturate(0.35) contrast(0.92) brightness(1.06);
+}
+.chip-video {
+  opacity: 0;
+}
+
+/* A tile that is playing: full colour, lifted, with its label */
+.chip[data-lit] {
+  z-index: 10;
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px #fbbd23,
+    0 30px 60px -24px rgba(20, 26, 38, 0.6);
+}
+.chip[data-lit] .chip-still,
+.chip[data-lit] .chip-video {
+  opacity: 1;
+  filter: none;
+}
+
+.chip-label {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  max-width: calc(100% - 1.2rem);
+  align-items: center;
+  gap: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 0.35rem 0.7rem 0.35rem 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -8px rgba(20, 26, 38, 0.45);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 400ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chip-label > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip[data-lit] .chip-label {
+  opacity: 1;
+  transform: none;
+  transition-delay: 250ms;
+}
+.chip-dot {
+  height: 0.45rem;
+  width: 0.45rem;
+  flex: none;
+  border-radius: 999px;
+  background: #fbbd23;
+  box-shadow: 0 0 0 3px rgba(251, 189, 35, 0.25);
+}
+
+/* Fades the wall's edges into the page */
+.chip-frame {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent),
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent),
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+@media (min-width: 1280px) {
+  .chip-frame {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent),
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, #000 36%);
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent),
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, #000 36%);
+  }
+}
+
+/* The headline's changing word */
+.swap-word {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-col {
+    animation: none;
+  }
+}

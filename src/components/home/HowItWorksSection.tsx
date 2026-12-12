@@ -26,7 +26,7 @@ const STEPS = [
   },
   {
     title: "Pick a print shop",
-    body: "Compare verified shops by price, distance and reviews. Your payment is held safely until the job is done.",
+    body: "Compare verified shops by price, distance and reviews, then pay securely through Paystack.",
     image: printShop,
     alt: "A professional print shop with production printers",
   },

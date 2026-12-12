@@ -1,188 +1,145 @@
 /**
  * Hero
  *
- * Centred headline whose words rise into place, one sentence, two actions,
- * then three phones showing the app. On load the phones rise in turn; as
- * the page scrolls, the outer two fan out and the centre one lifts.
+ * Words on the left, a living wall of print videos on the right, tilted in
+ * space and running off the edge of the page (below the words on phones).
+ * A few tiles play at a time; each one that wakes up is labelled with what
+ * is being printed, and the headline's word changes to match it:
+ * "Order flyers from shops near you", then mugs, banners, T-shirts…
  */
 
-import { useRef, useState } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { type CountryConfig } from "../../config/countries";
-import { EASE_OUT, Words } from "../motion/Reveal";
-import { Phone } from "../brand/Devices";
-import { WaitlistModal } from "../WaitlistModal";
-import customerPhone from "../../assets/optimized/customer-phone.webp";
-import stickerRolls from "../../assets/optimized/sticker-rolls.webp";
-import courier from "../../assets/optimized/courier.webp";
+import { EASE_OUT } from "../motion/Reveal";
+import { CUSTOMER_APP_URL } from "../../config/links";
+import { VideoChipWall } from "./VideoChipWall";
+import type { ReelClip } from "./heroReel";
 
 interface HeroSectionProps {
   country: CountryConfig;
 }
 
-function listCities(country: CountryConfig) {
-  const names = country.cities.slice(0, 3).map((c) => c.name);
-  if (names.length <= 1) return names[0] ?? country.name;
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+// function listCities(country: CountryConfig) {
+//   const names = country.cities.slice(0, 3).map((c) => c.name);
+//   if (names.length <= 1) return names[0] ?? country.name;
+//   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+// }
+
+const WIDE = "(min-width: 1280px)";
+
+function useWide() {
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(WIDE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE);
+    const on = () => setWide(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
+/** The headline word that rolls over to whatever the wall is showing */
+function SwapWord({ word, reduce }: { word: string; reduce: boolean }) {
+  return (
+    <span className="swap-word">
+      <AnimatePresence initial={false}>
+        <motion.span
+          key={word}
+          className="col-start-1 row-start-1 whitespace-nowrap"
+          initial={reduce ? { opacity: 0 } : { y: "125%" }}
+          animate={reduce ? { opacity: 1 } : { y: "0%" }}
+          exit={reduce ? { opacity: 0 } : { y: "-125%" }}
+          transition={{ duration: 0.7, ease: EASE_OUT }}
+        >
+          {word}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
 }
 
 export function HeroSection({ country }: HeroSectionProps) {
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
-  const [showWaitlist, setShowWaitlist] = useState(false);
+  const reduce = Boolean(useReducedMotion());
+  const wide = useWide();
+  const roomy = typeof window !== "undefined" && window.innerWidth >= 640;
+  const [word, setWord] = useState("prints");
 
-  const stage = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: stage,
-    offset: ["start end", "end start"],
-  });
-  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
-  const sideX = useTransform(p, [0.2, 0.7], [0, 46]);
-  const sideXNeg = useTransform(sideX, (v) => -v);
-  const sideRot = useTransform(p, [0.2, 0.7], [0, 3]);
-  const sideRotNeg = useTransform(sideRot, (v) => -v);
-  const centreY = useTransform(p, [0.2, 0.7], [0, -36]);
-
-  const rise = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 80 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 1.2, ease: EASE_OUT, delay },
-        };
+  // Hold each word long enough to read before the next one rolls in
+  const lastSwap = useRef(0);
+  const onFeature = (clip: ReelClip) => {
+    const now = performance.now();
+    if (now - lastSwap.current < 2600 || clip.word === word) return;
+    lastSwap.current = now;
+    setWord(clip.word);
+  };
 
   const fade = (delay: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.9, ease: EASE_OUT, delay },
-        };
+        initial: { opacity: 0, y: 24 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 1, ease: EASE_OUT, delay },
+      };
+
+  const wall = (
+    <motion.div
+      className="chip-frame absolute inset-0"
+      initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1.6, ease: EASE_OUT, delay: 0.3 }}
+    >
+      <VideoChipWall reduce={reduce} onFeature={onFeature} liveFrom={wide ? 0.34 : 0} columns={wide ? 7 : roomy ? 8 : 5} />
+    </motion.div>
+  );
 
   return (
     <section className="relative overflow-hidden bg-white">
-      {/* Soft warm light behind the phones */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[46%] h-[46rem] w-[72rem] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(251,189,35,0.22), rgba(251,189,35,0.06) 55%, transparent)",
-        }}
-      />
+      <div className="relative xl:flex xl:min-h-[min(calc(100svh-4.5rem),54rem)] xl:items-center">
+        {wide && <div className="absolute inset-y-0 right-0 w-[60%] 2xl:w-[62%]">{wall}</div>}
 
-      <div className="shell relative pt-16 text-center sm:pt-24 lg:pt-28">
-        <motion.p
-          {...fade(0)}
-          className="mx-auto inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.875rem] font-medium text-ink-soft shadow-[inset_0_0_0_1px_#E3E6EA]"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          Opening first in {listCities(country)}
-        </motion.p>
+        <div className="shell relative z-10 pt-10 sm:pt-16 xl:py-28">
+          <div className="max-w-[40rem] xl:max-w-[34rem] 2xl:max-w-[36rem]">
+            <h1 className="type-display text-[clamp(2.75rem,11vw,4rem)] text-ink leading-[1.02] sm:text-[4.25rem] xl:text-[clamp(3.75rem,4.9vw,4.6rem)]">
+              <motion.span {...fade(0.1)} className="block">
+                Order
+              </motion.span>
+              <motion.span {...fade(0.2)} className="block">
+                <SwapWord word={word} reduce={reduce} />
+              </motion.span>
+              <motion.span {...fade(0.3)} className="block text-balance sm:whitespace-nowrap">
+                from shops near you
+              </motion.span>
+            </h1>
 
-        <Words
-          as="h1"
-          immediate
-          delay={0.15}
-          text="Order prints from shops near you"
-          className="type-display mx-auto mt-6 max-w-[14ch] text-balance text-[clamp(2.75rem,6.6vw,5.75rem)] text-ink"
-        />
+            <motion.p
+              {...fade(0.5)}
+              className="mt-7 max-w-[30rem] text-[1.125rem] leading-relaxed text-ink-muted sm:text-[1.1875rem]"
+            >
+              Upload your file, compare prices from verified print shops and get
+              it delivered. Pay safely with mobile money or card.
+            </motion.p>
 
-        <motion.p
-          {...fade(0.55)}
-          className="mx-auto mt-6 max-w-[38rem] text-[1.125rem] leading-relaxed text-ink-muted sm:text-[1.25rem]"
-        >
-          Upload your file, compare prices from verified print shops and get
-          it delivered. You only pay the shop once you're happy with the job.
-        </motion.p>
+            <motion.div {...fade(0.65)} className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href={CUSTOMER_APP_URL} className="btn btn-ink w-full sm:w-auto">
+                Start ordering
+              </a>
+              <button
+                onClick={() => navigate(`/${country.locale}/vendors`)}
+                className="btn btn-soft w-full sm:w-auto"
+              >
+                List your print shop
+              </button>
+            </motion.div>
+          </div>
+        </div>
 
-        <motion.div
-          {...fade(0.7)}
-          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-        >
-          <button
-            onClick={() => setShowWaitlist(true)}
-            className="btn btn-ink w-full sm:w-auto"
-          >
-            Join the waitlist
-          </button>
-          <button
-            onClick={() => navigate(`/${country.locale}/vendors`)}
-            className="btn btn-soft w-full sm:w-auto"
-          >
-            List your print shop
-          </button>
-        </motion.div>
+        {!wide && <div className="relative mt-6 h-[28rem] sm:mt-10 sm:h-[36rem] lg:h-[40rem]">{wall}</div>}
       </div>
 
-      {/* Phones */}
-      <div
-        ref={stage}
-        className="relative mx-auto mt-16 flex h-[30rem] max-w-[64rem] items-start justify-center sm:mt-20 sm:h-[38rem] lg:h-[44rem]"
-      >
-        <motion.div
-          className="absolute top-16 w-[44%] max-w-[15rem] sm:top-20 sm:w-[30%] sm:max-w-[17rem]"
-          style={{ x: reduce ? 0 : sideXNeg, rotate: reduce ? -6 : sideRotNeg, left: "8%" }}
-        >
-          <motion.div {...rise(0.75)} style={{ rotate: -6 }}>
-            <Phone
-              shot="categories"
-              fallback={stickerRolls}
-              alt="Print categories in the Printdecore app"
-              className="w-full"
-            />
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="absolute right-[8%] top-16 w-[44%] max-w-[15rem] sm:top-20 sm:w-[30%] sm:max-w-[17rem]"
-          style={{ x: reduce ? 0 : sideX, rotate: reduce ? 6 : sideRot }}
-        >
-          <motion.div {...rise(0.9)} style={{ rotate: 6 }}>
-            <Phone
-              shot="shop"
-              fallback={courier}
-              alt="Print shops in the Printdecore app"
-              className="w-full"
-            />
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="relative z-10 w-[56%] max-w-[18.5rem] sm:w-[34%] sm:max-w-[20rem]"
-          style={{ y: reduce ? 0 : centreY }}
-        >
-          <motion.div {...rise(0.6)}>
-            <Phone
-              shot="home"
-              fallback={customerPhone}
-              alt="The Printdecore app home screen"
-              className="w-full"
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Fade the phones into the next section */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-gradient-to-b from-transparent to-white"
-        />
-      </div>
-
-      <WaitlistModal
-        isOpen={showWaitlist}
-        onClose={() => setShowWaitlist(false)}
-        country={country.code}
-      />
     </section>
   );
 }
