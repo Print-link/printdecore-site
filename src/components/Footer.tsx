@@ -40,10 +40,10 @@ const footerLinks = {
     // { label: "Status", href: "#" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "#privacy" },
-    { label: "Terms of Service", href: "#terms" },
-    { label: "Cookie Policy", href: "#" },
-    { label: "Refund Policy", href: "#" },
+    { label: "Privacy Policy", href: "{{locale}}/privacy" },
+    { label: "Terms of Service", href: "{{locale}}/terms" },
+    { label: "Cookie Policy", href: "{{locale}}/privacy#cookies" },
+    { label: "Refund Policy", href: "{{locale}}/refunds" },
   ],
 };
 

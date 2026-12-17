@@ -13,7 +13,10 @@ interface SEOHeadProps {
     | "commission-payouts"
     | "growth-plans"
     | "contact"
-    | "blog";
+    | "blog"
+    | "privacy"
+    | "terms"
+    | "refunds";
   canonical?: string;
 }
 
@@ -70,6 +73,25 @@ export function SEOHead({
             "local print vendors",
           ],
         };
+      case "privacy":
+        return {
+          title: "Privacy Policy | Printdecore",
+          description:
+            "What Printdecore collects, why we need it, who sees it and how to delete your account.",
+          keywords: ["printdecore privacy policy", "delete printdecore account"],
+        };
+      case "terms":
+        return {
+          title: "Terms of Service | Printdecore",
+          description: "The agreement between you and Printdecore when you order printing through us.",
+          keywords: ["printdecore terms of service"],
+        };
+      case "refunds":
+        return {
+          title: "Refund Policy | Printdecore",
+          description: "When you can cancel a Printdecore order, when you get your money back and how to report a problem.",
+          keywords: ["printdecore refund policy", "cancel print order"],
+        };
       default:
         return {
           title: baseTitle,
@@ -85,8 +107,10 @@ export function SEOHead({
   };
 
   const seo = getPageSEO();
+  const legal = page === "privacy" || page === "terms" || page === "refunds";
   const currentUrl =
     canonical ||
+    (legal ? `https://printdecore.com/${country.locale}/${page}` : undefined) ||
     `https://printdecore.com${city ? `/${country.locale}/cities/${city.code}` : `/${country.locale}`}`;
 
   return (

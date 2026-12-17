@@ -15,6 +15,9 @@ import { GrowthPlans } from "./pages/GrowthPlans";
 import { Contact } from "./pages/Contact";
 import { Blog } from "./pages/Blog";
 import { Team } from "./pages/Team";
+import { Privacy } from "./pages/Privacy";
+import { Terms } from "./pages/Terms";
+import { Refunds } from "./pages/Refunds";
 import { SEOContentBlock } from "./components/SEOContentBlock";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -37,7 +40,10 @@ type Page =
   | "commission-payouts"
   | "growth-plans"
   | "contact"
-  | "blog";
+  | "blog"
+  | "privacy"
+  | "terms"
+  | "refunds";
 
 function AppContent() {
   const navigate = useNavigate();
@@ -50,6 +56,9 @@ function AppContent() {
   const getCurrentPage = (): Page => {
     const path = location.pathname;
     if (path.includes("/blog")) return "blog";
+    if (path.includes("/privacy")) return "privacy";
+    if (path.includes("/terms")) return "terms";
+    if (path.includes("/refunds")) return "refunds";
     if (path.includes("/contact")) return "contact";
     if (path.includes("/commission-payouts")) return "commission-payouts";
     if (path.includes("/growth-plans")) return "growth-plans";
@@ -76,6 +85,9 @@ function AppContent() {
       "growth-plans": `/${locale}/growth-plans`,
       contact: `/${locale}/contact`,
       blog: `/${locale}/blog`,
+      privacy: `/${locale}/privacy`,
+      terms: `/${locale}/terms`,
+      refunds: `/${locale}/refunds`,
     };
     navigate(routes[page]);
     setIsMenuOpen(false);
@@ -128,6 +140,12 @@ function AppContent() {
         return <Contact country={country} />;
       case "blog":
         return <Blog country={country} />;
+      case "privacy":
+        return <Privacy />;
+      case "terms":
+        return <Terms country={country} />;
+      case "refunds":
+        return <Refunds />;
       default:
         return <SEOContentBlock country={country} />;
     }
@@ -174,6 +192,15 @@ function App() {
           element={<Navigate to={`/${getDefaultCountry().locale}`} replace />}
         />
 
+        {/* Short addresses for the policies, used in the app stores */}
+        {["privacy", "terms", "refunds"].map((page) => (
+          <Route
+            key={page}
+            path={`/${page}`}
+            element={<Navigate to={`/${getDefaultCountry().locale}/${page}`} replace />}
+          />
+        ))}
+
         {/* Country-based routes */}
         <Route path="/:locale" element={<AppContent />} />
         <Route path="/:locale/vendors" element={<AppContent />} />
@@ -184,6 +211,9 @@ function App() {
         <Route path="/:locale/growth-plans" element={<AppContent />} />
         <Route path="/:locale/contact" element={<AppContent />} />
         <Route path="/:locale/blog" element={<AppContent />} />
+        <Route path="/:locale/privacy" element={<AppContent />} />
+        <Route path="/:locale/terms" element={<AppContent />} />
+        <Route path="/:locale/refunds" element={<AppContent />} />
 
         {/* City-specific routes (like Bolt's /en-gh/cities/accra/) */}
         <Route path="/:locale/cities/:city" element={<AppContent />} />

@@ -16,13 +16,13 @@ export function HowItWorksFooter() {
           <div className="pt-24 sm:pt-28 lg:pt-32 flex flex-col items-center gap-8">
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             <a
-              href="#privacy"
+              href="/privacy"
               className="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-sm"
             >
               Privacy Policy
             </a>
             <a
-              href="#terms"
+              href="/terms"
               className="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-sm"
             >
               Terms of Service

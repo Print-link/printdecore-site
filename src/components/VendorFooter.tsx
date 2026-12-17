@@ -13,13 +13,13 @@ export function VendorFooter() {
         </div>
         <div className="md:ml-auto flex gap-8 pt-20 md:pt-0">
           <a
-            href="#terms"
+            href="/terms"
             className="text-sm text-[#6b6659] dark:text-gray-400 hover:text-primary transition-colors"
           >
             Terms
           </a>
           <a
-            href="#privacy"
+            href="/privacy"
             className="text-sm text-[#6b6659] dark:text-gray-400 hover:text-primary transition-colors"
           >
             Privacy

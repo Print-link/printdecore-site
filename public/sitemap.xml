@@ -136,4 +136,25 @@
     <changefreq>quarterly</changefreq>
     <priority>0.5</priority>
   </url>
+  
+  <url>
+    <loc>https://printdecore.com/en-gh/privacy</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+  <url>
+    <loc>https://printdecore.com/en-gh/terms</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+  <url>
+    <loc>https://printdecore.com/en-gh/refunds</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
