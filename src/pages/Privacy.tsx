@@ -12,7 +12,7 @@ const summary = [
   { title: "We don't sell your data", text: "We don't show third-party ads or track you across other apps and websites." },
   { title: "Shops see what they need", text: "A print shop gets your contact details only once it has your order." },
   { title: "Paystack handles payment", text: "We never see or store your full card number or PIN." },
-  { title: "You're in control", text: "Ask us to correct, copy or delete your data at any time." },
+  { title: "You're in control", text: "Delete your account yourself, or ask us to correct or copy your data." },
 ];
 
 const sections: LegalSection[] = [
@@ -128,10 +128,14 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The Print Assistant is an AI. To answer you, it sends your messages, what you attach, and relevant details of your request to our
-          AI provider (OpenAI or Anthropic), which processes them for us. Our team, and the shop if you're using a shop's assistant, may
-          read the chat to help with your request.
+          The Print Assistant is an AI. To answer you, it sends your messages and what you attach to our AI provider (OpenAI or Anthropic),
+          which processes them for us. If you're signed in, it can also send your first name, phone number and recent orders and requests.
         </p>
+        <p>
+          The mobile app asks for your permission before your first message. You can turn this off at any time on the Account screen, and
+          nothing more is sent unless you allow it again.
+        </p>
+        <p>Our team, and the shop if you're using a shop's assistant, may read the chat to help with your request.</p>
         <p>Please don't share passwords, card details or sensitive personal information in the chat. You can always order without the assistant.</p>
       </>
     ),
@@ -170,12 +174,20 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          To delete your account, email {mail} from the address on your account with the subject "Delete my account". We may ask you to
-          confirm it's you, and we'll finish within 30 days.
+          You can delete your account yourself. Open Account in the mobile app or on the web, choose "Delete account" and confirm. It
+          happens straight away and can't be undone. Orders in progress need to be completed or cancelled first.
         </p>
         <p>
-          We delete your profile, saved location, notification tokens, Print Assistant chats and uploaded files. We keep payment and order
-          records where the law requires them. Orders in progress need to be completed or cancelled first.
+          We delete your name, email, phone number, password, saved location, notification tokens, chats, messages, written reviews and
+          uploaded files. Files can take a little longer to clear from our storage. You're signed out everywhere.
+        </p>
+        <p>
+          We keep order and payment records, and your star ratings, without your name or contact details. Paystack keeps its own payment
+          records.
+        </p>
+        <p>
+          Can't sign in? Email {mail} from the address on your account with the subject "Delete my account". We may ask you to confirm
+          it's you, and we'll finish within 30 days.
         </p>
       </>
     ),
