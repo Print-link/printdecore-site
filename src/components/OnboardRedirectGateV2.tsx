@@ -39,7 +39,7 @@ export function OnboardRedirectGateV2(_props: GateProps) {
     const dismissed = sessionStorage.getItem(DISMISS_KEY);
     return dismissed !== 'true';
   });
-  const [alwaysRedirect, setAlwaysRedirect] = useState<boolean>(() => 
+  const [alwaysRedirect, setAlwaysRedirect] = useState<boolean>(() =>
     typeof window !== 'undefined' ? getBooleanCookie(ALWAYS_COOKIE, false) : false
   );
   const [liveStatus, setLiveStatus] = useState<string>("");
@@ -127,11 +127,11 @@ export function OnboardRedirectGateV2(_props: GateProps) {
         {liveStatus}
       </div>
 
-      <div className="relative mx-auto max-w-[86rem] rounded-[22px] bg-ink p-5 pr-14 text-white shadow-[0_24px_60px_-20px_rgba(20,26,38,0.6)] sm:p-6 sm:pr-16">
+      <div className="relative mx-auto max-w-[86rem] rounded-[22px] bg-white p-5 pr-14 text-ink ring-1 ring-ink/5 shadow-[0_24px_60px_-20px_rgba(20,26,38,0.45)] sm:p-6 sm:pr-16">
         <button
           aria-label="Dismiss"
           onClick={handleDismiss}
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink"
         >
           <X className="h-5 w-5" />
         </button>
@@ -141,7 +141,7 @@ export function OnboardRedirectGateV2(_props: GateProps) {
             <p className="type-title text-[1.2rem]">
               Find trusted print shops near you
             </p>
-            <p className="mt-1 hidden text-[0.95rem] text-white/60 md:block">
+            <p className="mt-1 hidden text-[0.95rem] text-ink-muted md:block">
               Compare local printers and order online.
             </p>
           </div>
@@ -153,13 +153,13 @@ export function OnboardRedirectGateV2(_props: GateProps) {
               </button>
               <button
                 onClick={handleVendor}
-                className="btn btn-ghost !py-3 text-white hover:!bg-white/10"
+                className="btn btn-ghost !py-3"
               >
                 I run a print shop
               </button>
               <button
                 onClick={handleDismiss}
-                className="btn !py-3 text-white/70 hover:text-white"
+                className="btn !py-3 text-ink-muted hover:text-ink"
               >
                 Keep browsing
               </button>
@@ -169,17 +169,15 @@ export function OnboardRedirectGateV2(_props: GateProps) {
               role="switch"
               aria-checked={alwaysRedirect}
               onClick={toggleAlways}
-              className="flex items-center gap-3 text-left text-sm text-white/70"
+              className="flex items-center gap-3 whitespace-nowrap text-left text-sm text-ink-muted"
             >
               <span
-                className={`flex h-7 w-12 flex-shrink-0 items-center rounded-full p-1 transition-colors ${
-                  alwaysRedirect ? "bg-primary" : "bg-white/20"
-                }`}
+                className={`flex h-7 w-12 flex-shrink-0 items-center rounded-full p-1 transition-colors ${alwaysRedirect ? "bg-primary" : "bg-ink/15"
+                  }`}
               >
                 <span
-                  className={`h-5 w-5 rounded-full bg-white transition-transform ${
-                    alwaysRedirect ? "translate-x-5" : "translate-x-0"
-                  }`}
+                  className={`h-5 w-5 rounded-full bg-white transition-transform ${alwaysRedirect ? "translate-x-5" : "translate-x-0"
+                    }`}
                 />
               </span>
               Skip this next time
