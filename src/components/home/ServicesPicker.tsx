@@ -23,7 +23,7 @@ export function ServicesPicker() {
             If a print shop can make it, you can order it here
           </h2>
           <p className="type-lede mt-6 max-w-2xl">
-            Pick what you need, upload your file and choose between shops by
+            Pick what you need, upload your design and choose between shops by
             price, distance and reviews.
           </p>
         </Reveal>
@@ -53,9 +53,8 @@ export function ServicesPicker() {
                     <span className="flex items-center justify-between gap-6">
                       <span className="lg:type-title lg:text-[1.9rem]">{p.name}</span>
                       <ArrowUpRight
-                        className={`hidden h-7 w-7 flex-shrink-0 transition-transform lg:block ${
-                          selected ? "rotate-45 text-ink" : "text-stock-deep group-hover:text-ink-muted"
-                        }`}
+                        className={`hidden h-7 w-7 flex-shrink-0 transition-transform lg:block ${selected ? "rotate-45 text-ink" : "text-stock-deep group-hover:text-ink-muted"
+                          }`}
                       />
                     </span>
                     <AnimatePresence initial={false}>

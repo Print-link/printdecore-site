@@ -31,7 +31,7 @@ type NavItem =
   | { label: string; kind: "page"; page: Page };
 
 const NAV: NavItem[] = [
-  { label: "What we print", kind: "anchor", id: "services", fallback: "home" },
+  // { label: "What we print", kind: "anchor", id: "services", fallback: "home" },
   { label: "How it works", kind: "anchor", id: "how-it-works", fallback: "how-it-works" },
   { label: "Resources", kind: "anchor", id: "resources", fallback: "home" },
   { label: "For print shops", kind: "page", page: "vendors" },
@@ -71,65 +71,63 @@ export function Header({
   return (
     <header className="sticky top-0 z-50 w-full">
       <div
-        className={`mx-auto transition-[max-width,margin,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isScrolled && !isMenuOpen ? "max-w-[76rem] px-3 pt-3" : "max-w-full px-0 pt-0"
-        }`}
+        className={`mx-auto transition-[max-width,margin,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isScrolled && !isMenuOpen ? "max-w-[76rem] px-3 pt-3" : "max-w-full px-0 pt-0"
+          }`}
       >
-      <div
-        className={`transition-[background-color,box-shadow,border-radius] duration-500 ${
-          isScrolled && !isMenuOpen
+        <div
+          className={`transition-[background-color,box-shadow,border-radius] duration-500 ${isScrolled && !isMenuOpen
             ? "rounded-full bg-white/80 shadow-[0_10px_30px_-12px_rgba(20,26,38,0.25),0_0_0_1px_rgba(20,26,38,0.06)] backdrop-blur-xl backdrop-saturate-150"
             : "bg-white"
-        }`}
-      >
-      <div className={`flex items-center justify-between gap-6 transition-[height,padding] duration-500 ${isScrolled && !isMenuOpen ? "h-[60px] pl-5 pr-2 sm:pl-6" : "shell h-[72px]"}`}>
-        <button
-          onClick={() => {
-            setIsMenuOpen(false);
-            setCurrentPage("home");
-          }}
-          className="flex-shrink-0"
-          aria-label="Printdecore home"
+            }`}
         >
-          <img src={logoArt} alt="Printdecore" className="h-[30px] w-auto sm:h-[34px]" />
-        </button>
-
-        <nav
-          className="hidden xl:flex items-center gap-1"
-          aria-label="Main navigation"
-        >
-          {NAV.map((item) => (
+          <div className={`flex items-center justify-between gap-6 transition-[height,padding] duration-500 ${isScrolled && !isMenuOpen ? "h-[60px] pl-5 pr-2 sm:pl-6" : "shell h-[72px]"}`}>
             <button
-              key={item.label}
-              onClick={() => go(item)}
-              className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-stock hover:text-ink"
+              onClick={() => {
+                setIsMenuOpen(false);
+                setCurrentPage("home");
+              }}
+              className="flex-shrink-0"
+              aria-label="Printdecore home"
             >
-              {item.label}
+              <img src={logoArt} alt="Printdecore" className="h-[30px] w-auto sm:h-[34px]" />
             </button>
-          ))}
-        </nav>
 
-        <div className="hidden xl:flex items-center gap-2">
-          {country && onCountryChange && (
-            <CountrySelector
-              currentCountry={country}
-              onCountryChange={onCountryChange}
-            />
-          )}
-          {country && <RegisterDropdown countryLocale={country.locale} />}
+            <nav
+              className="hidden xl:flex items-center gap-1"
+              aria-label="Main navigation"
+            >
+              {NAV.map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => go(item)}
+                  className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-stock hover:text-ink"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+
+            <div className="hidden xl:flex items-center gap-2">
+              {country && onCountryChange && (
+                <CountrySelector
+                  currentCountry={country}
+                  onCountryChange={onCountryChange}
+                />
+              )}
+              {country && <RegisterDropdown countryLocale={country.locale} />}
+            </div>
+
+            <button
+              className="xl:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-stock"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+
         </div>
-
-        <button
-          className="xl:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-stock"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isMenuOpen}
-        >
-          {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </div>
-
-      </div>
       </div>
 
       {isMenuOpen && createPortal(
@@ -168,7 +166,7 @@ export function Header({
             </div>
           </div>
         </nav>
-      , document.body)}
+        , document.body)}
     </header>
   );
 }

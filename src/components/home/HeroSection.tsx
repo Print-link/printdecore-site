@@ -119,7 +119,7 @@ export function HeroSection({ country }: HeroSectionProps) {
               {...fade(0.5)}
               className="mt-7 max-w-[30rem] text-[1.125rem] leading-relaxed text-ink-muted sm:text-[1.1875rem]"
             >
-              Upload your file, compare prices from verified print shops and get
+              Upload your design, compare prices from verified print shops and get
               it delivered. Pay safely with mobile money or card.
             </motion.p>
 

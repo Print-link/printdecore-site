@@ -19,7 +19,7 @@ interface HowItWorksSectionProps {
 
 const STEPS = [
   {
-    title: "Upload your file",
+    title: "Upload your design",
     body: "Send a PDF, PNG, JPG, AI or PSD. Choose the size, paper and quantity, and see prices from shops near you straight away.",
     image: customerPhone,
     alt: "A customer placing a print order on her phone",
@@ -88,7 +88,7 @@ export function HowItWorksSection({ country }: HowItWorksSectionProps) {
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-28">
               <h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)]">
-                From file to doorstep in three steps
+                From design to doorstep in three steps
               </h2>
               <p className="type-lede mt-6 max-w-lg">
                 No queue at the shop counter and no driving across town to
