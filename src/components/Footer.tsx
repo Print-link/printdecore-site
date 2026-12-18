@@ -6,6 +6,7 @@
 
 import logoArt from "../assets/optimized/logo-wordmark-light.png";
 import { type CountryConfig } from "../config/countries";
+import { AppStoreBadge } from "./brand/AppStoreBadge";
 
 interface FooterProps {
   country?: CountryConfig;
@@ -79,7 +80,8 @@ export function Footer({ country }: FooterProps) {
               The marketplace for printing in Africa. We connect customers
               with verified local print shops and handle payment and delivery.
             </p>
-            <div className="mt-7 flex gap-2">
+            <AppStoreBadge tone="light" className="mt-7" />
+            <div className="mt-6 flex gap-2">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}

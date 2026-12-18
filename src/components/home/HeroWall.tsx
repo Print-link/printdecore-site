@@ -13,7 +13,8 @@ import { useNavigate } from "react-router-dom";
 import { EASE_OUT } from "../motion/Reveal";
 import { CUSTOMER_APP_URL } from "../../config/links";
 import { VideoGrid } from "./VideoGrid";
-import type { ReelClip } from "./heroReel";
+import { AppStoreBadge } from "../brand/AppStoreBadge";
+import { FEATURE_ORDER, type HeroCategory } from "./heroCategories";
 import type { HeroSectionProps } from "./HeroVideo";
 
 /** The headline word that rolls over to whatever the wall is showing */
@@ -47,9 +48,9 @@ function SwapWord({ word, reduce }: { word: string; reduce: boolean }) {
 export function HeroWall({ country }: HeroSectionProps) {
   const navigate = useNavigate();
   const reduce = Boolean(useReducedMotion());
-  // The grid's first feature is posters; start on its word so nothing swaps on load
-  const [word, setWord] = useState("posters");
-  const onFeature = (clip: ReelClip) => setWord(clip.word);
+  // Start on the grid's first category so nothing swaps on load
+  const [word, setWord] = useState(FEATURE_ORDER[0].word);
+  const onFeature = (category: HeroCategory) => setWord(category.word);
 
   // The grid drifts a little as the hero scrolls away
   const section = useRef<HTMLElement>(null);
@@ -108,6 +109,11 @@ export function HeroWall({ country }: HeroSectionProps) {
               <button onClick={() => navigate(`/${country.locale}/vendors`)} className="btn btn-soft">
                 List your print shop
               </button>
+            </motion.div>
+
+            <motion.div {...fade(0.8)} className="mt-6 flex items-center gap-4">
+              <AppStoreBadge />
+              <span className="text-sm text-ink-muted">Now on iPhone</span>
             </motion.div>
           </div>
         </div>

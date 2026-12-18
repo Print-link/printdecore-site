@@ -88,12 +88,12 @@ export function HowItWorksSection({ country }: HowItWorksSectionProps) {
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-28">
               <h2 className="type-headline text-[clamp(2.25rem,4.6vw,4.25rem)]">
-                From design to doorstep in three steps
+                Upload. Pick a shop. Get it delivered.
               </h2>
               <p className="type-lede mt-6 max-w-lg">
-                No queue at the shop counter and no driving across town to
-                compare prices.
-                {coverage ? ` Starting in ${coverage}.` : ""}
+                Print anything from your phone and have it brought to your
+                door. No queues, no running from shop to shop.
+                {coverage ? ` Now in ${coverage}.` : ""}
               </p>
 
               <div className="relative mt-12 hidden aspect-[5/4] overflow-hidden rounded-[28px] bg-stock-deep lg:block">

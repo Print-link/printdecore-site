@@ -1,6 +1,6 @@
 import { HeroSection } from "./home/HeroSection";
 import { AIQuoteSection } from "./home/AIQuoteSection";
-import { ResourcesSection } from "./home/ResourcesSection";
+// import { ResourcesSection } from "./home/ResourcesSection";
 import { CTASection } from "./home/CTASection";
 import { type CountryConfig } from "../config/countries";
 import { HowItWorksSection } from "./home/HowItWorksSection";
@@ -15,7 +15,7 @@ export function SEOContentBlock({ country }: SEOContentBlockProps) {
       <HeroSection country={country} />
       <HowItWorksSection country={country} />
       <AIQuoteSection />
-      <ResourcesSection country={country} />
+      {/* <ResourcesSection country={country} /> */}
       <CTASection country={country} />
       {/* <FAQSection /> */}
 

@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { CUSTOMER_APP_URL } from "../../config/links";
 import { Reveal } from "../motion/Reveal";
+import { AppStoreBadge } from "../brand/AppStoreBadge";
 import { Phone } from "../brand/Devices";
 import courier from "../../assets/optimized/courier.webp";
 
@@ -57,6 +58,10 @@ export function CTASection({ country }: CTASectionProps) {
                 >
                   List your print shop
                 </button>
+              </div>
+              <div className="mt-6 flex items-center gap-4">
+                <AppStoreBadge />
+                <span className="text-sm font-medium text-ink/70">Now on iPhone</span>
               </div>
             </div>
 
