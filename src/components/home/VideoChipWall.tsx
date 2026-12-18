@@ -30,8 +30,8 @@ interface Playing {
 
 interface VideoChipWallProps {
   reduce: boolean;
-  /** Called with the clip of each tile that wakes up */
-  onFeature?: (clip: ReelClip) => void;
+  /** Called with the clip of each tile that wakes up, and how long it plays (ms) */
+  onFeature?: (clip: ReelClip, ms: number) => void;
   /**
    * Where tiles may wake up, as a fraction of the wall's width from the left
    * (the part before it is faded out by the hero's mask).
@@ -51,8 +51,11 @@ export function VideoChipWall({ reduce, onFeature, liveFrom = 0, columns: count 
   const root = useRef<HTMLDivElement>(null);
   const playing = useRef(new Map<string, Playing>());
   const feature = useRef(onFeature);
-  feature.current = onFeature;
-  const [, rerender] = useState(0);
+  useEffect(() => {
+    feature.current = onFeature;
+  });
+  /** The tiles playing now, as rendered */
+  const [lit, setLit] = useState<ReadonlySet<string>>(() => new Set());
 
   // Each column starts at a different clip so neighbours don't match
   const columns = useMemo(
@@ -108,14 +111,15 @@ export function VideoChipWall({ reduce, onFeature, liveFrom = 0, columns: count 
         if (pick) {
           const [lo, hi] = PLAY_FOR;
           const clipId = pick.dataset.clip!;
-          map.set(pick.dataset.chip!, { clip: clipId, until: now + lo + Math.random() * (hi - lo) });
+          const ms = lo + Math.random() * (hi - lo);
+          map.set(pick.dataset.chip!, { clip: clipId, until: now + ms });
           const clip = HERO_REEL.find((c) => c.id === clipId);
-          if (clip) feature.current?.(clip);
+          if (clip) feature.current?.(clip, ms);
           changed = true;
         }
       }
 
-      if (changed) rerender((n) => n + 1);
+      if (changed) setLit(new Set(map.keys()));
     };
 
     const first = window.setTimeout(tick, 700);
@@ -142,7 +146,7 @@ export function VideoChipWall({ reduce, onFeature, liveFrom = 0, columns: count 
               {[0, 1].map((copy) =>
                 tiles.map((clip, i) => {
                   const key = `${c}-${i}-${copy}`;
-                  return <Chip key={key} chipKey={key} clip={clip} on={playing.current.has(key)} />;
+                  return <Chip key={key} chipKey={key} clip={clip} on={lit.has(key)} />;
                 }),
               )}
             </div>
@@ -155,16 +159,16 @@ export function VideoChipWall({ reduce, onFeature, liveFrom = 0, columns: count 
 
 function Chip({ clip, chipKey, on }: { clip: ReelClip; chipKey: string; on: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(on);
   const [ready, setReady] = useState(false);
 
-  // Load the video when the tile wakes; let it fade out before dropping it
+  // Load the video as soon as the tile wakes; forget it was ready once it sleeps
+  if (on && !mounted) setMounted(true);
+  if (!on && ready) setReady(false);
+
+  // Let it fade out before dropping the video
   useEffect(() => {
-    if (on) {
-      setMounted(true);
-      return;
-    }
-    setReady(false);
+    if (on) return;
     const t = window.setTimeout(() => setMounted(false), 900);
     return () => window.clearTimeout(t);
   }, [on]);

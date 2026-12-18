@@ -302,13 +302,15 @@
   height: 170%;
   transform: translate(-50%, -50%) perspective(2200px) rotateX(24deg) rotateZ(-14deg);
   transform-origin: center;
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width: 1280px) {
   .chip-plane {
     gap: 1.125rem;
     width: 130%;
     height: 180%;
-    transform: translate(-46%, -50%) perspective(3200px) rotateX(20deg) rotateY(-11deg) rotateZ(-10deg);
+    transform: translate(-46%, -50%) perspective(3200px) rotateX(calc(20deg + var(--lean-x, 0deg)))
+      rotateY(calc(-11deg + var(--lean-y, 0deg))) rotateZ(-10deg);
   }
 }
 
@@ -455,8 +457,201 @@
   }
 }
 
+/* While a tile plays, the rest of the wall steps back */
+.chip-plane:has(.chip[data-lit]) .chip:not([data-lit]) .chip-still {
+  opacity: 0.5;
+}
+
+/* On load the wall prints in behind a sweeping print head */
+@keyframes chip-print {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes print-head {
+  from { top: 0; }
+  to { top: 100%; }
+}
+@keyframes print-head-fade {
+  0%, 100% { opacity: 0; }
+  8%, 88% { opacity: 1; }
+}
+.chip-print {
+  animation: chip-print 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+.print-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7rem;
+  transform: translateY(-100%);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(251, 189, 35, 0), rgba(251, 189, 35, 0.28));
+  border-bottom: 2px solid #fbbd23;
+  opacity: 0;
+  animation:
+    print-head 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both,
+    print-head-fade 2.4s linear 0.25s both;
+}
+
+/* Highlighter under the headline's changing word (light hero) */
+.swap-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.14em;
+  height: 0.3em;
+  border-radius: 0.06em;
+  background: #fbbd23;
+  transform-origin: left;
+}
+
+/* ─── Hero: background reel ────────────────────────────────────────── */
+
+/* Each clip zooms out slowly while it plays */
+@keyframes reel-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.reel-video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  animation: reel-zoom 9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reel-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Darkens the side the words sit on, and the foot where the chapters are */
+.reel-shade {
+  background:
+    linear-gradient(to top, rgba(14, 18, 27, 0.92) 0%, rgba(14, 18, 27, 0.55) 42%, rgba(14, 18, 27, 0.25) 70%, rgba(14, 18, 27, 0.45) 100%);
+}
+@media (min-width: 1280px) {
+  .reel-shade {
+    background:
+      linear-gradient(to right, rgba(14, 18, 27, 0.88) 0%, rgba(14, 18, 27, 0.62) 34%, rgba(14, 18, 27, 0.12) 68%, rgba(14, 18, 27, 0.05) 100%),
+      linear-gradient(to top, rgba(14, 18, 27, 0.7) 0%, rgba(14, 18, 27, 0) 30%);
+  }
+}
+
+/* Halftone dots over the footage, strongest where the words are */
+.reel-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 0.9px, transparent 1.3px);
+  background-size: 5px 5px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 75%);
+  mask-image: linear-gradient(to top, #000, transparent 75%);
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+}
+@media (min-width: 1280px) {
+  .reel-halftone {
+    -webkit-mask-image: linear-gradient(to right, #000, transparent 55%);
+    mask-image: linear-gradient(to right, #000, transparent 55%);
+  }
+}
+
+/* Crop marks in the corners, as on a press sheet */
+.crop-mark {
+  position: absolute;
+  height: 1.125rem;
+  width: 1.125rem;
+  border-color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+.crop-mark[data-at="tl"] { top: 1rem; left: 1rem; border-top-width: 1px; border-left-width: 1px; }
+.crop-mark[data-at="tr"] { top: 1rem; right: 1rem; border-top-width: 1px; border-right-width: 1px; }
+.crop-mark[data-at="bl"] { bottom: 1rem; left: 1rem; border-bottom-width: 1px; border-left-width: 1px; }
+.crop-mark[data-at="br"] { bottom: 1rem; right: 1rem; border-bottom-width: 1px; border-right-width: 1px; }
+@media (min-width: 1024px) {
+  .crop-mark { height: 1.5rem; width: 1.5rem; }
+  .crop-mark[data-at="tl"], .crop-mark[data-at="tr"] { top: 1.5rem; }
+  .crop-mark[data-at="bl"], .crop-mark[data-at="br"] { bottom: 1.5rem; }
+  .crop-mark[data-at="tl"], .crop-mark[data-at="bl"] { left: 1.5rem; }
+  .crop-mark[data-at="tr"], .crop-mark[data-at="br"] { right: 1.5rem; }
+}
+
+/* Chapters: one track per clip; the playing one fills while it runs */
+.reel-track {
+  position: relative;
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 200ms ease;
+}
+button:hover > .reel-track {
+  background: rgba(255, 255, 255, 0.36);
+}
+.reel-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.reel-fill[data-state="done"] {
+  transform: scaleX(1);
+  background: rgba(255, 255, 255, 0.7);
+}
+.reel-fill[data-state="on"] {
+  background: #fbbd23;
+  animation: reel-run linear both;
+}
+.reel-fill[data-state="hold"] {
+  transform: scaleX(1);
+  background: #fbbd23;
+}
+@keyframes reel-run {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Buttons for the dark screen */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Process colour bar, as printed in the margin of a press sheet */
+.cmyk-bar {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.cmyk-bar > i {
+  height: 0.75rem;
+  width: 0.75rem;
+  transform-origin: bottom;
+  animation: cmyk-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cmyk-bar > i:nth-child(1) { background: #009fe3; animation-delay: 0.15s; }
+.cmyk-bar > i:nth-child(2) { background: #e6007e; animation-delay: 0.25s; }
+.cmyk-bar > i:nth-child(3) { background: #fbbd23; animation-delay: 0.35s; }
+.cmyk-bar > i:nth-child(4) { background: #141a26; animation-delay: 0.45s; }
+.cmyk-bar--light > i:nth-child(4) { background: #fff; }
+@keyframes cmyk-in {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
 /* The headline's changing word */
 .swap-word {
+  position: relative;
   display: inline-grid;
   vertical-align: bottom;
   overflow: hidden;
@@ -465,7 +660,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reel-video,
   .chip-col {
     animation: none;
+  }
+  .chip-plane {
+    transition: none;
   }
 }
