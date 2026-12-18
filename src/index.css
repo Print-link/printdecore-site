@@ -288,144 +288,180 @@
   }
 }
 
-/* ─── Hero video wall ───────────────────────────────────────────────── */
+/* ─── Hero (desktop): video grid ────────────────────────────────────── */
 
-/* The tilted plane the columns sit on; wider and taller than its frame so
-   the tilt never shows an edge */
-.chip-plane {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: flex;
-  gap: 0.875rem;
-  width: 150%;
-  height: 170%;
-  transform: translate(-50%, -50%) perspective(2200px) rotateX(24deg) rotateZ(-14deg);
-  transform-origin: center;
-  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (min-width: 1280px) {
-  .chip-plane {
-    gap: 1.125rem;
-    width: 130%;
-    height: 180%;
-    transform: translate(-46%, -50%) perspective(3200px) rotateX(calc(20deg + var(--lean-x, 0deg)))
-      rotateY(calc(-11deg + var(--lean-y, 0deg))) rotateZ(-10deg);
-  }
-}
-
-/* Each column drifts one full copy of its tiles, then loops */
-@keyframes chip-drift-up {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -50%, 0); }
-}
-@keyframes chip-drift-down {
-  from { transform: translate3d(0, -50%, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
-.chip-col {
-  will-change: transform;
-  animation: chip-drift-up 120s linear infinite;
-}
-.chip-col-down {
-  animation-name: chip-drift-down;
-}
-
-.chip {
+/* A bento of seven tiles: a large feature, a tall one, a wide one and four small */
+.vgrid {
   position: relative;
-  margin-bottom: 0.875rem;
-  aspect-ratio: 4 / 3;
+  display: grid;
+  height: 100%;
+  gap: 0.75rem;
+  grid-template-columns: 1.6fr 1.6fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 0.78fr;
+  grid-template-areas:
+    "feature feature a tall"
+    "feature feature b tall"
+    "c d wide wide";
+}
+@media (min-width: 1536px) {
+  .vgrid { gap: 1rem; }
+}
+
+.vgrid-tile {
+  position: relative;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 1.25rem;
   background: #eef0f3;
-  box-shadow: inset 0 0 0 1px rgba(20, 26, 38, 0.06);
-  transition:
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
 }
-/* Narrow tiles show just the item name on their label */
-.chip {
-  container-type: inline-size;
-}
-@container (max-width: 15rem) {
-  .chip-label > :last-child {
-    display: none;
-  }
-}
-.chip[data-shape="tall"] {
-  aspect-ratio: 3 / 4;
-}
-@media (min-width: 1024px) {
-  .chip {
-    margin-bottom: 1.125rem;
-    border-radius: 1.25rem;
-  }
-}
-.chip-still,
-.chip-video {
+.vgrid-tile[data-slot="feature"] { grid-area: feature; border-radius: 1.75rem; }
+.vgrid-tile[data-slot="a"] { grid-area: a; }
+.vgrid-tile[data-slot="b"] { grid-area: b; }
+.vgrid-tile[data-slot="tall"] { grid-area: tall; }
+.vgrid-tile[data-slot="c"] { grid-area: c; }
+.vgrid-tile[data-slot="d"] { grid-area: d; }
+.vgrid-tile[data-slot="wide"] { grid-area: wide; }
+
+.vgrid-layer {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition:
-    opacity 700ms ease,
-    filter 700ms ease;
 }
-.chip-still {
-  opacity: 0.78;
-  filter: saturate(0.35) contrast(0.92) brightness(1.06);
-}
-.chip-video {
-  opacity: 0;
-}
-
-/* A tile that is playing: full colour, lifted, with its label */
-.chip[data-lit] {
-  z-index: 10;
-  transform: scale(1.06);
-  box-shadow:
-    0 0 0 3px #fff,
-    0 0 0 5px #fbbd23,
-    0 30px 60px -24px rgba(20, 26, 38, 0.6);
-}
-.chip[data-lit] .chip-still,
-.chip[data-lit] .chip-video {
-  opacity: 1;
-  filter: none;
-}
-
-.chip-label {
+.vgrid-media {
   position: absolute;
-  left: 0.6rem;
-  bottom: 0.6rem;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vgrid-tile:hover .vgrid-media {
+  transform: scale(1.04);
+}
+
+/* Full, rich colour on every tile */
+.vgrid-media {
+  filter: saturate(1.25) contrast(1.06);
+}
+
+/* A new clip wipes up from the bottom, as paper feeds through a printer */
+@keyframes vgrid-wipe {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.vgrid-layer[data-enter],
+.vgrid-layer[data-intro] {
+  animation: vgrid-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.vgrid-layer[data-enter] .vgrid-media {
+  animation: vgrid-settle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vgrid-settle {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+/* The print-head line riding the wipe's edge */
+@keyframes vgrid-head {
+  from { top: 100%; }
+  to { top: 0; }
+}
+@keyframes vgrid-head-fade {
+  0%, 100% { opacity: 0; }
+  10%, 85% { opacity: 1; }
+}
+.vgrid-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 3rem;
+  pointer-events: none;
+  border-top: 2px solid #fbbd23;
+  background: linear-gradient(to bottom, rgba(251, 189, 35, 0.35), rgba(251, 189, 35, 0));
+  opacity: 0;
+  animation:
+    vgrid-head 0.7s cubic-bezier(0.65, 0, 0.35, 1) both,
+    vgrid-head-fade 0.7s linear both;
+}
+
+/* What a tile shows; always on the feature, on hover for the rest */
+.vgrid-label {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
   display: inline-flex;
-  max-width: calc(100% - 1.2rem);
+  max-width: calc(100% - 1.5rem);
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
-  padding: 0.35rem 0.7rem 0.35rem 0.55rem;
-  font-size: 0.75rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.6rem;
+  font-size: 0.8125rem;
   line-height: 1;
   white-space: nowrap;
-  box-shadow: 0 6px 16px -8px rgba(20, 26, 38, 0.45);
   opacity: 0;
   transform: translateY(6px);
   transition:
-    opacity 400ms ease,
-    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 300ms ease,
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.chip-label > :last-child {
+.vgrid-label > :last-child {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.chip[data-lit] .chip-label {
+.vgrid-tile:hover .vgrid-label,
+.vgrid-tile[data-slot="feature"] .vgrid-label {
   opacity: 1;
   transform: none;
-  transition-delay: 250ms;
 }
+.vgrid-tile[data-slot="feature"] .vgrid-label {
+  left: 1rem;
+  bottom: 1.25rem;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.7rem;
+}
+
+/* How long until the feature changes */
+.vgrid-timer {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.6rem;
+  z-index: 3;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.vgrid-timer > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fbbd23;
+  transform-origin: left;
+  animation: vgrid-run linear both;
+}
+@keyframes vgrid-run {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Crop marks just outside the grid's corners */
+.vgrid-mark {
+  position: absolute;
+  height: 1rem;
+  width: 1rem;
+  border-color: rgba(20, 26, 38, 0.35);
+  pointer-events: none;
+}
+.vgrid-mark[data-at="tl"] { top: -0.85rem; left: -0.85rem; border-top-width: 1px; border-left-width: 1px; }
+.vgrid-mark[data-at="tr"] { top: -0.85rem; right: -0.85rem; border-top-width: 1px; border-right-width: 1px; }
+.vgrid-mark[data-at="bl"] { bottom: -0.85rem; left: -0.85rem; border-bottom-width: 1px; border-left-width: 1px; }
+.vgrid-mark[data-at="br"] { bottom: -0.85rem; right: -0.85rem; border-bottom-width: 1px; border-right-width: 1px; }
+
 .chip-dot {
   height: 0.45rem;
   width: 0.45rem;
@@ -433,64 +469,6 @@
   border-radius: 999px;
   background: #fbbd23;
   box-shadow: 0 0 0 3px rgba(251, 189, 35, 0.25);
-}
-
-/* Fades the wall's edges into the page */
-.chip-frame {
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent),
-    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent),
-    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
-}
-@media (min-width: 1280px) {
-  .chip-frame {
-    -webkit-mask-image:
-      linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent),
-      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, #000 36%);
-    mask-image:
-      linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent),
-      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, #000 36%);
-  }
-}
-
-/* While a tile plays, the rest of the wall steps back */
-.chip-plane:has(.chip[data-lit]) .chip:not([data-lit]) .chip-still {
-  opacity: 0.5;
-}
-
-/* On load the wall prints in behind a sweeping print head */
-@keyframes chip-print {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes print-head {
-  from { top: 0; }
-  to { top: 100%; }
-}
-@keyframes print-head-fade {
-  0%, 100% { opacity: 0; }
-  8%, 88% { opacity: 1; }
-}
-.chip-print {
-  animation: chip-print 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
-}
-.print-head {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 7rem;
-  transform: translateY(-100%);
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(251, 189, 35, 0), rgba(251, 189, 35, 0.28));
-  border-bottom: 2px solid #fbbd23;
-  opacity: 0;
-  animation:
-    print-head 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both,
-    print-head-fade 2.4s linear 0.25s both;
 }
 
 /* Highlighter under the headline's changing word (light hero) */
@@ -661,10 +639,8 @@ button:hover > .reel-track {
 
 @media (prefers-reduced-motion: reduce) {
   .reel-video,
-  .chip-col {
+  .vgrid-layer,
+  .vgrid-head {
     animation: none;
-  }
-  .chip-plane {
-    transition: none;
   }
 }
