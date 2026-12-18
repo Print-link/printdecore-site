@@ -1,11 +1,3 @@
-/**
- * Header
- *
- * At the top of the page the bar sits flat across the width. Once you
- * scroll, it settles into a floating, frosted pill. On mobile the menu opens
- * as a full-height sheet (rendered in a portal so the blur can't trap it).
- */
-
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { scrollToId } from "./motion/SmoothScroll";
@@ -31,9 +23,7 @@ type NavItem =
   | { label: string; kind: "page"; page: Page };
 
 const NAV: NavItem[] = [
-  // { label: "What we print", kind: "anchor", id: "services", fallback: "home" },
   { label: "How it works", kind: "anchor", id: "how-it-works", fallback: "how-it-works" },
-  { label: "Resources", kind: "anchor", id: "resources", fallback: "home" },
   { label: "For print shops", kind: "page", page: "vendors" },
   { label: "About", kind: "page", page: "about" },
 ];
