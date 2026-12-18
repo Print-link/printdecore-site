@@ -65,9 +65,9 @@ export const HERO_REEL: ReelClip[] = [
     src: `${PX}/11597648/11597648-hd_1080_1920_24fps.mp4`,
     poster: poster(11597648, "broke-broll-clear-plastic-close-up-11597648.jpeg"),
     shape: "tall",
-    word: "menus",
-    tag: "Laminating",
-    detail: "Menus and ID cards",
+    word: "laminated cards",
+    tag: "Laminated cards",
+    detail: "ID cards and menus",
   },
   {
     id: "paper-printer",
@@ -97,7 +97,7 @@ export const HERO_REEL: ReelClip[] = [
     shape: "wide",
     word: "T-shirts",
     tag: "T-shirts",
-    detail: "Screen print",
+    detail: "Screen printed",
   },
   {
     id: "banner-install",
@@ -107,7 +107,7 @@ export const HERO_REEL: ReelClip[] = [
     shape: "tall",
     word: "banners",
     tag: "Banners",
-    detail: "Flex, with eyelets",
+    detail: "Large format, with eyelets",
   },
   {
     id: "cup-print",
@@ -117,7 +117,7 @@ export const HERO_REEL: ReelClip[] = [
     shape: "wide",
     word: "branded cups",
     tag: "Branded cups",
-    detail: "Logo print",
+    detail: "Your logo on merchandise",
   },
   {
     id: "mug-card",
@@ -146,8 +146,8 @@ export const HERO_REEL: ReelClip[] = [
     poster: poster(29975898, "factories-factory-fibre-machinery-29975898.jpeg"),
     shape: "wide",
     word: "brochures",
-    tag: "Offset printing",
-    detail: "Long runs",
+    tag: "Brochures",
+    detail: "Offset press, long runs",
   },
   {
     id: "sale-signs",
