@@ -1,42 +1,94 @@
 /**
  * Video grid (desktop hero)
  *
- * A bento of five video tiles: one large feature, one tall, three small,
- * framed by crop marks like a contact sheet. On load the tiles wipe in one
+ * A bento of seven video tiles: one large feature, one tall, one wide and
+ * four small, framed by crop marks like a contact sheet. On load the tiles wipe in one
  * after another.
  *
- * Only the feature tile changes, and it walks a set order (posters, branded
- * cups, banners…), each clip showing what the headline names: the hero puts
- * the feature's word in its headline (`onFeature`) on the same beat as the
- * wipe. The new clip wipes up from the bottom behind a yellow print-head
- * line, and a bar runs until the next change. The small tiles keep looping
- * their own footage, quieter, so the words stay the focus.
+ * The feature tile walks a set order (posters, branded cups, banners…), each
+ * clip showing what the headline names: the hero puts the feature's word in
+ * its headline (`onFeature`) on the same beat as the wipe, and a bar runs
+ * until the next change. Between feature changes the small tiles swap their
+ * footage one at a time, in a scattered order, so the whole sheet keeps
+ * moving. Every new clip wipes up from the bottom behind a yellow
+ * print-head line. No clip ever shows in two tiles at once.
  *
  * Nothing changes while the grid is off screen or the tab is hidden. With
  * reduced motion or data saver on, the tiles show stills and stay put.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { HERO_REEL, type ReelClip } from "./heroReel";
 
 /** How long each feature clip holds, in ms */
 const HOLD = 5500;
+
+/** How often one of the small tiles swaps its clip, in ms */
+const SWAP = 1900;
 
 const byId = (id: string) => HERO_REEL.find((c) => c.id === id)!;
 
 /** The feature's order; each word in the headline matches its footage */
 const FEATURE_ORDER = ["colour-poster", "cup-print", "banner-install", "flyers", "screen-printing", "menu-stand", "sale-signs", "press-sheets"].map(byId);
 
-type Slot = "feature" | "top" | "tall" | "left" | "right";
-const SLOTS: Slot[] = ["feature", "top", "tall", "left", "right"];
+type Slot = "feature" | "a" | "b" | "tall" | "c" | "d" | "wide";
+const SLOTS: Slot[] = ["feature", "a", "tall", "b", "c", "d", "wide"];
 
-/** The small tiles' footage, none of it in the feature's order */
-const SMALL: Record<Exclude<Slot, "feature">, ReelClip> = {
-  top: byId("paper-printer"),
-  tall: byId("laminator"),
-  left: byId("paper-stacks"),
-  right: byId("mug-close"),
-};
+type SmallSlot = Exclude<Slot, "feature">;
+const SMALL_SLOTS: SmallSlot[] = ["a", "tall", "b", "c", "d", "wide"];
+
+/** The small tiles' first footage, none of it in the feature's order */
+const FIRST_SMALL = ["mug-close", "laminator", "paper-printer", "card-black-mug", "paper-stacks", "mug-card"].map(byId);
+
+/** The order the small tiles swap in, scattered so neighbours rarely go together */
+const SWAP_ORDER = [5, 0, 3, 1, 4, 2];
+
+interface GridState {
+  /** How many times the feature has changed */
+  at: number;
+  /** Each small tile's clip, in SMALL_SLOTS order */
+  small: ReelClip[];
+  /** How many small-tile swaps so far */
+  swaps: number;
+  /** Where the next search for a fresh clip starts in HERO_REEL */
+  cursor: number;
+}
+
+const featureAt = (at: number) => FEATURE_ORDER[at % FEATURE_ORDER.length];
+
+/** The next clip, from `cursor` on, that no tile shows and the feature won't show next */
+function fresh(state: GridState, at: number, small: ReelClip[]) {
+  const busy = new Set([featureAt(at), featureAt(at + 1), ...small]);
+  for (let i = 0; i < HERO_REEL.length; i++) {
+    const n = (state.cursor + i) % HERO_REEL.length;
+    if (!busy.has(HERO_REEL[n])) return { clip: HERO_REEL[n], cursor: n + 1 };
+  }
+  return null;
+}
+
+function grid(state: GridState, action: "feature" | "swap"): GridState {
+  if (action === "feature") {
+    // A small tile showing the new feature swaps away from it at once
+    const at = state.at + 1;
+    let { cursor } = state;
+    const small = [...state.small];
+    small.forEach((clip, i) => {
+      if (clip !== featureAt(at)) return;
+      const pick = fresh({ ...state, cursor }, at, small);
+      if (pick) {
+        small[i] = pick.clip;
+        cursor = pick.cursor;
+      }
+    });
+    return { ...state, at, small, cursor };
+  }
+  const slot = SWAP_ORDER[state.swaps % SWAP_ORDER.length];
+  const pick = fresh(state, state.at, state.small);
+  if (!pick) return state;
+  const small = [...state.small];
+  small[slot] = pick.clip;
+  return { ...state, small, swaps: state.swaps + 1, cursor: pick.cursor };
+}
 
 function wantsStill(reduce: boolean) {
   if (reduce || typeof navigator === "undefined") return reduce;
@@ -53,9 +105,9 @@ interface VideoGridProps {
 export function VideoGrid({ reduce, onFeature }: VideoGridProps) {
   const root = useRef<HTMLDivElement>(null);
   const [still] = useState(() => wantsStill(reduce));
-  const [at, setAt] = useState(0);
+  const [{ at, small }, dispatch] = useReducer(grid, { at: 0, small: FIRST_SMALL, swaps: 0, cursor: 0 });
   const [active, setActive] = useState(true);
-  const featured = FEATURE_ORDER[at % FEATURE_ORDER.length];
+  const featured = featureAt(at);
 
   const feature = useRef(onFeature);
   useEffect(() => {
@@ -81,7 +133,14 @@ export function VideoGrid({ reduce, onFeature }: VideoGridProps) {
   }, []);
 
   // The feature moves on when its bar fills
-  const next = () => setAt((n) => n + 1);
+  const next = () => dispatch("feature");
+
+  // In between, the small tiles swap one at a time
+  useEffect(() => {
+    if (!active || still) return;
+    const t = window.setInterval(() => dispatch("swap"), SWAP);
+    return () => window.clearInterval(t);
+  }, [active, still]);
 
   // The headline changes with the feature, on the same beat
   useEffect(() => {
@@ -94,7 +153,7 @@ export function VideoGrid({ reduce, onFeature }: VideoGridProps) {
         <Tile
           key={slot}
           slot={slot}
-          clip={slot === "feature" ? featured : SMALL[slot]}
+          clip={slot === "feature" ? featured : small[SMALL_SLOTS.indexOf(slot)]}
           index={i}
           still={still}
           active={active}

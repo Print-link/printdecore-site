@@ -290,18 +290,18 @@
 
 /* ─── Hero (desktop): video grid ────────────────────────────────────── */
 
-/* A bento of five tiles: a large feature, a tall one and three small */
+/* A bento of seven tiles: a large feature, a tall one, a wide one and four small */
 .vgrid {
   position: relative;
   display: grid;
   height: 100%;
-  gap: 0.875rem;
-  grid-template-columns: 1.25fr 1.25fr 1fr;
-  grid-template-rows: 1fr 1fr 0.85fr;
+  gap: 0.75rem;
+  grid-template-columns: 1.6fr 1.6fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 0.78fr;
   grid-template-areas:
-    "feature feature top"
-    "feature feature tall"
-    "left right tall";
+    "feature feature a tall"
+    "feature feature b tall"
+    "c d wide wide";
 }
 @media (min-width: 1536px) {
   .vgrid { gap: 1rem; }
@@ -316,10 +316,12 @@
   isolation: isolate;
 }
 .vgrid-tile[data-slot="feature"] { grid-area: feature; border-radius: 1.75rem; }
-.vgrid-tile[data-slot="top"] { grid-area: top; }
+.vgrid-tile[data-slot="a"] { grid-area: a; }
+.vgrid-tile[data-slot="b"] { grid-area: b; }
 .vgrid-tile[data-slot="tall"] { grid-area: tall; }
-.vgrid-tile[data-slot="left"] { grid-area: left; }
-.vgrid-tile[data-slot="right"] { grid-area: right; }
+.vgrid-tile[data-slot="c"] { grid-area: c; }
+.vgrid-tile[data-slot="d"] { grid-area: d; }
+.vgrid-tile[data-slot="wide"] { grid-area: wide; }
 
 .vgrid-layer {
   position: absolute;

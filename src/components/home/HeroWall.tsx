@@ -68,7 +68,7 @@ export function HeroWall({ country }: HeroSectionProps) {
   return (
     <section ref={section} className="relative overflow-hidden bg-white">
       {/* Two columns: the words at a fixed width, the grid in what's left, with room between */}
-      <div className="shell grid min-h-[min(calc(100svh-4.5rem),58rem)] grid-cols-[minmax(0,34rem)_minmax(0,1fr)] items-center gap-[clamp(2.5rem,4vw,4.5rem)] py-12">
+      <div className="shell grid min-h-[min(calc(100svh-4.5rem),58rem)] grid-cols-[minmax(0,29rem)_minmax(0,1fr)] items-center gap-[clamp(2.5rem,3.5vw,4rem)] py-8">
         <div className="relative z-10">
           <div>
             <motion.p {...fade(0)} className="mb-8 flex items-center gap-3 text-[0.9375rem] font-medium text-ink-muted">
@@ -81,7 +81,7 @@ export function HeroWall({ country }: HeroSectionProps) {
               Print shops across {country.name}
             </motion.p>
 
-            <h1 className="type-display text-[clamp(3.25rem,3.75vw,3.875rem)] leading-[1.02] text-ink">
+            <h1 className="type-display text-[clamp(3rem,3.5vw,3.75rem)] leading-[1.02] text-ink">
               <motion.span {...fade(0.1)} className="block">
                 Order
               </motion.span>
@@ -112,7 +112,7 @@ export function HeroWall({ country }: HeroSectionProps) {
           </div>
         </div>
 
-        <motion.div style={{ y: drift }} className="h-[min(44rem,calc(100svh-9rem))] min-h-[32rem] py-3">
+        <motion.div style={{ y: drift }} className="h-[min(50rem,calc(100svh-9.5rem))] min-h-[34rem] py-3">
           <VideoGrid reduce={reduce} onFeature={onFeature} />
         </motion.div>
       </div>
