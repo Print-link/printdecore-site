@@ -22,77 +22,69 @@ const plans = [
   {
     id: "starter",
     name: "Starter",
-    tagline: "Get started for free",
+    tagline: "For new and small shops",
     priceMonthly: 0,
     priceYearly: 0,
-    commission: "8%",
-    commissionNote: "per order",
+    commission: "5%",
+    commissionNote: "per paid order",
     badge: null,
     ctaLabel: "Start for free",
     limits: {
       branches: "1",
       clerks: "2 per branch",
-      orders: "100 / month",
-      services: "10 active",
+      orders: "Unlimited",
+      services: "25",
       whatsapp: "No",
     },
     features: [
-      "Order management dashboard",
-      "Basic analytics",
-      "Paystack payment processing",
-      "Customer notifications",
-      "File upload support",
+      "Orders from the app and website",
+      "Your own prices and products",
+      "Paystack payouts to your bank or mobile money",
+      "No monthly fee",
     ],
     notIncluded: [
-      "WhatsApp integration",
-      "Custom roles & permissions",
-      "CRM features",
-      "Paystack subaccount (direct settlement)",
-      "Analytics export",
+      "WhatsApp inbox",
+      "Customer list",
+      "Custom roles",
+      "Reports export",
     ],
   },
   {
     id: "growth",
     name: "Growth",
-    tagline: "Scale your business",
-    priceMonthly: 150,
-    priceYearly: 1440,
-    commission: "5%",
-    commissionNote: "per order",
-    badge: "Most Popular",
+    tagline: "For steady shops",
+    priceMonthly: 250,
+    priceYearly: 2500,
+    commission: "0%",
+    commissionNote: "no commission",
+    badge: "Most popular",
     ctaLabel: "Choose Growth",
     limits: {
-      branches: "3",
+      branches: "2",
       clerks: "5 per branch",
       orders: "Unlimited",
-      services: "50 active",
+      services: "Unlimited",
       whatsapp: "1 number",
     },
     features: [
       "Everything in Starter",
-      "WhatsApp catalog & messaging",
-      "WhatsApp broadcast (100/month)",
-      "Customer labels & CRM",
-      "3 custom roles",
-      "Paystack subaccount (direct settlement)",
-      "30-day activity log",
-      "Analytics with export",
+      "0% commission: keep the full order value",
+      "WhatsApp inbox and quotes",
+      "WhatsApp broadcasts (50 a month)",
+      "Customer list",
+      "2 custom roles",
     ],
-    notIncluded: [
-      "White-label branding",
-      "API access",
-      "Priority support",
-    ],
+    notIncluded: ["Reports export", "White-label branding", "API access", "Priority support"],
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    tagline: "Unlimited everything",
-    priceMonthly: 450,
-    priceYearly: 4320,
+    tagline: "For busy and multi-branch shops",
+    priceMonthly: 700,
+    priceYearly: 7000,
     commission: "0%",
-    commissionNote: "zero fees",
-    badge: "Best Value",
+    commissionNote: "no commission",
+    badge: null,
     ctaLabel: "Choose Enterprise",
     limits: {
       branches: "Unlimited",
@@ -103,76 +95,42 @@ const plans = [
     },
     features: [
       "Everything in Growth",
-      "0% commission: keep the full order value",
-      "Unlimited branches & clerks",
-      "Unlimited WhatsApp numbers",
+      "Unlimited branches and staff",
+      "Unlimited WhatsApp numbers and broadcasts",
       "Unlimited custom roles",
-      "Unlimited broadcasts",
+      "Reports export",
       "White-label branding",
       "API access",
       "Priority support",
-      "Dedicated account manager",
     ],
     notIncluded: [],
-  },
-  {
-    id: "payg",
-    name: "Pay-As-You-Go",
-    tagline: "No commitment",
-    priceMonthly: 0,
-    priceYearly: 0,
-    commission: "8%",
-    commissionNote: "per order",
-    badge: null,
-    ctaLabel: "Start for free",
-    limits: {
-      branches: "1",
-      clerks: "2 per branch",
-      orders: "Unlimited",
-      services: "10 active",
-      whatsapp: "No",
-    },
-    features: [
-      "Order management dashboard",
-      "Basic analytics",
-      "Paystack payment processing",
-      "Unlimited orders",
-      "No monthly subscription",
-    ],
-    notIncluded: [
-      "WhatsApp integration",
-      "Custom roles & permissions",
-      "CRM features",
-      "Paystack subaccount",
-      "Analytics export",
-    ],
   },
 ];
 
 const faqs = [
   {
     q: "Can I switch plans at any time?",
-    a: "Yes. Upgrade or downgrade anytime from your vendor dashboard. When upgrading to a paid plan, you'll be charged immediately. When downgrading, your current plan stays active until the end of the billing period.",
+    a: "Yes. Move up or down from your vendor dashboard. When you move to a paid plan, you're charged straight away. When you move down, your current plan stays until the end of the period you've paid for.",
   },
   {
-    q: "What happens if I exceed my order limit?",
-    a: "On the Starter plan, orders are capped at 100 per month. If you're hitting limits, upgrade to Growth or Pay-As-You-Go for unlimited orders.",
+    q: "Is there an order limit?",
+    a: "No. Every plan takes unlimited orders, so your customers can always order.",
   },
   {
     q: "How does the commission work?",
-    a: "Commission is automatically deducted from each order payment before it settles to your account. For example, on the Growth plan (5%), a GHS 200 order means GHS 10 goes to Printdecore and GHS 190 goes to you.",
+    a: "Only Starter has a commission: 5% of each paid order, taken before the payment settles to you. On a GHS 200 order, GHS 10 goes to Printdecore and GHS 190 to you. Growth and Enterprise have no commission.",
   },
   {
     q: "Is there a contract or lock-in period?",
-    a: "No contracts. Monthly plans can be cancelled anytime. Yearly plans are billed upfront with a 20% discount but can also be cancelled. You'll keep access until the period ends.",
+    a: "No contracts. Cancel any time and you keep your plan until the end of the period you've paid for. Paying yearly gets you two months free.",
   },
   {
     q: "What payment methods do you accept for subscriptions?",
-    a: "Subscriptions are billed through Paystack. You can pay with any debit/credit card, mobile money, or bank transfer supported by Paystack in your country.",
+    a: "Plans are billed to a card through Paystack. You get an email three days before each renewal, and a receipt after.",
   },
   {
-    q: "Do I need a paid plan to receive payouts?",
-    a: "No. All plans support Paystack payments. However, direct bank settlement via Paystack subaccounts requires the Growth plan or higher.",
+    q: "Is there an offer for early shops?",
+    a: "Yes. Shops that join as founding agents get one month free, then founding prices for twelve months: Growth at GHS 120, Enterprise at GHS 350, or 2.5% commission on Starter.",
   },
 ];
 
@@ -182,16 +140,17 @@ const COMPARISON: {
   growth: string | boolean;
   enterprise: string | boolean;
 }[] = [
-  { feature: "Monthly price", starter: "Free", growth: "GHS 150", enterprise: "GHS 450" },
-  { feature: "Commission rate", starter: "8%", growth: "5%", enterprise: "0%" },
-  { feature: "Branches", starter: "1", growth: "3", enterprise: "Unlimited" },
-  { feature: "Orders a month", starter: "100", growth: "Unlimited", enterprise: "Unlimited" },
-  { feature: "WhatsApp integration", starter: false, growth: true, enterprise: true },
-  { feature: "WhatsApp broadcasts", starter: false, growth: "100 a month", enterprise: "Unlimited" },
-  { feature: "CRM and labels", starter: false, growth: true, enterprise: true },
-  { feature: "Custom roles", starter: false, growth: "3", enterprise: "Unlimited" },
-  { feature: "Direct bank settlement", starter: false, growth: true, enterprise: true },
-  { feature: "Analytics export", starter: false, growth: true, enterprise: true },
+  { feature: "Monthly price", starter: "Free", growth: "GHS 250", enterprise: "GHS 700" },
+  { feature: "Commission", starter: "5%", growth: "0%", enterprise: "0%" },
+  { feature: "Branches", starter: "1", growth: "2", enterprise: "Unlimited" },
+  { feature: "Staff per branch", starter: "2", growth: "5", enterprise: "Unlimited" },
+  { feature: "Orders", starter: "Unlimited", growth: "Unlimited", enterprise: "Unlimited" },
+  { feature: "Paystack payouts", starter: true, growth: true, enterprise: true },
+  { feature: "WhatsApp inbox", starter: false, growth: "1 number", enterprise: "Unlimited" },
+  { feature: "WhatsApp broadcasts", starter: false, growth: "50 a month", enterprise: "Unlimited" },
+  { feature: "Customer list", starter: false, growth: true, enterprise: true },
+  { feature: "Custom roles", starter: false, growth: "2", enterprise: "Unlimited" },
+  { feature: "Reports export", starter: false, growth: false, enterprise: true },
   { feature: "White-label branding", starter: false, growth: false, enterprise: true },
   { feature: "API access", starter: false, growth: false, enterprise: true },
   { feature: "Priority support", starter: false, growth: false, enterprise: true },
@@ -205,7 +164,7 @@ const LIMIT_LABELS: Record<string, string> = {
   whatsapp: "WhatsApp",
 };
 
-const YEARLY: Record<string, number> = { growth: 1440, enterprise: 4320 };
+const YEARLY: Record<string, number> = Object.fromEntries(plans.map((p) => [p.id, p.priceYearly]));
 
 export function GrowthPlans({ country }: GrowthPlansProps) {
   const navigate = useNavigate();
@@ -242,7 +201,7 @@ export function GrowthPlans({ country }: GrowthPlansProps) {
                 {cycle === "monthly" ? "Monthly" : "Yearly"}
                 {cycle === "yearly" && (
                   <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-ink">
-                    Save 20%
+                    2 months free
                   </span>
                 )}
               </button>
@@ -279,7 +238,7 @@ export function GrowthPlans({ country }: GrowthPlansProps) {
                     {plan.priceMonthly > 0 && <span className={muted}>a month</span>}
                   </p>
                   <p className={`mt-2 text-[0.95rem] ${muted}`}>
-                    {plan.commission} commission {plan.commissionNote === "zero fees" ? "" : plan.commissionNote}
+                    {plan.commission === "0%" ? "No commission" : `${plan.commission} commission ${plan.commissionNote}`}
                     {billingCycle === "yearly" && plan.priceMonthly > 0 && (
                       <span className={`mt-1 block font-semibold ${dark ? "text-primary" : "text-ink"}`}>
                         Billed GHS {YEARLY[plan.id].toLocaleString()} a year, saving GHS{" "}
